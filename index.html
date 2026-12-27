@@ -4,33 +4,33 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>NodiVanta | Intelligent Digital &amp; Physical Systems</title>
-  <meta name="description" content="NodiVanta designs intelligent digital and physical systems for governments, institutions, and industry. Commission scoped assessments, system design, prototypes, and pilots.">
+  <meta name="description" content="NodiVanta designs intelligent digital and physical systems for governments, institutions, and industry. Based in Kigali, Rwanda.">
   <meta property="og:title" content="NodiVanta | Intelligent Digital &amp; Physical Systems">
   <meta property="og:description" content="Intelligence built for the real world. Systems technology for complex institutional and operational environments.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://waka-man.github.io/nodivanta-site/">
-  <meta property="og:image" content="https://waka-man.github.io/nodivanta-site/og-image.png">
+  <meta property="og:url" content="https://nodivanta-inference.github.io/Nodi-Main-Webiste-/">
+  <meta property="og:image" content="https://nodivanta-inference.github.io/Nodi-Main-Webiste-/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="NodiVanta - Intelligence built for the real world">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="NodiVanta | Intelligent Digital &amp; Physical Systems">
   <meta name="twitter:description" content="Intelligence built for the real world. Systems technology for complex institutional and operational environments.">
-  <meta name="twitter:image" content="https://waka-man.github.io/nodivanta-site/og-image.png">
-  <link rel="canonical" href="https://waka-man.github.io/nodivanta-site/">
+  <meta name="twitter:image" content="https://nodivanta-inference.github.io/Nodi-Main-Webiste-/og-image.png">
+  <link rel="canonical" href="https://nodivanta-inference.github.io/Nodi-Main-Webiste-/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <meta name="theme-color" content="#F4F3EF">
+  <meta name="theme-color" content="#FFFFFF">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to main content</a>
 
   <header class="site-header" id="site-header">
-    <nav class="nav container" aria-label="Primary">
-      <a class="brand" href="#top" aria-label="NodiVanta home">
+    <nav class="nav container" aria-label="Primary navigation">
+      <a class="brand" href="index.html" aria-label="NodiVanta home">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
             <circle cx="8" cy="8" r="2.5" fill="currentColor"/>
@@ -41,361 +41,369 @@
             <path d="M10 9.5L14 14M18 14L22 9.5M10 22.5L14 18M18 18L22 22.5M8 10.5V21.5M24 10.5V21.5M10.5 8H21.5M10.5 24H21.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
           </svg>
         </span>
-        <span class="brand-wordmark">NodiVanta</span>
+        <span>NodiVanta</span>
       </a>
 
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open navigation menu">
         <span></span><span></span>
       </button>
 
       <div class="nav-menu" id="nav-menu">
-        <a href="#engagements" class="nav-link">Engagements</a>
-        <a href="#approach" class="nav-link">Approach</a>
-        <a href="#sectors" class="nav-link">Sectors</a>
-        <a href="#programs" class="nav-link">Programs</a>
-        <a href="#about" class="nav-link">About</a>
-        <a href="#contact" class="nav-link nav-link--cta">Discuss a System Challenge</a>
+        <a href="index.html" class="nav-link" aria-current="page">Home</a>
+
+        <div class="nav-dropdown">
+          <button type="button" class="nav-dropdown-toggle" aria-expanded="false" aria-haspopup="true">
+            Services
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+          </button>
+          <div class="dropdown-panel" role="menu">
+            <a href="#engagements" class="dropdown-link" role="menuitem">
+              <strong>Core Engagements</strong>
+              <span>Discovery, design, prototypes, deployment &amp; assurance</span>
+            </a>
+            <a href="programs.html#architecture" class="dropdown-link" role="menuitem">
+              <strong>Systems Approach</strong>
+              <span>Five-layer architecture built for real constraints</span>
+            </a>
+            <a href="#sectors" class="dropdown-link" role="menuitem">
+              <strong>Priority Sectors</strong>
+              <span>Education, health, agriculture &amp; critical operations</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="nav-dropdown">
+          <button type="button" class="nav-dropdown-toggle" aria-expanded="false" aria-haspopup="true">
+            Ecosystem
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+          </button>
+          <div class="dropdown-panel" role="menu">
+            <a href="ecosystem.html" class="dropdown-link" role="menuitem">
+              <strong>Ecosystem Overview</strong>
+              <span>Three strategic pillars connecting five initiatives</span>
+            </a>
+            <a href="ecosystem.html#ai-data" class="dropdown-link" role="menuitem">
+              <strong>AI &amp; Data Infrastructure</strong>
+              <span>Uganda Language Hub &amp; Rwanda Data Hub</span>
+            </a>
+            <a href="ecosystem.html#innovation-talent" class="dropdown-link" role="menuitem">
+              <strong>Innovation &amp; Talent</strong>
+              <span>Builders &amp; Challenges, Skillfield &amp; Fellowship</span>
+            </a>
+            <a href="ecosystem.html#research-industry" class="dropdown-link" role="menuitem">
+              <strong>Research &amp; Industry</strong>
+              <span>PPi &amp; Education/Industry Research Programme</span>
+            </a>
+          </div>
+        </div>
+
+        <a href="programs.html" class="nav-link">Programs</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="contact.html" class="btn btn-primary nav-cta">Contact</a>
       </div>
     </nav>
   </header>
 
   <main id="main">
-    <section class="hero" id="top">
+    <!-- Hero -->
+    <section class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <h1 class="hero-title" data-reveal>
-            <span class="hero-title-line">Intelligence built</span>
-            <span class="hero-title-line">for the <em>real world.</em></span>
+          <span class="eyebrow">Systems Technology · Kigali, Rwanda</span>
+          <h1 class="h1-display">
+            Intelligence built for the <span class="accent-text">real world.</span>
           </h1>
-          <p class="hero-lead" data-reveal>
-            NodiVanta helps governments, institutions, and industry understand complex operations, test decisions before committing resources, and turn validated designs into working systems. We bring together AI, digital twins, sensing, software, and domain-aware human judgment - scoped to the problem at hand.
+          <p class="lead">
+            NodiVanta helps governments, institutions, and industry design intelligent digital and physical systems — combining AI, digital twins, sensing, software, and domain-aware judgment around operational constraints.
           </p>
-          <div class="hero-actions" data-reveal>
-            <a href="#contact" class="btn btn-primary">Discuss a System Challenge</a>
-            <a href="#engagements" class="btn btn-secondary">See Engagements</a>
+          <div class="hero-actions">
+            <a href="contact.html" class="btn btn-primary">Discuss a system challenge</a>
+            <a href="ecosystem.html" class="btn btn-secondary">Explore the Ecosystem</a>
           </div>
-          <div class="hero-meta" data-reveal>
-            <div class="meta-item">
-              <span class="meta-label">Based in</span>
-              <span class="meta-value">Kigali, Rwanda · Africa-first, internationally relevant</span>
+          <div class="hero-meta">
+            <div>
+              <span class="meta-label">Operating base</span>
+              <span class="meta-value">Kigali, Rwanda · Africa-first</span>
             </div>
-            <div class="meta-item">
+            <div>
               <span class="meta-label">Engagement model</span>
               <span class="meta-value">Scoped by proposal, before build</span>
             </div>
           </div>
         </div>
 
-        <div class="hero-visual" data-reveal>
-          <div class="system-map">
-            <div class="system-map-header" aria-hidden="true">
-              <span class="map-tag">Systems architecture</span>
-              <span class="map-tag map-tag--muted">Illustrative</span>
-            </div>
-            <svg class="system-diagram" viewBox="0 0 560 560" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true">
-              <defs>
-                <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
-                  <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(21,24,27,0.055)" stroke-width="1"/>
-                </pattern>
-                <linearGradient id="signal" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="rgba(30,106,99,0.55)"/>
-                  <stop offset="100%" stop-color="rgba(30,106,99,0.05)"/>
-                </linearGradient>
-              </defs>
-              <rect width="560" height="560" fill="url(#grid)"/>
-              <rect x="28" y="28" width="504" height="504" fill="none" stroke="rgba(21,24,27,0.1)"/>
-              <rect x="48" y="48" width="464" height="464" fill="rgba(251,250,247,0.72)" stroke="rgba(21,24,27,0.07)"/>
-
-              <!-- Layer planes -->
-              <g stroke="rgba(21,24,27,0.1)" stroke-width="1">
-                <line x1="72" y1="132" x2="488" y2="132"/>
-                <line x1="72" y1="216" x2="488" y2="216"/>
-                <line x1="72" y1="300" x2="488" y2="300"/>
-                <line x1="72" y1="384" x2="488" y2="384"/>
-              </g>
-
-              <!-- Vertical signal paths -->
-              <g stroke="url(#signal)" stroke-width="1.5">
-                <line x1="140" y1="108" x2="140" y2="452"/>
-                <line x1="280" y1="108" x2="280" y2="452"/>
-                <line x1="420" y1="108" x2="420" y2="452"/>
-              </g>
-
-              <!-- Cross connections -->
-              <g stroke="rgba(30,106,99,0.45)" stroke-width="1.5" fill="none">
-                <path d="M140 174 L280 258 L420 342"/>
-                <path d="M420 174 L280 258 L140 342"/>
-                <path d="M140 342 L280 426"/>
-                <path d="M420 342 L280 426"/>
-              </g>
-
-              <!-- Core node -->
-              <circle cx="280" cy="258" r="42" fill="rgba(30,106,99,0.07)" stroke="rgba(30,106,99,0.28)"/>
-              <circle cx="280" cy="258" r="24" fill="rgba(30,106,99,0.1)" stroke="rgba(30,106,99,0.45)"/>
-              <circle cx="280" cy="258" r="7" fill="#1E6A63"/>
-
-              <!-- Outer nodes -->
-              <g fill="#15181B">
-                <circle cx="140" cy="90" r="5"/><circle cx="280" cy="90" r="5"/><circle cx="420" cy="90" r="5"/>
-              </g>
-              <g fill="none" stroke="#15181B" stroke-width="1.5">
-                <circle cx="140" cy="174" r="5"/><circle cx="280" cy="174" r="5"/><circle cx="420" cy="174" r="5"/>
-                <circle cx="140" cy="342" r="5"/><circle cx="280" cy="342" r="5"/><circle cx="420" cy="342" r="5"/>
-                <circle cx="280" cy="426" r="6"/>
-              </g>
-
-              <!-- Data blocks -->
-              <g fill="none" stroke="rgba(21,24,27,0.22)" stroke-width="1">
-                <rect x="116" y="160" width="48" height="28"/>
-                <rect x="256" y="160" width="48" height="28"/>
-                <rect x="396" y="160" width="48" height="28"/>
-              </g>
-
-              <!-- Status marks -->
-              <g stroke="#1E6A63" stroke-width="1.5" stroke-linecap="round">
-                <path d="M132 428 L138 434 L150 420"/>
-                <path d="M272 458 L278 464 L290 450"/>
-                <path d="M412 428 L418 434 L430 420"/>
-              </g>
-            </svg>
-            <div class="system-map-footer">
-              <div class="map-stat"><span class="map-stat-value">5</span><span class="map-stat-label">System layers</span></div>
-              <div class="map-stat"><span class="map-stat-value">6</span><span class="map-stat-label">Capability steps</span></div>
-              <div class="map-stat"><span class="map-stat-value">5</span><span class="map-stat-label">Engagement modes</span></div>
-            </div>
+        <figure class="arch-figure">
+          <div class="arch-figure-head">
+            <span>System Architecture</span>
+            <span>Illustrative</span>
           </div>
-          <p class="visual-caption">An illustrative view: from physical signals to governed decisions and action.</p>
-        </div>
+          <svg viewBox="0 0 520 380" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Five-layer systems architecture diagram moving from Physical Context through Sensing and Data, Models and AI, Action, to Governance and Learning.">
+            <!-- Subtle engineering grid -->
+            <rect x="0" y="0" width="520" height="380" fill="#FFFFFF" stroke="#E1E4E7"/>
+            <!-- Layer 1 -->
+            <rect x="28" y="24" width="464" height="52" fill="#FFFFFF" stroke="#E1E4E7"/>
+            <text x="46" y="47" fill="#233B53" font-family="Inter, sans-serif" font-size="11" font-weight="600">01</text>
+            <text x="76" y="47" fill="#202124" font-family="Inter, sans-serif" font-size="13" font-weight="600">Physical &amp; Operational Context</text>
+            <text x="76" y="64" fill="#51565B" font-family="Inter, sans-serif" font-size="11">Assets, institutions, power, connectivity, people, decisions</text>
+
+            <line x1="260" y1="76" x2="260" y2="92" stroke="#233B53" stroke-width="1.25"/>
+            <!-- Layer 2 -->
+            <rect x="28" y="92" width="464" height="52" fill="#FFFFFF" stroke="#E1E4E7"/>
+            <text x="46" y="115" fill="#233B53" font-family="Inter, sans-serif" font-size="11" font-weight="600">02</text>
+            <text x="76" y="115" fill="#202124" font-family="Inter, sans-serif" font-size="13" font-weight="600">Sensing &amp; Data Infrastructure</text>
+            <text x="76" y="132" fill="#51565B" font-family="Inter, sans-serif" font-size="11">Signals, records, measurements, structured domain inputs</text>
+
+            <line x1="260" y1="144" x2="260" y2="160" stroke="#233B53" stroke-width="1.25"/>
+            <!-- Layer 3 (Highlighted in Deep Navy border/tint) -->
+            <rect x="28" y="160" width="464" height="54" fill="#233B53" stroke="#233B53"/>
+            <text x="46" y="184" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="11" font-weight="600" opacity="0.8">03</text>
+            <text x="76" y="184" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="13" font-weight="600">Models, AI &amp; Applied Cognition</text>
+            <text x="76" y="201" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="11" opacity="0.82">Digital twins, inference, language &amp; domain-aware reasoning</text>
+
+            <line x1="260" y1="214" x2="260" y2="230" stroke="#233B53" stroke-width="1.25"/>
+            <!-- Layer 4 -->
+            <rect x="28" y="230" width="464" height="52" fill="#FFFFFF" stroke="#E1E4E7"/>
+            <text x="46" y="253" fill="#233B53" font-family="Inter, sans-serif" font-size="11" font-weight="600">04</text>
+            <text x="76" y="253" fill="#202124" font-family="Inter, sans-serif" font-size="13" font-weight="600">Operational Action &amp; Interfaces</text>
+            <text x="76" y="270" fill="#51565B" font-family="Inter, sans-serif" font-size="11">Workflows, software, specialized hardware, autonomous systems</text>
+
+            <line x1="260" y1="282" x2="260" y2="298" stroke="#233B53" stroke-width="1.25"/>
+            <!-- Layer 5 -->
+            <rect x="28" y="298" width="464" height="52" fill="#F5F6F7" stroke="#C6CCD2"/>
+            <text x="46" y="321" fill="#233B53" font-family="Inter, sans-serif" font-size="11" font-weight="600">05</text>
+            <text x="76" y="321" fill="#202124" font-family="Inter, sans-serif" font-size="13" font-weight="600">Governance, Assurance &amp; Learning</text>
+            <text x="76" y="338" fill="#51565B" font-family="Inter, sans-serif" font-size="11">Human oversight, auditability, capability transfer, feedback</text>
+
+            <!-- Feedback loop rail on right -->
+            <path d="M492 324 H506 V50 H492" stroke="#233B53" stroke-width="1.25" stroke-dasharray="3 3"/>
+          </svg>
+          <figcaption>An illustrative view of how NodiVanta connects physical operating conditions to governed decisions and measurable learning.</figcaption>
+        </figure>
       </div>
     </section>
 
-    <section class="capability-strip" aria-label="Core capabilities">
+    <!-- Numbered Value Pillars -->
+    <section class="section section--compact">
       <div class="container">
-        <div class="capability-flow" role="list">
-          <div class="capability-step" role="listitem">
-            <span class="step-num">01</span>
-            <span class="step-name">See</span>
-            <span class="step-desc">Connect data, signals, and operating context.</span>
-          </div>
-          <div class="capability-step" role="listitem">
-            <span class="step-num">02</span>
-            <span class="step-name">Model</span>
-            <span class="step-desc">Represent assets, workflows, and environments.</span>
-          </div>
-          <div class="capability-step" role="listitem">
-            <span class="step-num">03</span>
-            <span class="step-name">Simulate</span>
-            <span class="step-desc">Test scenarios before committing resources.</span>
-          </div>
-          <div class="capability-step" role="listitem">
-            <span class="step-num">04</span>
-            <span class="step-name">Reason</span>
-            <span class="step-desc">Apply AI and domain-aware judgment.</span>
-          </div>
-          <div class="capability-step" role="listitem">
-            <span class="step-num">05</span>
-            <span class="step-name">Act</span>
-            <span class="step-desc">Move decisions into workflows and systems.</span>
-          </div>
-          <div class="capability-step" role="listitem">
-            <span class="step-num">06</span>
-            <span class="step-name">Learn</span>
-            <span class="step-desc">Refine through evidence and feedback.</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-engagements" id="engagements">
-      <div class="container">
-        <div class="section-header section-header--split" data-reveal>
+        <div class="pillars-grid">
           <div>
-            <h2 class="section-title">A clear route from<br>problem to working system.</h2>
+            <span class="pillar-num">01</span>
+            <h2 class="pillar-title">See &amp; Sense</h2>
+            <p class="pillar-desc">Connect fragmented operational data, physical signals, and real institutional context.</p>
           </div>
-          <p class="section-intro">
-            Engage NodiVanta around a defined operational challenge. We help turn it into a system brief, technical design, and a practical pathway to evidence and deployment. Every engagement is scoped before a proposal is issued.
-          </p>
-        </div>
-
-        <div class="engagement-list">
-          <article class="engagement-item" data-reveal>
-            <div class="engagement-index">01</div>
-            <div class="engagement-body">
-              <h3>System Discovery &amp; Assessment</h3>
-              <p>Understand the problem, map assets and workflows, examine available data, and define where intervention is worthwhile.</p>
-            </div>
-            <div class="engagement-deliverable">
-              <span class="deliverable-label">Typical deliverable</span>
-              <span class="deliverable-value">Diagnostic brief, opportunity map, recommended next steps</span>
-            </div>
-          </article>
-
-          <article class="engagement-item" data-reveal>
-            <div class="engagement-index">02</div>
-            <div class="engagement-body">
-              <h3>System Architecture &amp; Design</h3>
-              <p>Specify how digital models, data, sensing, AI, software, hardware, and human decisions fit together in the operating context.</p>
-            </div>
-            <div class="engagement-deliverable">
-              <span class="deliverable-label">Typical deliverable</span>
-              <span class="deliverable-value">System architecture, integration approach, staged implementation plan</span>
-            </div>
-          </article>
-
-          <article class="engagement-item" data-reveal>
-            <div class="engagement-index">03</div>
-            <div class="engagement-body">
-              <h3>Prototype &amp; Pilot Development</h3>
-              <p>Develop the minimum system, test it in a real context, and establish evidence for the next investment or deployment decision.</p>
-            </div>
-            <div class="engagement-deliverable">
-              <span class="deliverable-label">Typical deliverable</span>
-              <span class="deliverable-value">Prototype or pilot, test record, go/revise/stop recommendation</span>
-            </div>
-          </article>
-
-          <article class="engagement-item" data-reveal>
-            <div class="engagement-index">04</div>
-            <div class="engagement-body">
-              <h3>Integration &amp; Deployment</h3>
-              <p>Connect validated systems with existing operations through software, hardware, data, and workflow integration, scoped to confirmed capability and partners.</p>
-            </div>
-            <div class="engagement-deliverable">
-              <span class="deliverable-label">Typical deliverable</span>
-              <span class="deliverable-value">Agreed implementation plan, documentation, testing and support arrangements</span>
-            </div>
-          </article>
-
-          <article class="engagement-item" data-reveal>
-            <div class="engagement-index">05</div>
-            <div class="engagement-body">
-              <h3>Assurance, Stewardship &amp; Capability</h3>
-              <p>Define controls, review points, monitoring responsibilities, knowledge transfer, and lifecycle support suited to the system and institution.</p>
-            </div>
-            <div class="engagement-deliverable">
-              <span class="deliverable-label">Typical deliverable</span>
-              <span class="deliverable-value">Operating protocols, assurance material, capability or stewardship plan</span>
-            </div>
-          </article>
-        </div>
-
-        <div class="section-cta-row">
-          <a href="#contact" class="btn btn-primary">Request a scoped discussion</a>
-          <p class="cta-note">Commercial engagements are scoped by proposal. Integration and ongoing support are confirmed case by case.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-approach section-approach--dark" id="approach">
-      <div class="container approach-grid">
-        <div class="approach-sticky" data-reveal>
-          <h2 class="section-title">Intelligence belongs<br>inside the system.</h2>
-          <p class="section-intro">
-            We begin with the operating conditions and the outcome an institution needs. Technology choices follow from that evidence - not the other way around.
-          </p>
-          <div class="approach-principles">
-            <div class="principle">
-              <span class="principle-marker"></span>
-              <div>
-                <h3>Understand before building</h3>
-                <p>Map assets, flows, decisions, constraints, and the cost of doing nothing.</p>
-              </div>
-            </div>
-            <div class="principle">
-              <span class="principle-marker"></span>
-              <div>
-                <h3>Design for real conditions</h3>
-                <p>Account for data quality, power, connectivity, skills, governance, and procurement realities.</p>
-              </div>
-            </div>
-            <div class="principle">
-              <span class="principle-marker"></span>
-              <div>
-                <h3>Validate before scaling</h3>
-                <p>Define measures and test in context before proposing wider deployment.</p>
-              </div>
-            </div>
+          <div>
+            <span class="pillar-num">02</span>
+            <h2 class="pillar-title">Model &amp; Simulate</h2>
+            <p class="pillar-desc">Represent assets, workflows, and scenarios to test decisions before committing capital.</p>
           </div>
-        </div>
-
-        <div class="approach-visual">
-          <div class="approach-panel" data-reveal>
-            <div class="panel-header">
-              <span class="panel-title">How layers connect</span>
-              <span class="panel-status">Illustrative</span>
-            </div>
-            <div class="layer-stack">
-              <div class="layer">
-                <div class="layer-name">Physical / Professional Context</div>
-                <div class="layer-detail">Assets, workflows, environments, people, decisions</div>
-              </div>
-              <div class="layer-connector" aria-hidden="true"><span></span></div>
-              <div class="layer">
-                <div class="layer-name">Sensing &amp; Data</div>
-                <div class="layer-detail">Signals, records, measurements, operational inputs</div>
-              </div>
-              <div class="layer-connector" aria-hidden="true"><span></span></div>
-              <div class="layer layer--accent">
-                <div class="layer-name">Models, AI &amp; Cognition</div>
-                <div class="layer-detail">Digital twins, inference, profession-aware reasoning</div>
-              </div>
-              <div class="layer-connector" aria-hidden="true"><span></span></div>
-              <div class="layer">
-                <div class="layer-name">Action</div>
-                <div class="layer-detail">Workflows, interfaces, equipment, autonomous systems</div>
-              </div>
-              <div class="layer-connector" aria-hidden="true"><span></span></div>
-              <div class="layer">
-                <div class="layer-name">Governance &amp; Learning</div>
-                <div class="layer-detail">Oversight, auditability, capability transfer, feedback</div>
-              </div>
-            </div>
+          <div>
+            <span class="pillar-num">03</span>
+            <h2 class="pillar-title">Reason &amp; Act</h2>
+            <p class="pillar-desc">Apply domain-aware AI and human judgment directly inside working systems.</p>
+          </div>
+          <div>
+            <span class="pillar-num">04</span>
+            <h2 class="pillar-title">Govern &amp; Learn</h2>
+            <p class="pillar-desc">Keep accountability visible and refine every system through documented evidence.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section section-sectors" id="sectors">
+    <!-- Immediately Offerable Engagements -->
+    <section class="section section--surface" id="engagements">
       <div class="container">
-        <div class="section-header" data-reveal>
-          <h2 class="section-title">Where systems matter most.</h2>
-          <p class="section-intro">We prioritize environments where fragmented information, physical operations, and consequential decisions need to work as one system.</p>
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Services · Available Now</span>
+            <h2 class="h2-section">A clear route from problem to working system.</h2>
+          </div>
+          <p class="lead">
+            Engage NodiVanta around a defined operational challenge. Every assignment is scoped before a proposal is issued; integration and ongoing support are confirmed case by case.
+          </p>
+        </div>
+
+        <div class="ledger">
+          <article class="ledger-row">
+            <span class="ledger-num">01</span>
+            <div class="ledger-main">
+              <h3>System Discovery &amp; Assessment</h3>
+              <p>Map assets, workflows, available data, and operating constraints to define where intervention is worthwhile.</p>
+            </div>
+            <div class="ledger-aside">
+              <span class="ledger-label">Typical deliverable</span>
+              <span class="ledger-value">Diagnostic brief, opportunity map, recommended next steps</span>
+            </div>
+          </article>
+
+          <article class="ledger-row">
+            <span class="ledger-num">02</span>
+            <div class="ledger-main">
+              <h3>System Architecture &amp; Design</h3>
+              <p>Specify how models, data, sensing, AI, software, hardware, and human decisions fit together in context.</p>
+            </div>
+            <div class="ledger-aside">
+              <span class="ledger-label">Typical deliverable</span>
+              <span class="ledger-value">System architecture, integration approach, staged plan</span>
+            </div>
+          </article>
+
+          <article class="ledger-row">
+            <span class="ledger-num">03</span>
+            <div class="ledger-main">
+              <h3>Prototype &amp; Pilot Development</h3>
+              <p>Build the minimum viable system, test it in a real environment, and establish evidence for the next decision.</p>
+            </div>
+            <div class="ledger-aside">
+              <span class="ledger-label">Typical deliverable</span>
+              <span class="ledger-value">Working prototype or pilot, test record, go/revise/stop brief</span>
+            </div>
+          </article>
+
+          <article class="ledger-row">
+            <span class="ledger-num">04</span>
+            <div class="ledger-main">
+              <h3>Integration &amp; Deployment</h3>
+              <p>Connect validated designs with existing operations through software, hardware, data, and workflow integration.</p>
+            </div>
+            <div class="ledger-aside">
+              <span class="ledger-label">Typical deliverable</span>
+              <span class="ledger-value">Implementation plan, documentation, testing &amp; support scope</span>
+            </div>
+          </article>
+
+          <article class="ledger-row">
+            <span class="ledger-num">05</span>
+            <div class="ledger-main">
+              <h3>Assurance, Stewardship &amp; Capability</h3>
+              <p>Define oversight controls, review points, monitoring responsibilities, and institutional knowledge transfer.</p>
+            </div>
+            <div class="ledger-aside">
+              <span class="ledger-label">Typical deliverable</span>
+              <span class="ledger-value">Operating protocols, assurance material, capability plan</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="hero-actions" style="margin-top: 40px;">
+          <a href="contact.html?interest=System%20Challenge" class="btn btn-primary">Request a scoped discussion</a>
+          <a href="programs.html" class="text-link">
+            View active R&amp;D programs
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Ecosystem Initiatives (First 3 given prominence as requested) -->
+    <section class="section" id="ecosystem-preview">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">NodiVanta Ecosystem</span>
+            <h2 class="h2-section">Complementary initiatives across data, talent, and research.</h2>
+          </div>
+          <p class="lead">
+            Alongside commissioned work, NodiVanta is designing a connected ecosystem spanning AI and data infrastructure, innovation and talent development, and industry research. Each initiative is presented with its current maturity.
+          </p>
+        </div>
+
+        <div class="ecosystem-preview-grid">
+          <article class="eco-preview-item">
+            <div class="eco-preview-top">
+              <span class="eco-pillar-tag">AI &amp; Data Infrastructure</span>
+              <span class="status-label">In design</span>
+            </div>
+            <h3>Local Language Model Hub</h3>
+            <p>A structured initiative to support community-driven training and evaluation of local-language models — beginning with Uganda and designed with a country architecture for future African expansion.</p>
+            <div class="eco-preview-foot">
+              <span class="eco-geo">Initial focus: Uganda</span>
+              <a href="ecosystem.html#language-hub" class="text-link">
+                Learn more
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="eco-preview-item">
+            <div class="eco-preview-top">
+              <span class="eco-pillar-tag">AI &amp; Data Infrastructure</span>
+              <span class="status-label">In design</span>
+            </div>
+            <h3>Rwanda Applied Intelligence &amp; Robotics Data Hub</h3>
+            <p>An initiative to help contributors in Rwanda structure domain knowledge across everyday tasks and priority systems — building a future foundation for applied intelligence and embodied robotics.</p>
+            <div class="eco-preview-foot">
+              <span class="eco-geo">Initial focus: Rwanda</span>
+              <a href="ecosystem.html#rwanda-data-hub" class="text-link">
+                Learn more
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="eco-preview-item">
+            <div class="eco-preview-top">
+              <span class="eco-pillar-tag">Innovation &amp; Talent</span>
+              <span class="status-label">Conceptualised</span>
+            </div>
+            <h3>NodiVanta Builders &amp; Challenges</h3>
+            <p>A planned community of builders connecting curated innovation challenges, practical technical sprints, a monthly newsletter, and periodic online gatherings to develop applied talent.</p>
+            <div class="eco-preview-foot">
+              <span class="eco-geo">Community pipeline</span>
+              <a href="ecosystem.html#builders-challenges" class="text-link">
+                Learn more
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <div class="hero-actions" style="margin-top: 32px;">
+          <a href="ecosystem.html" class="btn btn-secondary">View all 5 ecosystem initiatives</a>
+          <span class="body-text" style="font-size: var(--text-sm);">Includes Skillfield &amp; Technovation Fellowship, plus PPi &amp; Education/Industry Research.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Priority Sectors -->
+    <section class="section section--bordered" id="sectors">
+      <div class="container">
+        <div class="section-head--stack">
+          <span class="eyebrow">Priority Sectors</span>
+          <h2 class="h2-section">Where integrated systems matter most.</h2>
+          <p class="lead">
+            We focus on environments where fragmented information, physical operations, and consequential decisions must work together — while remaining open to any sector facing complex system challenges.
+          </p>
         </div>
 
         <div class="sectors-grid">
-          <article class="sector-card" data-reveal>
-            <div class="sector-top">
-              <span class="sector-num">01</span>
-              <h3>Education</h3>
-            </div>
+          <article class="sector-col">
+            <span class="sector-num">01</span>
+            <h3>Education</h3>
             <p>Assessment workflows, learner progression, institutional planning, and operating capacity across universities, schools, and education agencies.</p>
-            <ul class="sector-apps">
+            <ul class="simple-list">
               <li>Assessment and grading workflows</li>
               <li>Institutional operating intelligence</li>
               <li>Planning and resource scenarios</li>
             </ul>
           </article>
 
-          <article class="sector-card" data-reveal>
-            <div class="sector-top">
-              <span class="sector-num">02</span>
-              <h3>Health</h3>
-            </div>
-            <p>Facility networks, service demand, workforce and resource planning, and operational visibility across health systems.</p>
-            <ul class="sector-apps">
+          <article class="sector-col">
+            <span class="sector-num">02</span>
+            <h3>Health</h3>
+            <p>Facility networks, service demand, workforce and resource planning, and operational visibility across complex health systems.</p>
+            <ul class="simple-list">
               <li>Capacity and demand modeling</li>
               <li>Facility and service coordination</li>
               <li>Operational planning scenarios</li>
             </ul>
           </article>
 
-          <article class="sector-card" data-reveal>
-            <div class="sector-top">
-              <span class="sector-num">03</span>
-              <h3>Agriculture &amp; Food Systems</h3>
-            </div>
+          <article class="sector-col">
+            <span class="sector-num">03</span>
+            <h3>Agriculture &amp; Food Systems</h3>
             <p>Production, water, climate exposure, processing, and supply-chain intelligence across agricultural and food operations.</p>
-            <ul class="sector-apps">
+            <ul class="simple-list">
               <li>Resource and irrigation visibility</li>
               <li>Production and logistics planning</li>
               <li>Field monitoring concepts</li>
@@ -403,246 +411,92 @@
           </article>
         </div>
 
-        <div class="sectors-extended">
-          <p class="extended-label">Also applicable to</p>
-          <div class="extended-tags">
-            <span class="tag">Water &amp; Utilities</span>
-            <span class="tag">Manufacturing</span>
-            <span class="tag">Infrastructure &amp; Cities</span>
-            <span class="tag">Resource Industries</span>
-            <span class="tag">Professional &amp; Knowledge Work</span>
-          </div>
+        <div class="extended-sectors">
+          <strong>Also applicable to</strong>
+          <span>Water &amp; Utilities</span>
+          <span>·</span>
+          <span>Manufacturing</span>
+          <span>·</span>
+          <span>Infrastructure &amp; Cities</span>
+          <span>·</span>
+          <span>Resource Industries</span>
+          <span>·</span>
+          <span>Professional &amp; Knowledge Work</span>
         </div>
       </div>
     </section>
 
-    <section class="statement-band" aria-label="Design principle">
-      <div class="container statement-band-inner" data-reveal>
-        <p class="statement-text">Designed for the conditions where systems must actually work.</p>
-        <p class="statement-sub">Power, connectivity, governance, capacity, and operating reality are inputs to the design - not exceptions handled later.</p>
-      </div>
-    </section>
-
-    <section class="section section-programs" id="programs">
-      <div class="container">
-        <div class="section-header section-header--split" data-reveal>
-          <div>
-            <h2 class="section-title">Current systems<br>under development.</h2>
-          </div>
-          <p class="section-intro">
-            Alongside commissioned client work, NodiVanta is developing product and R&amp;D programs. Each is presented with its current stage - no deployed or proven-performance claims.
-          </p>
+    <!-- Single Closing Navy CTA Band -->
+    <section class="cta-band">
+      <div class="container cta-band-inner">
+        <div>
+          <span class="eyebrow eyebrow--light">Start a conversation</span>
+          <h2>Bring us a system problem worth solving.</h2>
+          <p>Share the operational system you are responsible for, what is constrained, and the outcome you need. We review every enquiry for fit before proposing a scoped next step.</p>
         </div>
-
-        <div class="programs-grid">
-          <article class="program-card program-card--featured program-card--prototype" data-reveal>
-            <div class="program-meta">
-              <span class="program-category">Physical Workflow Intelligence</span>
-              <span class="status-badge status-badge--prototype">Concept to prototype</span>
-            </div>
-            <h3>Grading Box</h3>
-            <p class="program-desc">A proposed offline-capable, solar-powered AI-assisted assessment workstation intended to help authorized educators process scripts with human oversight.</p>
-            <div class="program-detail">
-              <span class="detail-label">Intended value</span>
-              <span class="detail-value">Reduce processing burden and support consistent assessment workflows, subject to validation.</span>
-            </div>
-          </article>
-
-          <article class="program-card program-card--prototype" data-reveal>
-            <div class="program-meta">
-              <span class="program-category">Infrastructure &amp; Environment Intelligence</span>
-              <span class="status-badge status-badge--prototype">Concept to prototype</span>
-            </div>
-            <h3>TwinWaters</h3>
-            <p class="program-desc">A proposed digital-twin approach for water networks, combining asset data, sensing, and scenario tools beginning with a defined operating zone.</p>
-            <div class="program-detail">
-              <span class="detail-label">Intended value</span>
-              <span class="detail-value">Improve zone-level visibility, loss investigation, and planning decisions, subject to pilot evidence.</span>
-            </div>
-          </article>
-
-          <article class="program-card program-card--dev" data-reveal>
-            <div class="program-meta">
-              <span class="program-category">Professional Cognition</span>
-              <span class="status-badge status-badge--dev">Under development</span>
-            </div>
-            <h3>NodiVanta Praxis</h3>
-            <p class="program-desc">A profession-aware cognition system being designed to support research, analysis, reasoning, planning, and decisions within the methods and standards of specialized practice.</p>
-            <div class="program-detail">
-              <span class="detail-label">Intended value</span>
-              <span class="detail-value">Help specialists handle complex work with greater speed, consistency, and control, subject to domain validation.</span>
-            </div>
-          </article>
-
-          <article class="program-card program-card--rd" data-reveal>
-            <div class="program-meta">
-              <span class="program-category">Autonomous Physical Systems</span>
-              <span class="status-badge status-badge--rd">R&amp;D</span>
-            </div>
-            <h3>NodiVanta Autonomous Systems</h3>
-            <p class="program-desc">An R&amp;D range for rugged autonomous machines combining sensing, edge intelligence, and physical action. Axiom is the planned underlying platform across ground, aerial, aquatic, and stationary contexts.</p>
-            <div class="program-detail">
-              <span class="detail-label">Intended value</span>
-              <span class="detail-value">Extend safe, useful automation into demanding environments where the operating case justifies it.</span>
-            </div>
-          </article>
+        <div class="cta-band-actions">
+          <a href="contact.html" class="btn btn-light">Contact our team</a>
+          <a href="ecosystem.html" class="btn btn-outline-light">Explore Ecosystem</a>
         </div>
       </div>
     </section>
-
-    <section class="section section-about" id="about">
-      <div class="container about-grid">
-        <div class="about-main" data-reveal>
-          <h2 class="section-title">Built from Africa,<br>designed for real constraints.</h2>
-          <p class="about-lead">
-            NodiVanta is a Rwanda-based systems technology company working with governments, institutions, and industry to design intelligent digital and physical systems around complex operational needs.
-          </p>
-          <p class="about-body">
-            We work across data, AI and inference, digital twins, sensing, software, specialized hardware, professional cognition, and autonomous systems - together with the workflows and governance through which institutions make decisions and deliver services. Variations in power, connectivity, institutional capacity, and infrastructure are engineering inputs, not afterthoughts.
-          </p>
-        </div>
-        <div class="about-aside" data-reveal>
-          <div class="aside-block">
-            <h3>What guides the work</h3>
-            <ul class="principle-list">
-              <li><strong>Human accountability</strong><span>Consequential decisions keep responsible human oversight visible.</span></li>
-              <li><strong>Evidence before claims</strong><span>Performance and impact are validated through prototypes and pilots, not assumed.</span></li>
-              <li><strong>Governance by design</strong><span>Security, auditability, maintainability, and capability transfer are requirements.</span></li>
-              <li><strong>Context first</strong><span>System design starts with the problem and the available operating environment.</span></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-contact" id="contact">
-      <div class="container contact-grid">
-        <div class="contact-copy" data-reveal>
-          <h2 class="section-title">Bring us a system<br>problem worth solving.</h2>
-          <p class="section-intro">
-            Tell us what system you are responsible for, what is constrained, and what outcome you need. We review every enquiry and respond if there is a clear fit for a scoped next step.
-          </p>
-
-          <div class="process-steps">
-            <div class="process-step">
-              <span class="process-num">01</span>
-              <div>
-                <h3>Send your challenge</h3>
-                <p>Share your organization, system context, and the decision or outcome you need to improve.</p>
-              </div>
-            </div>
-            <div class="process-step">
-              <span class="process-num">02</span>
-              <div>
-                <h3>We review for fit</h3>
-                <p>We assess whether the problem is suited to a scoped assessment, design assignment, prototype, or pilot.</p>
-              </div>
-            </div>
-            <div class="process-step">
-              <span class="process-num">03</span>
-              <div>
-                <h3>Define the next step</h3>
-                <p>If there is a fit, we propose a clear scope, deliverables, and engagement path before any work begins.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="contact-assurance">
-            <p><strong>Based in Kigali, Rwanda.</strong> Working with institutions across Africa and internationally.</p>
-            <p>We review enquiries promptly during business days and follow up when there is a clear fit for a scoped next step. A capability statement is available on request.</p>
-            <p>We treat enquiry details with discretion. Please do not send confidential records, personal health information, or restricted operational data by email.</p>
-          </div>
-        </div>
-
-        <div class="contact-card" data-reveal>
-          <div class="contact-card-inner">
-            <p class="contact-card-label">Start the conversation</p>
-            <p class="contact-card-text">A short, structured note helps us understand your context quickly.</p>
-
-            <form id="enquiry-form" class="enquiry-form" novalidate>
-              <div class="field">
-                <label for="name">Full name</label>
-                <input id="name" name="name" type="text" autocomplete="name" required aria-invalid="false" aria-describedby="name-error" placeholder="Your name">
-                <p class="field-error" id="name-error"></p>
-              </div>
-              <div class="field">
-                <label for="org">Organization</label>
-                <input id="org" name="organization" type="text" autocomplete="organization" required aria-invalid="false" aria-describedby="org-error" placeholder="Institution or company">
-                <p class="field-error" id="org-error"></p>
-              </div>
-              <div class="field-row">
-                <div class="field">
-                  <label for="email">Work email</label>
-                  <input id="email" name="email" type="email" autocomplete="email" required aria-invalid="false" aria-describedby="email-error" placeholder="you@organization.com">
-                  <p class="field-error" id="email-error"></p>
-                </div>
-                <div class="field">
-                  <label for="type">Enquiry type</label>
-                  <select id="type" name="type" aria-describedby="type-error">
-                    <option value="System Challenge">System challenge</option>
-                    <option value="Procurement">Procurement / capability</option>
-                    <option value="Pilot Partnership">Pilot / partnership</option>
-                    <option value="Research Collaboration">Research collaboration</option>
-                    <option value="Other">Other</option>
-                  </select>
-                  <p class="field-error" id="type-error"></p>
-                </div>
-              </div>
-              <div class="field">
-                <label for="message">System challenge</label>
-                <textarea id="message" name="message" rows="4" required aria-invalid="false" aria-describedby="message-error" placeholder="What system are you responsible for, what is constrained, and what outcome do you need?"></textarea>
-                <p class="field-error" id="message-error"></p>
-              </div>
-              <button type="submit" class="btn btn-primary btn-full">Send enquiry</button>
-              <p class="form-note">Submitting opens your email client with a pre-filled message to <a href="mailto:hello@nodivanta.com" class="inline-link">hello@nodivanta.com</a>. If it does not open, email us directly with your organization, context, and desired outcome.</p>
-              <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-            </form>
-          </div>
-        </div>
-      </div>
-    </section>
-
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-grid">
-      <div class="footer-brand">
-        <a class="brand" href="#top" aria-label="NodiVanta home">
-          <span class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="8" cy="8" r="2.5" fill="currentColor"/>
-              <circle cx="24" cy="8" r="2.5" fill="currentColor"/>
-              <circle cx="8" cy="24" r="2.5" fill="currentColor"/>
-              <circle cx="24" cy="24" r="2.5" fill="currentColor"/>
-              <circle cx="16" cy="16" r="3" fill="currentColor"/>
-              <path d="M10 9.5L14 14M18 14L22 9.5M10 22.5L14 18M18 18L22 22.5M8 10.5V21.5M24 10.5V21.5M10.5 8H21.5M10.5 24H21.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-            </svg>
-          </span>
-          <span class="brand-wordmark">NodiVanta</span>
-        </a>
-        <p class="footer-tagline">Intelligence built for the real world.</p>
-        <p class="footer-small">Systems technology for institutions responsible for complex real-world operations.</p>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="NodiVanta home">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="8" cy="8" r="2.5" fill="currentColor"/>
+                <circle cx="24" cy="8" r="2.5" fill="currentColor"/>
+                <circle cx="8" cy="24" r="2.5" fill="currentColor"/>
+                <circle cx="24" cy="24" r="2.5" fill="currentColor"/>
+                <circle cx="16" cy="16" r="3" fill="currentColor"/>
+                <path d="M10 9.5L14 14M18 14L22 9.5M10 22.5L14 18M18 18L22 22.5M8 10.5V21.5M24 10.5V21.5M10.5 8H21.5M10.5 24H21.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span>NodiVanta</span>
+          </a>
+          <p>Intelligence built for the real world. Systems technology for institutions responsible for complex real-world operations.</p>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">Capabilities</h2>
+          <div class="footer-links">
+            <a href="index.html#engagements">Core Engagements</a>
+            <a href="programs.html">R&amp;D Programs</a>
+            <a href="programs.html#architecture">Systems Approach</a>
+            <a href="index.html#sectors">Priority Sectors</a>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">Ecosystem &amp; Company</h2>
+          <div class="footer-links">
+            <a href="ecosystem.html">Ecosystem Overview</a>
+            <a href="ecosystem.html#ai-data">AI &amp; Data Hubs</a>
+            <a href="ecosystem.html#innovation-talent">Innovation &amp; Talent</a>
+            <a href="about.html">About NodiVanta</a>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">Contact</h2>
+          <div class="footer-links">
+            <a href="contact.html">Enquiry Form</a>
+            <a href="mailto:hello@nodivanta.com">hello@nodivanta.com</a>
+            <span class="footer-meta-text">Kigali, Rwanda</span>
+          </div>
+        </div>
       </div>
 
-      <div class="footer-col">
-        <h2 class="footer-heading">Company</h2>
-        <a href="#engagements">Engagements</a>
-        <a href="#approach">Approach</a>
-        <a href="#sectors">Sectors</a>
-        <a href="#programs">Programs</a>
-        <a href="#about">About</a>
+      <div class="footer-bottom">
+        <p>&copy; 2026 NodiVanta. All rights reserved.</p>
+        <p class="footer-bottom-note">All programme and initiative statuses reflect current development maturity. No unvalidated performance claims are published.</p>
+        <a href="#top" class="text-link">Back to top</a>
       </div>
-
-      <div class="footer-col">
-        <h2 class="footer-heading">Connect</h2>
-        <a href="#contact">Discuss a System Challenge</a>
-        <a href="mailto:hello@nodivanta.com?subject=Partnership%20Enquiry%20%E2%80%94%20NodiVanta">Partnership Enquiry</a>
-        <span class="footer-location">Kigali, Rwanda</span>
-      </div>
-    </div>
-    <div class="container footer-bottom">
-      <p>&copy; 2026 NodiVanta. All rights reserved.</p>
-      <p class="footer-note">Program statuses and capabilities described accurately as of this draft. No performance claims are made without validation.</p>
     </div>
   </footer>
 

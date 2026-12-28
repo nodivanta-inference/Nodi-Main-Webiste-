@@ -174,13 +174,13 @@
     });
   });
 
-  // Subtle lightweight inference-platform canvas placeholder in hero stage (until user drops in video/Lottie)
+  // Full-bleed edge-to-edge inference-platform canvas background (replace with MP4/WebM when generated)
   const heroCanvas = document.getElementById('hero-inference-canvas');
   if (heroCanvas && heroCanvas.getContext && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const ctx = heroCanvas.getContext('2d');
     let rafId = null;
     const resize = () => {
-      const rect = heroCanvas.getBoundingClientRect();
+      const rect = heroCanvas.parentElement.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       heroCanvas.width = rect.width * dpr;
       heroCanvas.height = rect.height * dpr;
@@ -189,74 +189,90 @@
     resize();
     window.addEventListener('resize', resize);
 
-    const nodes = [
-      { rx: 0.16, ry: 0.24, label: 'Health' },
-      { rx: 0.14, ry: 0.56, label: 'Education' },
-      { rx: 0.22, ry: 0.82, label: 'Water & Agri' },
-      { rx: 0.84, ry: 0.24, label: 'Workflows' },
-      { rx: 0.86, ry: 0.56, label: 'Client Apps' },
-      { rx: 0.78, ry: 0.82, label: 'Field Units' }
+    const sources = [
+      { rx: 0.42, ry: 0.16, label: 'Health' },
+      { rx: 0.38, ry: 0.46, label: 'Education' },
+      { rx: 0.44, ry: 0.78, label: 'Water & Agri' },
+      { rx: 0.56, ry: 0.90, label: 'Sensors' }
+    ];
+    const outputs = [
+      { rx: 0.90, ry: 0.18, label: 'Client Apps' },
+      { rx: 0.93, ry: 0.48, label: 'Workflows' },
+      { rx: 0.88, ry: 0.78, label: 'Field Systems' }
     ];
 
     let t = 0;
     const draw = () => {
       const w = heroCanvas.clientWidth;
       const h = heroCanvas.clientHeight;
-      const cx = w * 0.5;
-      const cy = h * 0.5;
+      const cx = w * 0.69;
+      const cy = h * 0.49;
       ctx.clearRect(0, 0, w, h);
 
-      // Subtle concentric rings around inference core
-      [58, 108, 160].forEach((r, i) => {
+      // Subtle architectural grid across the whole hero canvas
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.035)';
+      ctx.lineWidth = 1;
+      const step = 64;
+      for (let x = 0; x < w; x += step) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+      }
+      for (let y = 0; y < h; y += step) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+      }
+
+      // Expansive concentric rings centered in the right open space
+      [70, 130, 200, 290, 400].forEach((r, i) => {
         ctx.beginPath();
         ctx.arc(cx, cy, r, 0, Math.PI * 2);
-        ctx.strokeStyle = i === 0 ? 'rgba(35, 59, 83, 0.22)' : 'rgba(35, 59, 83, 0.08)';
+        ctx.strokeStyle = i < 2 ? 'rgba(255, 255, 255, 0.12)' : 'rgba(255, 255, 255, 0.05)';
         ctx.lineWidth = 1;
         ctx.stroke();
       });
 
-      // Connecting paths + moving inference pulses
-      nodes.forEach((n, i) => {
-        const nx = w * n.rx;
-        const ny = h * n.ry;
+      const drawStream = (node, i, outbound) => {
+        const nx = w * node.rx;
+        const ny = h * node.ry;
         ctx.beginPath();
         ctx.moveTo(nx, ny);
         ctx.lineTo(cx, cy);
-        ctx.strokeStyle = 'rgba(35, 59, 83, 0.16)';
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
         ctx.lineWidth = 1;
         ctx.stroke();
 
-        const progress = ((t * 0.0045) + i * 0.17) % 1;
-        const isOutbound = i >= 3;
-        const px = isOutbound ? cx + (nx - cx) * progress : nx + (cx - nx) * progress;
-        const py = isOutbound ? cy + (ny - cy) * progress : ny + (cy - ny) * progress;
+        const progress = ((t * 0.004) + i * 0.23) % 1;
+        const px = outbound ? cx + (nx - cx) * progress : nx + (cx - nx) * progress;
+        const py = outbound ? cy + (ny - cy) * progress : ny + (cy - ny) * progress;
         ctx.beginPath();
         ctx.arc(px, py, 3, 0, Math.PI * 2);
-        ctx.fillStyle = '#233B53';
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
         ctx.fill();
 
-        // Outer node
         ctx.beginPath();
         ctx.arc(nx, ny, 4.5, 0, Math.PI * 2);
-        ctx.fillStyle = '#FFFFFF';
+        ctx.fillStyle = '#132333';
         ctx.fill();
-        ctx.strokeStyle = '#233B53';
-        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.65)';
+        ctx.lineWidth = 1.4;
         ctx.stroke();
 
-        ctx.font = '500 11px Inter, sans-serif';
-        ctx.fillStyle = '#51565B';
-        ctx.textAlign = 'center';
-        ctx.fillText(n.label, nx, ny + 18);
-      });
+        if (w >= 760) {
+          ctx.font = '500 11px Inter, sans-serif';
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.62)';
+          ctx.textAlign = 'center';
+          ctx.fillText(node.label, nx, ny + 18);
+        }
+      };
+
+      sources.forEach((n, i) => drawStream(n, i, false));
+      outputs.forEach((n, i) => drawStream(n, i + 2, true));
 
       // Central NodiVanta inference core
       ctx.beginPath();
-      ctx.arc(cx, cy, 34, 0, Math.PI * 2);
-      ctx.fillStyle = '#233B53';
-      ctx.fill();
-      ctx.font = '600 11px Inter, sans-serif';
+      ctx.arc(cx, cy, 42, 0, Math.PI * 2);
       ctx.fillStyle = '#FFFFFF';
+      ctx.fill();
+      ctx.font = '600 12px Inter, sans-serif';
+      ctx.fillStyle = '#233B53';
       ctx.textAlign = 'center';
       ctx.fillText('Inference', cx, cy + 4);
 

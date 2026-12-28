@@ -101,10 +101,19 @@
   </header>
 
   <main id="main">
-    <!-- Hero: Copy left, Dedicated Inference Animation Stage right -->
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy">
+    <!-- Full-bleed Hero: Edge-to-edge background stage + left editorial copy -->
+    <section class="hero" aria-label="NodiVanta introduction">
+      <div class="hero-bg-stage" id="hero-animation-stage" aria-hidden="true">
+        <!-- When your generated animation video is ready, replace the canvas below with:
+             <video autoplay loop muted playsinline poster="hero-poster.jpg">
+               <source src="hero-inference.mp4" type="video/mp4">
+             </video> -->
+        <canvas class="hero-stage-canvas" id="hero-inference-canvas"></canvas>
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="hero-content">
           <h1 class="display-title">
             Intelligence built for the <span class="accent">real world.</span>
           </h1>
@@ -112,19 +121,13 @@
             NodiVanta builds inference-powered systems for governments, institutions, and industry. Our platform direction lets organizations connect real-world data and build their own applications and workflows on top.
           </p>
           <div class="hero-actions">
-            <a href="contact.html" class="btn btn-primary">Discuss a system challenge</a>
-            <a href="ecosystem.html" class="btn btn-outline">Explore the Ecosystem</a>
+            <a href="contact.html" class="btn btn-white">Discuss a system challenge</a>
+            <a href="ecosystem.html" class="btn btn-ghost-light">Explore the Ecosystem</a>
           </div>
           <div class="hero-facts">
             <span><strong>Base:</strong> Kigali, Rwanda</span>
             <span><strong>Model:</strong> Scoped by proposal before build</span>
           </div>
-        </div>
-
-        <!-- Dedicated Hero Animation Slot (replace canvas with generated MP4/WebM/Lottie when ready) -->
-        <div class="hero-stage" id="hero-animation-stage" aria-label="Inference platform animation">
-          <canvas class="hero-stage-canvas" id="hero-inference-canvas"></canvas>
-          <span class="hero-stage-caption">Inference core · Inputs to institutional workflows</span>
         </div>
       </div>
     </section>

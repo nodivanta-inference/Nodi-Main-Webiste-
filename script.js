@@ -137,19 +137,134 @@
     });
   }
 
-  // Interactive System Stack Explorer (Homepage hero)
-  const stackTabs = Array.from(document.querySelectorAll('.stack-tab'));
-  if (stackTabs.length) {
-    const titleEl = document.getElementById('stack-readout-title');
-    const descEl = document.getElementById('stack-readout-desc');
-    const selectTab = (tab) => {
-      stackTabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
-      if (titleEl) titleEl.textContent = tab.dataset.title || '';
-      if (descEl) descEl.textContent = tab.dataset.desc || '';
+  // Reusable Horizontal Pill-Tab Groups (supports keyboard arrow nav + clean panel toggle)
+  const tabGroups = Array.from(document.querySelectorAll('[data-tab-group]'));
+  tabGroups.forEach((group) => {
+    const tabs = Array.from(group.querySelectorAll('[role="tab"]'));
+    const panels = Array.from(group.querySelectorAll('[role="tabpanel"]'));
+    if (!tabs.length) return;
+
+    const activate = (tab) => {
+      const targetId = tab.getAttribute('aria-controls');
+      tabs.forEach((t) => {
+        const isActive = t === tab;
+        t.setAttribute('aria-selected', String(isActive));
+        t.setAttribute('tabindex', isActive ? '0' : '-1');
+      });
+      panels.forEach((p) => {
+        p.hidden = p.id !== targetId;
+      });
     };
-    stackTabs.forEach((tab) => {
-      tab.addEventListener('click', () => selectTab(tab));
+
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => activate(tab));
+      tab.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          const next = tabs[(idx + 1) % tabs.length];
+          activate(next);
+          next.focus();
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          const prev = tabs[(idx - 1 + tabs.length) % tabs.length];
+          activate(prev);
+          prev.focus();
+        }
+      });
     });
+  });
+
+  // Subtle lightweight inference-platform canvas placeholder in hero stage (until user drops in video/Lottie)
+  const heroCanvas = document.getElementById('hero-inference-canvas');
+  if (heroCanvas && heroCanvas.getContext && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const ctx = heroCanvas.getContext('2d');
+    let rafId = null;
+    const resize = () => {
+      const rect = heroCanvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      heroCanvas.width = rect.width * dpr;
+      heroCanvas.height = rect.height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize();
+    window.addEventListener('resize', resize);
+
+    const nodes = [
+      { rx: 0.16, ry: 0.24, label: 'Health' },
+      { rx: 0.14, ry: 0.56, label: 'Education' },
+      { rx: 0.22, ry: 0.82, label: 'Water & Agri' },
+      { rx: 0.84, ry: 0.24, label: 'Workflows' },
+      { rx: 0.86, ry: 0.56, label: 'Client Apps' },
+      { rx: 0.78, ry: 0.82, label: 'Field Units' }
+    ];
+
+    let t = 0;
+    const draw = () => {
+      const w = heroCanvas.clientWidth;
+      const h = heroCanvas.clientHeight;
+      const cx = w * 0.5;
+      const cy = h * 0.5;
+      ctx.clearRect(0, 0, w, h);
+
+      // Subtle concentric rings around inference core
+      [58, 108, 160].forEach((r, i) => {
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.strokeStyle = i === 0 ? 'rgba(35, 59, 83, 0.22)' : 'rgba(35, 59, 83, 0.08)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      });
+
+      // Connecting paths + moving inference pulses
+      nodes.forEach((n, i) => {
+        const nx = w * n.rx;
+        const ny = h * n.ry;
+        ctx.beginPath();
+        ctx.moveTo(nx, ny);
+        ctx.lineTo(cx, cy);
+        ctx.strokeStyle = 'rgba(35, 59, 83, 0.16)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        const progress = ((t * 0.0045) + i * 0.17) % 1;
+        const isOutbound = i >= 3;
+        const px = isOutbound ? cx + (nx - cx) * progress : nx + (cx - nx) * progress;
+        const py = isOutbound ? cy + (ny - cy) * progress : ny + (cy - ny) * progress;
+        ctx.beginPath();
+        ctx.arc(px, py, 3, 0, Math.PI * 2);
+        ctx.fillStyle = '#233B53';
+        ctx.fill();
+
+        // Outer node
+        ctx.beginPath();
+        ctx.arc(nx, ny, 4.5, 0, Math.PI * 2);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fill();
+        ctx.strokeStyle = '#233B53';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.font = '500 11px Inter, sans-serif';
+        ctx.fillStyle = '#51565B';
+        ctx.textAlign = 'center';
+        ctx.fillText(n.label, nx, ny + 18);
+      });
+
+      // Central NodiVanta inference core
+      ctx.beginPath();
+      ctx.arc(cx, cy, 34, 0, Math.PI * 2);
+      ctx.fillStyle = '#233B53';
+      ctx.fill();
+      ctx.font = '600 11px Inter, sans-serif';
+      ctx.fillStyle = '#FFFFFF';
+      ctx.textAlign = 'center';
+      ctx.fillText('Inference', cx, cy + 4);
+
+      t += 1;
+      rafId = window.requestAnimationFrame(draw);
+    };
+    rafId = window.requestAnimationFrame(draw);
+    window.addEventListener('beforeunload', () => { if (rafId) cancelAnimationFrame(rafId); });
   }
 
   // Polarity-flip Expandable Cards (Engagements, Ecosystem, Programs)

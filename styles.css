@@ -309,7 +309,8 @@ button { background: none; border: none; padding: 0; cursor: pointer; }
 }
 
 /* ==========================================================================
-   Header & Navigation (Crisp white bar, Satlyt-style active bar + dropdowns)
+   Header & Navigation
+   Floats transparently over 100vh immersive hero at top; turns solid white on scroll
    ========================================================================== */
 .site-header {
   position: sticky;
@@ -317,10 +318,51 @@ button { background: none; border: none; padding: 0; cursor: pointer; }
   z-index: 100;
   background: var(--bg);
   border-bottom: 1px solid var(--border);
-  transition: border-color var(--t-fast);
+  transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease;
 }
 .site-header.is-scrolled {
   border-bottom-color: var(--border-strong);
+}
+
+/* Homepage overlay mode at top of hero */
+body.has-immersive-hero .site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+body.has-immersive-hero .site-header:not(.is-solid) {
+  background: transparent;
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+}
+body.has-immersive-hero .site-header:not(.is-solid) .brand,
+body.has-immersive-hero .site-header:not(.is-solid) .brand-mark {
+  color: #FFFFFF;
+}
+body.has-immersive-hero .site-header:not(.is-solid) .nav-link,
+body.has-immersive-hero .site-header:not(.is-solid) .nav-dropdown-toggle {
+  color: rgba(255, 255, 255, 0.84);
+}
+body.has-immersive-hero .site-header:not(.is-solid) .nav-link:hover,
+body.has-immersive-hero .site-header:not(.is-solid) .nav-dropdown-toggle:hover,
+body.has-immersive-hero .site-header:not(.is-solid) .nav-link[aria-current="page"] {
+  color: #FFFFFF;
+}
+body.has-immersive-hero .site-header:not(.is-solid) .nav-link[aria-current="page"]::after {
+  background: #FFFFFF;
+}
+body.has-immersive-hero .site-header:not(.is-solid) .nav-cta {
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.65);
+}
+body.has-immersive-hero .site-header:not(.is-solid) .nav-cta:hover,
+body.has-immersive-hero .site-header:not(.is-solid) .nav-cta:focus-visible {
+  background: #FFFFFF;
+  border-color: #FFFFFF;
+  color: var(--brand);
+}
+body.has-immersive-hero .site-header:not(.is-solid) .nav-toggle span {
+  background: #FFFFFF;
 }
 .nav {
   height: var(--header-h);
@@ -468,18 +510,20 @@ button { background: none; border: none; padding: 0; cursor: pointer; }
 .nav-toggle[aria-expanded="true"] span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
 
 /* ==========================================================================
-   Full-Bleed Hero Stage (Satlyt-inspired edge-to-edge background)
+   Full-Viewport Edge-to-Edge Immersive Hero (Satlyt 100vh composition)
    ========================================================================== */
 .hero {
   position: relative;
   width: 100%;
-  min-height: clamp(460px, 68vh, 620px);
+  min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   align-items: center;
-  background: #132333;
+  background: #070E17;
   color: var(--on-dark);
   overflow: hidden;
-  padding-block: clamp(56px, 7vw, 88px);
+  padding-top: calc(var(--header-h) + 32px);
+  padding-bottom: 56px;
 }
 .hero-bg-stage {
   position: absolute;
@@ -487,7 +531,7 @@ button { background: none; border: none; padding: 0; cursor: pointer; }
   z-index: 0;
   width: 100%;
   height: 100%;
-  background: radial-gradient(circle at 72% 48%, #233B53 0%, #152536 52%, #0E1A26 100%);
+  background: #070E17;
 }
 .hero-bg-stage video,
 .hero-bg-stage img,
@@ -502,26 +546,30 @@ button { background: none; border: none; padding: 0; cursor: pointer; }
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: linear-gradient(90deg, rgba(14, 26, 38, 0.88) 0%, rgba(14, 26, 38, 0.62) 48%, rgba(14, 26, 38, 0.12) 100%);
+  background:
+    linear-gradient(180deg, rgba(7, 14, 23, 0.55) 0%, rgba(7, 14, 23, 0.08) 22%, rgba(7, 14, 23, 0.25) 100%),
+    linear-gradient(90deg, rgba(7, 14, 23, 0.88) 0%, rgba(7, 14, 23, 0.62) 44%, rgba(7, 14, 23, 0.05) 82%);
 }
 .hero-content {
   position: relative;
   z-index: 2;
-  max-width: 38rem;
+  max-width: 39rem;
 }
 .hero .display-title {
-  color: var(--on-dark);
+  color: #FFFFFF;
+  font-size: clamp(2.65rem, 5.4vw, 4.35rem);
+  line-height: 1.06;
 }
 .hero .display-title .accent {
   color: #FFFFFF;
   text-decoration: underline;
-  text-decoration-color: rgba(255, 255, 255, 0.55);
-  text-decoration-thickness: 2px;
+  text-decoration-color: #7FA6C9;
+  text-decoration-thickness: 3px;
   text-underline-offset: 8px;
 }
 .hero .lead {
   color: rgba(255, 255, 255, 0.84);
-  margin-top: 18px;
+  margin-top: 20px;
   max-width: 48ch;
 }
 .hero-actions {
@@ -529,7 +577,7 @@ button { background: none; border: none; padding: 0; cursor: pointer; }
   flex-wrap: wrap;
   align-items: center;
   gap: 12px 16px;
-  margin-top: 26px;
+  margin-top: 28px;
 }
 .hero-facts {
   display: flex;
@@ -537,7 +585,7 @@ button { background: none; border: none; padding: 0; cursor: pointer; }
   gap: 10px 28px;
   margin-top: 28px;
   padding-top: 16px;
-  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
   font-size: var(--text-sm);
   color: rgba(255, 255, 255, 0.72);
 }
@@ -1074,56 +1122,62 @@ button { background: none; border: none; padding: 0; cursor: pointer; }
 }
 
 /* ==========================================================================
-   Footer (Compact, crisp pure white layout)
+   Footer (Ultra-compact single-band + legal line, ~105px height)
    ========================================================================== */
 .site-footer {
   background: var(--bg);
   color: var(--text);
   border-top: 1px solid var(--border);
-  padding-top: 32px;
 }
-.footer-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 0.6fr));
-  gap: 24px 36px;
-  padding-bottom: 24px;
-}
-.footer-brand p {
-  margin-top: 8px;
-  font-size: var(--text-xs);
-  line-height: 1.5;
-  color: var(--text-secondary);
-  max-width: 28ch;
-}
-.footer-heading {
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--text);
-  margin-bottom: 10px;
-}
-.footer-links {
+.footer-compact-top {
   display: flex;
-  flex-direction: column;
-  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 32px;
+  padding-block: 18px;
 }
-.footer-links a,
-.footer-meta {
+.footer-compact-brand {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+}
+.footer-compact-brand .brand {
+  font-size: 1.12rem;
+}
+.footer-compact-brand .brand-mark {
+  width: 22px;
+  height: 22px;
+}
+.footer-tagline {
   font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 22px;
+}
+.footer-nav a {
+  font-size: var(--text-xs);
+  font-weight: 500;
   color: var(--text-secondary);
   transition: color var(--t-fast);
 }
-.footer-links a:hover, .footer-links a:focus-visible { color: var(--brand); }
+.footer-nav a:hover, .footer-nav a:focus-visible {
+  color: var(--brand);
+}
 .footer-bottom {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px 20px;
-  padding-block: 14px;
+  gap: 6px 20px;
+  padding-block: 10px;
   border-top: 1px solid var(--border);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   color: var(--text-secondary);
 }
 

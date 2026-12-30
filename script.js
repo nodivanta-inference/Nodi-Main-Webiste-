@@ -59,6 +59,73 @@
   const main = document.getElementById('main');
   const footer = document.querySelector('.site-footer');
 
+  // Accessible Company Dropdown Navigation (keyboard, touch, click-outside & Escape)
+  const navDropdowns = Array.from(document.querySelectorAll('[data-nav-dropdown]'));
+  navDropdowns.forEach((dd) => {
+    const trigger = dd.querySelector('.nav-dropdown-trigger');
+    const menu = dd.querySelector('.nav-dropdown-menu');
+    if (!trigger || !menu) return;
+    const items = Array.from(menu.querySelectorAll('a'));
+
+    const closeDropdown = (restoreFocus = false) => {
+      trigger.setAttribute('aria-expanded', 'false');
+      menu.hidden = true;
+      if (restoreFocus) trigger.focus();
+    };
+    const openDropdown = (focusFirst = false) => {
+      trigger.setAttribute('aria-expanded', 'true');
+      menu.hidden = false;
+      if (focusFirst && items[0]) items[0].focus();
+    };
+
+    trigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const expanded = trigger.getAttribute('aria-expanded') === 'true';
+      expanded ? closeDropdown(false) : openDropdown(false);
+    });
+
+    trigger.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openDropdown(true);
+      } else if (e.key === 'Escape') {
+        closeDropdown(true);
+      }
+    });
+
+    menu.addEventListener('keydown', (e) => {
+      const idx = items.indexOf(document.activeElement);
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeDropdown(true);
+      } else if (e.key === 'ArrowDown' && idx >= 0) {
+        e.preventDefault();
+        items[(idx + 1) % items.length].focus();
+      } else if (e.key === 'ArrowUp' && idx >= 0) {
+        e.preventDefault();
+        items[(idx - 1 + items.length) % items.length].focus();
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        if (items[0]) items[0].focus();
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        if (items.length) items[items.length - 1].focus();
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!dd.contains(e.target) && trigger.getAttribute('aria-expanded') === 'true') {
+        closeDropdown(false);
+      }
+    });
+
+    dd.addEventListener('focusout', (e) => {
+      if (!dd.contains(e.relatedTarget) && trigger.getAttribute('aria-expanded') === 'true') {
+        closeDropdown(false);
+      }
+    });
+  });
+
   // Sticky header border emphasis
   const updateHeader = () => {
     if (header) header.classList.toggle('is-scrolled', window.scrollY > 8);
@@ -579,7 +646,8 @@
       const emailInput = enquiryForm.querySelector('#email');
       const email = emailInput.value.trim();
       const type = topicSelect ? topicSelect.value : 'Discovery & Assessment';
-      const sector = sectorSelect ? sectorSelect.value : 'Cross-Sector / General';
+      const sector = (sectorSelect && sectorSelect.value.trim()) ? sectorSelect.value.trim() : 'Cross-Sector / General';
+      const sectorChosen = Boolean(sectorSelect && sectorSelect.value.trim());
       const subjectInput = enquiryForm.querySelector('#subject');
       const subjectText = subjectInput ? subjectInput.value.trim() : '';
       const message = enquiryForm.querySelector('#message').value.trim();

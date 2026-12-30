@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=9">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -50,11 +50,20 @@
 
       <div class="nav-menu" id="nav-menu">
         <a href="index.html" class="nav-link">Home</a>
-        <a href="what-we-build.html" class="nav-link">What We Build</a>
-        <a href="sectors.html" class="nav-link">Sectors</a>
+        <a href="what-we-build.html" class="nav-link">What We Do</a>
         <a href="flagships.html" class="nav-link">Flagships</a>
         <a href="research.html" class="nav-link" aria-current="page">Research</a>
-        <a href="company.html" class="nav-link">Company</a>
+        <div class="nav-dropdown" data-nav-dropdown>
+          <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true" aria-controls="company-dropdown-menu">
+            Company <span class="nav-caret" aria-hidden="true">▾</span>
+          </button>
+          <div class="nav-dropdown-menu" id="company-dropdown-menu" hidden>
+            <a href="company.html#purpose">About Nodivanta</a>
+            <a href="company.html#philosophy">How we work</a>
+            <a href="capability-statement.html">Capability statement</a>
+            <a href="governance-and-privacy.html">Governance &amp; privacy</a>
+          </div>
+        </div>
         <a href="work-with-us.html" class="btn btn-cobalt nav-cta">Work With Us</a>
       </div>
     </nav>
@@ -65,12 +74,7 @@
     <section class="page-hero">
       <div class="container page-hero-grid">
         <div class="page-hero-copy">
-          <nav class="breadcrumb" aria-label="Breadcrumb">
-            <a href="index.html">Home</a>
-            <span aria-hidden="true">/</span>
-            <span aria-current="page">Research</span>
-          </nav>
-          <h1 class="page-title">Questions, methods and accountable technical inquiry.</h1>
+          <h1 class="page-title">Applied research and open inquiry.</h1>
           <p class="lead">
             Applied research exploring how governed inference, sensing and field evidence can improve real-world decisions. Proposed studies are kept distinct from published results.
           </p>
@@ -82,53 +86,8 @@
       </div>
     </section>
 
-    <!-- 1. Six Core Research Themes -->
-    <section class="section" id="themes">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-header-main">
-            <h2 class="section-title">Six research themes informing our engineering.</h2>
-            <p class="lead">Themes represent ongoing areas of technical inquiry; active structured investigations are detailed separately below.</p>
-          </div>
-        </div>
-
-        <div class="three-col-grid">
-          <article class="editorial-col editorial-col--cobalt">
-            <span class="col-index">Theme 01</span>
-            <h3>Governed AI &amp; decision rules</h3>
-            <p>Constraining statistical models within deterministic policy rules, explicit uncertainty disclosure and verifiable human override workflows.</p>
-          </article>
-          <article class="editorial-col editorial-col--cobalt">
-            <span class="col-index">Theme 02</span>
-            <h3>Infrastructure digital twins</h3>
-            <p>State estimation and mass-balance reconciliation under sparse sensor coverage, asynchronous metering and uncertain asset records.</p>
-          </article>
-          <article class="editorial-col editorial-col--cobalt">
-            <span class="col-index">Theme 03</span>
-            <h3>IoT &amp; embedded field intelligence</h3>
-            <p>Low-power solar telemetry, offline local buffering, surge resilience and field-calibration routines for East African operating sites.</p>
-          </article>
-          <article class="editorial-col editorial-col--cobalt">
-            <span class="col-index">Theme 04</span>
-            <h3>African language systems</h3>
-            <p>Community-reviewed speech and text evaluation benchmarks, domain terminology fidelity and contributor data-rights protocols.</p>
-          </article>
-          <article class="editorial-col editorial-col--cobalt">
-            <span class="col-index">Theme 05</span>
-            <h3>Physical AI &amp; autonomous systems</h3>
-            <p>Safe perception, task-data capture and controlled operation of equipment in unstructured outdoor and industrial settings.</p>
-          </article>
-          <article class="editorial-col editorial-col--cobalt">
-            <span class="col-index">Theme 06</span>
-            <h3>Education &amp; skills analysis</h3>
-            <p>Empirical mapping between African operational challenges, higher-education curricula, laboratory capacity and regulatory mandates.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
     <!-- 2. Structured Active & In-Design Programmes -->
-    <section class="section section--paper" id="active-programmes">
+    <section class="section" id="active-programmes">
       <div class="container">
         <div class="section-header">
           <div class="section-header-main">
@@ -139,10 +98,10 @@
 
         <div style="display: flex; flex-direction: column; gap: 24px;">
           <!-- Programme 1: Education, Industry & Personal and Professional Intelligence (PPi) -->
-          <article class="spec-card" id="edu-industry-research">
+          <article class="editorial-col editorial-col--cobalt" style="padding-top: 22px;" id="edu-industry-research">
             <div class="spec-card-top">
               <span class="col-index">Programme A · Skills &amp; Capability Analysis</span>
-              <span class="maturity-tag">Stage 02 · In design (Window: Nov 2026 – May 2027, subject to owner verification)</span>
+              <span class="maturity-tag">Stage 02 · In design</span>
             </div>
             <h3>Education, Industry &amp; Personal and Professional Intelligence (PPi) Research Programme</h3>
             <dl class="kv-grid">
@@ -177,7 +136,7 @@
           </article>
 
           <!-- Programme 2: Nodivanta Autonomous Systems & Axiom -->
-          <article class="spec-card" id="autonomous-systems">
+          <article class="editorial-col editorial-col--cobalt" style="padding-top: 22px;" id="autonomous-systems">
             <div class="spec-card-top">
               <span class="col-index">Programme B · Physical AI &amp; Edge Autonomy</span>
               <span class="maturity-tag maturity-tag--crimson">Experimental R&amp;D · Stage 01–02</span>
@@ -215,7 +174,7 @@
           </article>
 
           <!-- Programme C: Living-Plant Mosquito-Suppression Landscapes -->
-          <article class="spec-card" id="vector-ecology">
+          <article class="editorial-col editorial-col--cobalt" style="padding-top: 22px;" id="vector-ecology">
             <div class="spec-card-top">
               <span class="col-index">Programme C · Environmental Health &amp; Vector Ecology</span>
               <span class="maturity-tag">Stage 01–02 · Concept / Proposed research</span>
@@ -248,7 +207,7 @@
     </section>
 
     <!-- 3. Technical Outputs Shelf (Only verified available material published) -->
-    <section class="section" id="outputs">
+    <section class="section section--paper" id="outputs">
       <div class="container">
         <div class="section-header">
           <div class="section-header-main">
@@ -294,6 +253,51 @@
               </tr>
             </tbody>
           </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. Six Core Research Themes -->
+    <section class="section" id="themes">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-main">
+            <h2 class="section-title">Six research themes informing our engineering.</h2>
+            <p class="lead">Themes represent ongoing areas of technical inquiry; active structured investigations are detailed separately below.</p>
+          </div>
+        </div>
+
+        <div class="three-col-grid">
+          <article class="editorial-col editorial-col--cobalt">
+            <span class="col-index">Theme 01</span>
+            <h3>Governed AI &amp; decision rules</h3>
+            <p>Constraining statistical models within deterministic policy rules, explicit uncertainty disclosure and verifiable human override workflows.</p>
+          </article>
+          <article class="editorial-col editorial-col--cobalt">
+            <span class="col-index">Theme 02</span>
+            <h3>Infrastructure digital twins</h3>
+            <p>State estimation and mass-balance reconciliation under sparse sensor coverage, asynchronous metering and uncertain asset records.</p>
+          </article>
+          <article class="editorial-col editorial-col--cobalt">
+            <span class="col-index">Theme 03</span>
+            <h3>IoT &amp; embedded field intelligence</h3>
+            <p>Low-power solar telemetry, offline local buffering, surge resilience and field-calibration routines for East African operating sites.</p>
+          </article>
+          <article class="editorial-col editorial-col--cobalt">
+            <span class="col-index">Theme 04</span>
+            <h3>African language systems</h3>
+            <p>Community-reviewed speech and text evaluation benchmarks, domain terminology fidelity and contributor data-rights protocols.</p>
+          </article>
+          <article class="editorial-col editorial-col--cobalt">
+            <span class="col-index">Theme 05</span>
+            <h3>Physical AI &amp; autonomous systems</h3>
+            <p>Safe perception, task-data capture and controlled operation of equipment in unstructured outdoor and industrial settings.</p>
+          </article>
+          <article class="editorial-col editorial-col--cobalt">
+            <span class="col-index">Theme 06</span>
+            <h3>Education &amp; skills analysis</h3>
+            <p>Empirical mapping between African operational challenges, higher-education curricula, laboratory capacity and regulatory mandates.</p>
+          </article>
         </div>
       </div>
     </section>
@@ -367,13 +371,13 @@
         </div>
 
         <nav class="footer-nav" aria-label="Footer navigation">
-          <a href="what-we-build.html">What We Build</a>
-          <a href="sectors.html">Sectors</a>
+          <a href="index.html">Home</a>
+          <a href="what-we-build.html">What We Do</a>
           <a href="flagships.html">Flagships</a>
           <a href="research.html">Research</a>
           <a href="company.html">Company</a>
           <a href="capability-statement.html">Capability Statement</a>
-          <a href="governance-and-privacy.html#privacy">Privacy</a>
+          <a href="governance-and-privacy.html">Governance &amp; Privacy</a>
           <a href="work-with-us.html">Work With Us</a>
         </nav>
       </div>
@@ -385,6 +389,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=8"></script>
+  <script src="script.js?v=9"></script>
 </body>
 </html>

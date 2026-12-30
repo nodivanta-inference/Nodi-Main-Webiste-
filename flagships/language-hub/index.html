@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../styles.css?v=8">
+  <link rel="stylesheet" href="../../styles.css?v=9">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -51,11 +51,20 @@
 
       <div class="nav-menu" id="nav-menu">
         <a href="../../index.html" class="nav-link">Home</a>
-        <a href="../../what-we-build.html" class="nav-link">What We Build</a>
-        <a href="../../sectors.html" class="nav-link">Sectors</a>
+        <a href="../../what-we-build.html" class="nav-link">What We Do</a>
         <a href="../../flagships.html" class="nav-link" aria-current="page">Flagships</a>
         <a href="../../research.html" class="nav-link">Research</a>
-        <a href="../../company.html" class="nav-link">Company</a>
+        <div class="nav-dropdown" data-nav-dropdown>
+          <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true" aria-controls="company-dropdown-menu">
+            Company <span class="nav-caret" aria-hidden="true">▾</span>
+          </button>
+          <div class="nav-dropdown-menu" id="company-dropdown-menu" hidden>
+            <a href="../../company.html#purpose">About Nodivanta</a>
+            <a href="../../company.html#philosophy">How we work</a>
+            <a href="../../capability-statement.html">Capability statement</a>
+            <a href="../../governance-and-privacy.html">Governance &amp; privacy</a>
+          </div>
+        </div>
         <a href="../../work-with-us.html" class="btn btn-cobalt nav-cta">Work With Us</a>
       </div>
     </nav>
@@ -158,54 +167,13 @@
       </div>
     </section>
 
-    <!-- Geographic Scope & Keyboard-Accessible Country Status -->
     <section class="section section--paper" id="country-scope">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header" style="margin-bottom: 12px;">
           <div class="section-header-main">
-            <h2 class="section-title">Uganda initial scope and future regional possibilities.</h2>
-            <p class="lead">Use Left/Right arrow keys, Home or End to inspect the verified status of each country. Expansion beyond Uganda occurs only after formal host partnerships and governance agreements are signed.</p>
+            <h2 class="section-title">Initial scope: Uganda.</h2>
+            <p class="lead">Design currently focuses on contributor permission protocols, community linguistic review and domain evaluation criteria for Ugandan languages. Expansion to additional countries will only be considered after formal partnerships and governance terms are agreed.</p>
           </div>
-        </div>
-
-        <div class="spec-card">
-          <div class="pill-bar" role="tablist" aria-label="Local Language Model Hub country scope" data-country-tablist data-status-target="lh-country-status-text">
-            <button type="button" class="pill-btn" role="tab" aria-selected="true" tabindex="0" data-country="uganda">Uganda (Initial scope)</button>
-            <button type="button" class="pill-btn" role="tab" aria-selected="false" tabindex="-1" data-country="rwanda">Rwanda (Future possibility)</button>
-            <button type="button" class="pill-btn" role="tab" aria-selected="false" tabindex="-1" data-country="kenya">Kenya (Future possibility)</button>
-            <button type="button" class="pill-btn" role="tab" aria-selected="false" tabindex="-1" data-country="tanzania">Tanzania (Future possibility)</button>
-            <button type="button" class="pill-btn" role="tab" aria-selected="false" tabindex="-1" data-country="ghana">Ghana (Future possibility)</button>
-          </div>
-
-          <div id="lh-country-status-text" class="demo-status-box" role="status" aria-live="polite" style="margin-top: 16px;">
-            <strong>Uganda (Initial geographic scope · Stage 02 In design):</strong> Programme design focuses on contributor permission protocols, community review boards and evaluation criteria for Ugandan languages across speech and text. No public datasets or trained models exist yet.
-          </div>
-
-          <noscript>
-            <div class="table-wrap" style="margin-top: 16px;">
-              <table class="data-table">
-                <thead>
-                  <tr>
-                    <th>Country</th>
-                    <th>Programme Status</th>
-                    <th>Verified Scope Note</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><strong>Uganda</strong></td>
-                    <td>Initial scope · Stage 02 In design</td>
-                    <td>Contributor permission, community review and evaluation protocol design; no public datasets or models published yet.</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Rwanda, Kenya, Tanzania, Ghana</strong></td>
-                    <td>Future possibilities · Not active</td>
-                    <td>Candidate countries for future expansion subject to institutional partnerships and governance terms; no language collection underway.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </noscript>
         </div>
       </div>
     </section>
@@ -243,13 +211,13 @@
         </div>
 
         <nav class="footer-nav" aria-label="Footer navigation">
-          <a href="../../what-we-build.html">What We Build</a>
-          <a href="../../sectors.html">Sectors</a>
+          <a href="../../index.html">Home</a>
+          <a href="../../what-we-build.html">What We Do</a>
           <a href="../../flagships.html">Flagships</a>
           <a href="../../research.html">Research</a>
           <a href="../../company.html">Company</a>
           <a href="../../capability-statement.html">Capability Statement</a>
-          <a href="../../governance-and-privacy.html#privacy">Privacy</a>
+          <a href="../../governance-and-privacy.html">Governance &amp; Privacy</a>
           <a href="../../work-with-us.html">Work With Us</a>
         </nav>
       </div>
@@ -261,6 +229,6 @@
     </div>
   </footer>
 
-  <script src="../../script.js?v=8"></script>
+  <script src="../../script.js?v=9"></script>
 </body>
 </html>

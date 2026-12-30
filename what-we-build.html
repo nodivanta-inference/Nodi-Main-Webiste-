@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>What We Build | Nodivanta</title>
+  <title>What We Do | Nodivanta</title>
   <meta name="description" content="Commissioned engineering services, three-part system methodology, water-zone reference architecture, and illustrative deliverable templates from Nodivanta.">
-  <meta property="og:title" content="What We Build | Nodivanta">
+  <meta property="og:title" content="What We Do | Nodivanta">
   <meta property="og:description" content="Commissioned assessments, system architecture, bounded prototypes, reference architecture and illustrative deliverable templates.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://nodivanta-inference.github.io/Nodi-Main-Webiste-/what-we-build.html">
@@ -16,14 +16,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=9">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://nodivanta-inference.github.io/Nodi-Main-Webiste-/" },
-      { "@type": "ListItem", "position": 2, "name": "What We Build", "item": "https://nodivanta-inference.github.io/Nodi-Main-Webiste-/what-we-build.html" }
+      { "@type": "ListItem", "position": 2, "name": "What We Do", "item": "https://nodivanta-inference.github.io/Nodi-Main-Webiste-/what-we-build.html" }
     ]
   }
   </script>
@@ -50,11 +50,20 @@
 
       <div class="nav-menu" id="nav-menu">
         <a href="index.html" class="nav-link">Home</a>
-        <a href="what-we-build.html" class="nav-link" aria-current="page">What We Build</a>
-        <a href="sectors.html" class="nav-link">Sectors</a>
+        <a href="what-we-build.html" class="nav-link" aria-current="page">What We Do</a>
         <a href="flagships.html" class="nav-link">Flagships</a>
         <a href="research.html" class="nav-link">Research</a>
-        <a href="company.html" class="nav-link">Company</a>
+        <div class="nav-dropdown" data-nav-dropdown>
+          <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true" aria-controls="company-dropdown-menu">
+            Company <span class="nav-caret" aria-hidden="true">▾</span>
+          </button>
+          <div class="nav-dropdown-menu" id="company-dropdown-menu" hidden>
+            <a href="company.html#purpose">About Nodivanta</a>
+            <a href="company.html#philosophy">How we work</a>
+            <a href="capability-statement.html">Capability statement</a>
+            <a href="governance-and-privacy.html">Governance &amp; privacy</a>
+          </div>
+        </div>
         <a href="work-with-us.html" class="btn btn-cobalt nav-cta">Work With Us</a>
       </div>
     </nav>
@@ -65,12 +74,7 @@
     <section class="page-hero">
       <div class="container page-hero-grid">
         <div class="page-hero-copy">
-          <nav class="breadcrumb" aria-label="Breadcrumb">
-            <a href="index.html">Home</a>
-            <span aria-hidden="true">/</span>
-            <span aria-current="page">What We Build</span>
-          </nav>
-          <h1 class="page-title">Commissioned engineering from assessment to pilot.</h1>
+          <h1 class="page-title">Commissioned systems, sensing and operational design.</h1>
           <p class="lead">
             We design commissioned operational systems and foundational inference architecture so institutions can test decisions, automate routine work safely and build custom workflows.
           </p>
@@ -107,8 +111,8 @@
           </div>
 
           <div class="pill-panel" role="tabpanel" id="eng-p1" aria-labelledby="eng-t1">
-            <div class="spec-card">
-              <div class="spec-card-top">
+            <div class="flat-panel">
+              <div class="spec-card-top" style="margin-bottom: 6px;">
                 <span class="maturity-tag">Available now · By proposal</span>
               </div>
               <h3>System Discovery &amp; Assessment</h3>
@@ -123,15 +127,15 @@
                   <dd>Immediately available by scoped proposal.</dd>
                 </div>
               </dl>
-              <div class="spec-card-foot">
+              <div class="flat-panel-foot">
                 <a href="work-with-us.html?interest=Discovery%20%26%20Assessment" class="btn btn-cobalt">Enquire: Discovery &amp; Assessment</a>
               </div>
             </div>
           </div>
 
           <div class="pill-panel" role="tabpanel" id="eng-p2" aria-labelledby="eng-t2">
-            <div class="spec-card">
-              <div class="spec-card-top">
+            <div class="flat-panel">
+              <div class="spec-card-top" style="margin-bottom: 6px;">
                 <span class="maturity-tag">Available now · By proposal</span>
               </div>
               <h3>System Architecture &amp; Design</h3>
@@ -146,15 +150,15 @@
                   <dd>Immediately available by scoped proposal.</dd>
                 </div>
               </dl>
-              <div class="spec-card-foot">
+              <div class="flat-panel-foot">
                 <a href="work-with-us.html?interest=Architecture%20%26%20Design" class="btn btn-cobalt">Enquire: Architecture &amp; Design</a>
               </div>
             </div>
           </div>
 
           <div class="pill-panel" role="tabpanel" id="eng-p3" aria-labelledby="eng-t3">
-            <div class="spec-card">
-              <div class="spec-card-top">
+            <div class="flat-panel">
+              <div class="spec-card-top" style="margin-bottom: 6px;">
                 <span class="maturity-tag">Available now · By proposal</span>
               </div>
               <h3>Prototype &amp; Pilot Development</h3>
@@ -169,15 +173,15 @@
                   <dd>Available by scoped proposal (hardware subject to lead times).</dd>
                 </div>
               </dl>
-              <div class="spec-card-foot">
+              <div class="flat-panel-foot">
                 <a href="work-with-us.html?interest=Prototype%20%26%20Pilot" class="btn btn-cobalt">Enquire: Prototype &amp; Pilot</a>
               </div>
             </div>
           </div>
 
           <div class="pill-panel" role="tabpanel" id="eng-p4" aria-labelledby="eng-t4">
-            <div class="spec-card">
-              <div class="spec-card-top">
+            <div class="flat-panel">
+              <div class="spec-card-top" style="margin-bottom: 6px;">
                 <span class="maturity-tag">Confirmed case by case</span>
               </div>
               <h3>Integration &amp; Deployment</h3>
@@ -192,15 +196,15 @@
                   <dd>Confirmed case by case based on scale and partner capacity.</dd>
                 </div>
               </dl>
-              <div class="spec-card-foot">
+              <div class="flat-panel-foot">
                 <a href="work-with-us.html?interest=Integration%20%26%20Deployment" class="btn btn-cobalt">Enquire: Integration &amp; Deployment</a>
               </div>
             </div>
           </div>
 
           <div class="pill-panel" role="tabpanel" id="eng-p5" aria-labelledby="eng-t5">
-            <div class="spec-card">
-              <div class="spec-card-top">
+            <div class="flat-panel">
+              <div class="spec-card-top" style="margin-bottom: 6px;">
                 <span class="maturity-tag">Confirmed case by case</span>
               </div>
               <h3>Assurance &amp; Handover</h3>
@@ -215,11 +219,46 @@
                   <dd>Confirmed case by case according to system scope.</dd>
                 </div>
               </dl>
-              <div class="spec-card-foot">
+              <div class="flat-panel-foot">
                 <a href="work-with-us.html?interest=Assurance%20%26%20Stewardship" class="btn btn-cobalt">Enquire: Assurance &amp; Handover</a>
               </div>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Concrete Operational Examples (Merged from Sectors) -->
+    <section class="section section--paper" id="examples">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-main">
+            <h2 class="section-title">Concrete examples of the work.</h2>
+            <p class="lead">Three practical settings showing how our engineering work connects data, workflows and human review.</p>
+          </div>
+        </div>
+
+        <div class="flat-examples">
+          <article class="editorial-col editorial-col--cobalt" id="water-infrastructure">
+            <span class="col-index">Water &amp; Infrastructure</span>
+            <h3>Bounded water-zone balance</h3>
+            <p>Comparing zone inflow, metered consumption and asset records so utility engineers can prioritise meter checks, valve inspections or crew dispatch. Explored through our synthetic water-balance tool.</p>
+            <a href="flagships/twinwaters/index.html" class="cobalt-link">Inspect TwinWaters brief</a>
+          </article>
+
+          <article class="editorial-col editorial-col--cobalt" id="education-assessment">
+            <span class="col-index">Education &amp; Assessment</span>
+            <h3>Offline examination workflows</h3>
+            <p>Structuring paper scripts, flagging legibility issues and keeping moderation and appeal records auditable locally without surrendering educator authority over final marks.</p>
+            <a href="flagships/grading-box/index.html" class="cobalt-link">Inspect Grading Box brief</a>
+          </article>
+
+          <article class="editorial-col editorial-col--cobalt" id="services">
+            <span class="col-index">Services &amp; Maintenance</span>
+            <h3>Case knowledge for future fixes</h3>
+            <p>Recording the symptoms, diagnosis and verified fix from each resolved case so the next technician can troubleshoot recurring problems faster and maintain continuity when staff change.</p>
+            <a href="work-with-us.html?interest=Services%20%26%20Knowledge%20Operations" class="cobalt-link">Discuss a project</a>
+          </article>
         </div>
       </div>
     </section>
@@ -257,13 +296,13 @@
         </div>
 
         <nav class="footer-nav" aria-label="Footer navigation">
-          <a href="what-we-build.html">What We Build</a>
-          <a href="sectors.html">Sectors</a>
+          <a href="index.html">Home</a>
+          <a href="what-we-build.html">What We Do</a>
           <a href="flagships.html">Flagships</a>
           <a href="research.html">Research</a>
           <a href="company.html">Company</a>
           <a href="capability-statement.html">Capability Statement</a>
-          <a href="governance-and-privacy.html#privacy">Privacy</a>
+          <a href="governance-and-privacy.html">Governance &amp; Privacy</a>
           <a href="work-with-us.html">Work With Us</a>
         </nav>
       </div>
@@ -275,6 +314,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=8"></script>
+  <script src="script.js?v=9"></script>
 </body>
 </html>

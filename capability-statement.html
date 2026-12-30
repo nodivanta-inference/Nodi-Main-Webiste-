@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=9">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -50,11 +50,20 @@
 
       <div class="nav-menu" id="nav-menu">
         <a href="index.html" class="nav-link">Home</a>
-        <a href="what-we-build.html" class="nav-link">What We Build</a>
-        <a href="sectors.html" class="nav-link">Sectors</a>
+        <a href="what-we-build.html" class="nav-link">What We Do</a>
         <a href="flagships.html" class="nav-link">Flagships</a>
         <a href="research.html" class="nav-link">Research</a>
-        <a href="company.html" class="nav-link">Company</a>
+        <div class="nav-dropdown" data-nav-dropdown>
+          <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true" aria-controls="company-dropdown-menu" aria-current="page">
+            Company <span class="nav-caret" aria-hidden="true">▾</span>
+          </button>
+          <div class="nav-dropdown-menu" id="company-dropdown-menu" hidden>
+            <a href="company.html#purpose">About Nodivanta</a>
+            <a href="company.html#philosophy">How we work</a>
+            <a href="capability-statement.html">Capability statement</a>
+            <a href="governance-and-privacy.html">Governance &amp; privacy</a>
+          </div>
+        </div>
         <a href="work-with-us.html" class="btn btn-cobalt nav-cta">Work With Us</a>
       </div>
     </nav>
@@ -63,21 +72,16 @@
   <main id="main">
     <section class="page-hero">
       <div class="container">
-        <nav class="breadcrumb no-print" aria-label="Breadcrumb">
-          <a href="index.html">Home</a>
-          <span aria-hidden="true">/</span>
-          <span aria-current="page">Capability Statement</span>
-        </nav>
         <div class="section-header" style="margin-bottom: 0;">
           <div class="section-header-main">
             <h1 class="page-title">Nodivanta — Capability Statement</h1>
             <p class="lead">
-              Summary of engineering scope, sample deliverables, engagement terms, technical boundaries and contact channels for procurement officers, grant consortia and pilot hosts.
+              Summary of Nodivanta’s scope, representative deliverables, current initiative materials and contact details.
             </p>
           </div>
           <div class="no-print" style="display: flex; gap: 10px;">
             <button type="button" class="btn btn-cobalt" onclick="window.print()">Print / Save as PDF</button>
-            <a href="work-with-us.html?interest=Procurement" class="btn btn-outline">Procurement enquiry</a>
+            <a href="work-with-us.html?interest=Procurement" class="btn btn-outline">Discuss a project</a>
           </div>
         </div>
       </div>
@@ -93,7 +97,7 @@
               <li><strong>Entity:</strong> Nodivanta (corporate domicile and registration particulars supplied directly during formal procurement due diligence).</li>
               <li><strong>Discipline:</strong> Intelligent systems engineering combining operational software, field sensing architecture, digital twins and governed decision-support rules.</li>
               <li><strong>Operating environments:</strong> Institutional, utility, educational and industrial operations requiring high reliability under practical infrastructure constraints.</li>
-              <li><strong>Consortium eligibility:</strong> Available as a technical systems-engineering and delivery partner alongside universities, utilities and established lead host institutions.</li>
+              <li><strong>Collaboration:</strong> Open to scoping joint technical work alongside universities, utilities and host institutions.</li>
             </ul>
           </div>
 
@@ -102,7 +106,7 @@
             <h3>How work is contracted</h3>
             <ul class="spec-list">
               <li><strong>Scoped before proposal:</strong> Pricing and schedules are issued only after an initial scoping review defines boundaries and available inputs.</li>
-              <li><strong>Available immediately by proposal:</strong> System Discovery &amp; Assessment, System Architecture &amp; Design, and Bounded Prototype &amp; Pilot evaluations.</li>
+              <li><strong>By proposal:</strong> System Discovery &amp; Assessment, System Architecture &amp; Design, and bounded prototype scoping following an initial conversation.</li>
               <li><strong>Confirmed case by case:</strong> Full-scale Integration &amp; Deployment and ongoing Assurance &amp; Operational Support, subject to confirmed delivery capacity and accredited installation partners.</li>
               <li><strong>Decision authority:</strong> Clients retain mandate ownership, operational overrides and formal proceed/revise/stop gates at every phase boundary.</li>
             </ul>
@@ -121,7 +125,7 @@
             <tbody>
               <tr>
                 <td><strong>System Discovery &amp; Assessment</strong></td>
-                <td>Diagnostic brief, asset &amp; workflow map, 90-day data-readiness audit, ranked options.</td>
+                <td>Diagnostic brief, asset &amp; workflow map, data-readiness review and ranked next steps.</td>
                 <td>Client operational lead verifies documented constraints and signs proceed/stop decision.</td>
               </tr>
               <tr>
@@ -191,13 +195,13 @@
         </div>
 
         <nav class="footer-nav" aria-label="Footer navigation">
-          <a href="what-we-build.html">What We Build</a>
-          <a href="sectors.html">Sectors</a>
+          <a href="index.html">Home</a>
+          <a href="what-we-build.html">What We Do</a>
           <a href="flagships.html">Flagships</a>
           <a href="research.html">Research</a>
           <a href="company.html">Company</a>
           <a href="capability-statement.html">Capability Statement</a>
-          <a href="governance-and-privacy.html#privacy">Privacy</a>
+          <a href="governance-and-privacy.html">Governance &amp; Privacy</a>
           <a href="work-with-us.html">Work With Us</a>
         </nav>
       </div>
@@ -209,6 +213,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=8"></script>
+  <script src="script.js?v=9"></script>
 </body>
 </html>

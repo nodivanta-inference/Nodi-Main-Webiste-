@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=9">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -50,11 +50,20 @@
 
       <div class="nav-menu" id="nav-menu">
         <a href="index.html" class="nav-link">Home</a>
-        <a href="what-we-build.html" class="nav-link">What We Build</a>
-        <a href="sectors.html" class="nav-link">Sectors</a>
+        <a href="what-we-build.html" class="nav-link">What We Do</a>
         <a href="flagships.html" class="nav-link">Flagships</a>
         <a href="research.html" class="nav-link">Research</a>
-        <a href="company.html" class="nav-link">Company</a>
+        <div class="nav-dropdown" data-nav-dropdown>
+          <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true" aria-controls="company-dropdown-menu" aria-current="page">
+            Company <span class="nav-caret" aria-hidden="true">▾</span>
+          </button>
+          <div class="nav-dropdown-menu" id="company-dropdown-menu" hidden>
+            <a href="company.html#purpose">About Nodivanta</a>
+            <a href="company.html#philosophy">How we work</a>
+            <a href="capability-statement.html">Capability statement</a>
+            <a href="governance-and-privacy.html">Governance &amp; privacy</a>
+          </div>
+        </div>
         <a href="work-with-us.html" class="btn btn-cobalt nav-cta">Work With Us</a>
       </div>
     </nav>
@@ -63,11 +72,6 @@
   <main id="main">
     <section class="page-hero">
       <div class="container">
-        <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="index.html">Home</a>
-          <span aria-hidden="true">/</span>
-          <span aria-current="page">Governance &amp; Privacy</span>
-        </nav>
         <h1 class="page-title">Privacy notice, responsible AI and data stewardship.</h1>
         <p class="lead">
           Operational transparency covering how this website handles visitor information and the commitments guiding our engineering and research work.
@@ -97,7 +101,7 @@
             </div>
             <div class="kv-item">
               <dt>Transport, storage &amp; external processors</dt>
-              <dd>This public static website is hosted on GitHub Pages (which logs standard HTTP request metadata such as IP address under GitHub's infrastructure policies) and loads open-source typefaces from Google Fonts. When you use the email draft button or email <code>nodivanta@gmail.com</code>, your message travels via your email client and our mail provider. When an external HTTPS enquiry endpoint is enabled, submitted fields are validated server-side and forwarded to Nodivanta's monitored inbox without placing personal data in URLs.</dd>
+              <dd>This public static website is hosted on GitHub Pages (which logs standard HTTP request metadata such as IP address under GitHub's infrastructure policies) and loads open-source typefaces from Google Fonts. When you use the email draft button on Work With Us, your browser opens your own email app with a pre-filled draft addressed to <code>nodivanta@gmail.com</code>; nothing is sent or stored by the website itself. Your message travels through your email client and Gmail once you choose to send it.</dd>
             </div>
             <div class="kv-item">
               <dt>Recipients, retention &amp; your choices</dt>
@@ -176,13 +180,13 @@
         </div>
 
         <nav class="footer-nav" aria-label="Footer navigation">
-          <a href="what-we-build.html">What We Build</a>
-          <a href="sectors.html">Sectors</a>
+          <a href="index.html">Home</a>
+          <a href="what-we-build.html">What We Do</a>
           <a href="flagships.html">Flagships</a>
           <a href="research.html">Research</a>
           <a href="company.html">Company</a>
           <a href="capability-statement.html">Capability Statement</a>
-          <a href="governance-and-privacy.html#privacy">Privacy</a>
+          <a href="governance-and-privacy.html">Governance &amp; Privacy</a>
           <a href="work-with-us.html">Work With Us</a>
         </nav>
       </div>
@@ -194,6 +198,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=8"></script>
+  <script src="script.js?v=9"></script>
 </body>
 </html>

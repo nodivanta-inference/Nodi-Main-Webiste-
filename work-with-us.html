@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="styles.css?v=7">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -70,9 +70,9 @@
             <span aria-hidden="true">/</span>
             <span aria-current="page">Work With Us</span>
           </nav>
-          <h1 class="page-title">Share context, we review fit and agree deliverables.</h1>
+          <h1 class="page-title">Work With Us</h1>
           <p class="lead">
-            Describe the problem you are solving, expected outcomes and constraints. We assess every enquiry before proposing a build.
+            Share your needs. Together, we assess fit and agree the scope.
           </p>
         </div>
 
@@ -87,26 +87,19 @@
         <!-- Left Column: Scoping Process, Copyable Email, Procurement & Discretion Notice -->
         <div>
           <h2 class="section-title">How engagement begins</h2>
-          <div style="display: flex; flex-direction: column; gap: 16px; margin-top: 18px;">
+          <p class="body-copy" style="margin-top: 8px;">Share your needs. Together, we assess fit and agree the scope.</p>
+          <div style="display: flex; flex-direction: column; gap: 18px; margin-top: 20px;">
             <div class="editorial-col editorial-col--cobalt">
-              <span class="col-index">Step 01 · Needs Brief</span>
-              <h3>Focus on the problem first</h3>
-              <p>Outline the operational problem, expected outcomes and the impact if left unaddressed, rather than starting with a preferred tool.</p>
+              <span class="col-index">1. Share your needs</span>
+              <p>Tell us the problem, the people affected and the outcome you want.</p>
             </div>
             <div class="editorial-col">
-              <span class="col-index">Step 02 · Fit Check</span>
-              <h3>Check existing systems &amp; feasibility</h3>
-              <p>We review whether existing tools or a simpler workflow adjustment already cover your need before recommending a new build.</p>
+              <span class="col-index">2. Review the fit</span>
+              <p>Together, we consider existing systems, constraints and the most practical way forward.</p>
             </div>
             <div class="editorial-col">
-              <span class="col-index">Step 03 · Scope &amp; Alignment</span>
-              <h3>Confirm decision owners &amp; terms</h3>
-              <p>Align on scope, data sensitivity, named decision owners and funding readiness so expectations are clear on both sides.</p>
-            </div>
-            <div class="editorial-col">
-              <span class="col-index">Step 04 · Agreement</span>
-              <h3>Formal review &amp; kick-off</h3>
-              <p>Deliverables, timelines, security requirements and acceptance gates are agreed in writing before implementation begins.</p>
+              <span class="col-index">3. Agree the engagement</span>
+              <p>We define the scope, deliverables, responsibilities, timeline and commercial terms before work begins.</p>
             </div>
           </div>
 
@@ -216,18 +209,20 @@
             </div>
 
             <div class="field">
+              <label for="subject">Subject</label>
+              <input id="subject" name="subject" type="text" maxlength="160" required aria-invalid="false" aria-describedby="subject-error" placeholder="Brief subject line for inbox filtering (e.g. Services workflow enquiry)">
+              <p class="field-error" id="subject-error"></p>
+            </div>
+
+            <div class="field">
               <label for="message">Operational context, constraints or update request</label>
               <textarea id="message" name="message" rows="5" maxlength="3000" required aria-invalid="false" aria-describedby="message-error" placeholder="Describe the system you manage, key constraints and desired outcome (max 3,000 characters). If requesting programme updates, note which initiative you wish to hear about when milestones are published."></textarea>
               <p class="field-error" id="message-error"></p>
             </div>
 
-            <div id="endpoint-config-note" class="form-note" style="padding: 10px 12px; background: var(--white); border: 1px solid var(--stone-strong); border-radius: var(--radius);">
-              <strong>Delivery notice (static GitHub Pages host):</strong> Automated server submission requires an external HTTPS endpoint and is disabled here rather than simulated. Use <strong>Open pre-filled email draft</strong> below to send via your mail app with your selected initiative and sector preserved, or copy <code>nodivanta@gmail.com</code> directly.
-            </div>
-
             <div style="display: flex; flex-wrap: wrap; gap: 10px;">
               <button type="button" id="open-mail-draft-btn" class="btn btn-cobalt" style="flex: 1 1 220px;">Open pre-filled email draft</button>
-              <button type="submit" id="enquiry-submit-btn" class="btn btn-quiet" style="flex: 1 1 220px;" disabled aria-disabled="true">Direct web delivery unavailable on static host</button>
+              <button type="submit" id="enquiry-submit-btn" class="btn btn-cobalt" style="flex: 1 1 220px;" hidden>Submit enquiry</button>
             </div>
 
             <p class="form-note">
@@ -255,57 +250,28 @@
             <span>Nodivanta</span>
           </a>
           <span class="footer-divider" aria-hidden="true"></span>
-          <span class="footer-tagline">Systems engineering, sensing &amp; governed inference</span>
+          <span class="footer-tagline">Intelligence built for the real world</span>
         </div>
-      </div>
 
-      <div class="footer-columns">
-        <div class="footer-col">
-          <h2>Company</h2>
-          <ul>
-            <li><a href="company.html">About &amp; Philosophy</a></li>
-            <li><a href="company.html#leadership">Leadership &amp; Accountability</a></li>
-            <li><a href="company.html#opportunities">Specialists &amp; Opportunities</a></li>
-            <li><a href="work-with-us.html">Work With Us</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h2>Engineering</h2>
-          <ul>
-            <li><a href="what-we-build.html">What We Build</a></li>
-            <li><a href="flagships/twinwaters/index.html#demonstrator">Water-Balance Demonstrator</a></li>
-            <li><a href="flagships.html">Flagship Initiatives</a></li>
-            <li><a href="sectors.html">Sectors &amp; Worked Examples</a></li>
-            <li><a href="capability-statement.html">Capability Statement</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h2>Research</h2>
-          <ul>
-            <li><a href="research.html">Research Themes</a></li>
-            <li><a href="research.html#active-programmes">Active Programmes</a></li>
-            <li><a href="research.html#outputs">Technical Outputs</a></li>
-            <li><a href="work-with-us.html?interest=Research%20Collaboration">Research Collaboration</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h2>Governance</h2>
-          <ul>
-            <li><a href="governance-and-privacy.html#privacy">Privacy Notice</a></li>
-            <li><a href="governance-and-privacy.html#responsible-ai">Responsible AI &amp; Oversight</a></li>
-            <li><a href="governance-and-privacy.html#data-governance">Data Stewardship</a></li>
-            <li><a href="governance-and-privacy.html#terms">Website Terms of Use</a></li>
-          </ul>
-        </div>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="what-we-build.html">What We Build</a>
+          <a href="sectors.html">Sectors</a>
+          <a href="flagships.html">Flagships</a>
+          <a href="research.html">Research</a>
+          <a href="company.html">Company</a>
+          <a href="capability-statement.html">Capability Statement</a>
+          <a href="governance-and-privacy.html#privacy">Privacy</a>
+          <a href="work-with-us.html">Work With Us</a>
+        </nav>
       </div>
 
       <div class="footer-bottom">
-        <p>&copy; 2026 Nodivanta. Public descriptions reflect current verified maturity.</p>
+        <p>&copy; 2026 Nodivanta. All rights reserved.</p>
         <p><a href="mailto:nodivanta@gmail.com">nodivanta@gmail.com</a> · <a href="#top">Back to top ↑</a></p>
       </div>
     </div>
   </footer>
 
-  <script src="script.js?v=6"></script>
+  <script src="script.js?v=7"></script>
 </body>
 </html>

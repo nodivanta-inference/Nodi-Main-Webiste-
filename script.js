@@ -427,32 +427,25 @@
       const ep = getEndpoint();
       if (!ep) {
         if (submitBtn) {
+          submitBtn.hidden = true;
           submitBtn.disabled = true;
           submitBtn.setAttribute('aria-disabled', 'true');
-          submitBtn.classList.remove('btn-cobalt');
-          submitBtn.classList.add('btn-quiet');
-          submitBtn.textContent = 'Direct web delivery unavailable on static host';
-        }
-        if (endpointNote) {
-          endpointNote.hidden = false;
         }
       } else {
         if (submitBtn) {
+          submitBtn.hidden = false;
           submitBtn.disabled = false;
           submitBtn.removeAttribute('aria-disabled');
           submitBtn.classList.add('btn-cobalt');
           submitBtn.classList.remove('btn-quiet');
-          submitBtn.textContent = 'Submit enquiry securely';
-        }
-        if (endpointNote) {
-          endpointNote.hidden = true;
+          submitBtn.textContent = 'Submit enquiry';
         }
       }
     };
     syncEndpointUI();
     window.NodivantaRefreshEnquiryConfig = syncEndpointUI;
 
-    const fieldIds = ['name', 'org', 'email', 'type', 'sector', 'message'];
+    const fieldIds = ['name', 'org', 'email', 'type', 'sector', 'subject', 'message'];
     const setErr = (id, msg) => {
       const input = enquiryForm.querySelector('#' + id);
       const err = enquiryForm.querySelector('#' + id + '-error');
@@ -478,6 +471,8 @@
       const email = emailInput.value.trim();
       const type = topicSelect ? topicSelect.value : 'Discovery & Assessment';
       const sector = sectorSelect ? sectorSelect.value : 'Cross-Sector / General';
+      const subjectInput = enquiryForm.querySelector('#subject');
+      const subjectText = subjectInput ? subjectInput.value.trim() : '';
       const message = enquiryForm.querySelector('#message').value.trim();
       const honeypot = (enquiryForm.querySelector('#website_url') || {}).value || '';
 
@@ -506,6 +501,16 @@
         firstInvalid = firstInvalid || emailInput;
       }
 
+      if (subjectInput) {
+        if (!subjectText) {
+          setErr('subject', 'Enter a short subject line.');
+          firstInvalid = firstInvalid || subjectInput;
+        } else if (subjectText.length > 160) {
+          setErr('subject', 'Subject must be 160 characters or fewer.');
+          firstInvalid = firstInvalid || subjectInput;
+        }
+      }
+
       if (!message) {
         setErr('message', 'Describe your operational context, project interest or enquiry.');
         firstInvalid = firstInvalid || enquiryForm.querySelector('#message');
@@ -523,17 +528,20 @@
         return null;
       }
 
-      return { name, organisation: org, email, topic: type, sector, message, website_url: honeypot };
+      return { name, organisation: org, email, topic: type, sector, subject: subjectText, message, website_url: honeypot };
     };
 
-    // Secondary explicit local email-client draft button (retains project, topic & sector cleanly)
+    // Explicit local email-client draft button (retains subject, topic & sector cleanly for inbox filtering)
     if (mailDraftBtn) {
       mailDraftBtn.addEventListener('click', () => {
         const data = validateFields();
         if (!data) return;
-        const subject = encodeURIComponent(`[${data.topic} | ${data.sector}] ${data.organisation}`);
+        const subjectLine = data.subject
+          ? `[${data.topic} | ${data.sector}] ${data.subject}`
+          : `[${data.topic} | ${data.sector}] ${data.organisation}`;
+        const subject = encodeURIComponent(subjectLine);
         const body = encodeURIComponent(
-          `Name: ${data.name}\nOrganisation: ${data.organisation}\nWork email: ${data.email}\nTopic / Initiative: ${data.topic}\nSector: ${data.sector}\n\nOperational context & enquiry:\n${data.message}\n`
+          `Subject: ${data.subject}\nName: ${data.name}\nOrganisation: ${data.organisation}\nWork email: ${data.email}\nTopic / Initiative: ${data.topic}\nSector: ${data.sector}\n\nOperational context & enquiry:\n${data.message}\n`
         );
         if (formStatus) {
           formStatus.classList.remove('is-error');

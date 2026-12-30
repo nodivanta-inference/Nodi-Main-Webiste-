@@ -195,6 +195,81 @@
     });
   });
 
+  // Single-open Accessible Accordion (Sectors page — supports arrow keys & #hash deep links)
+  const accordions = Array.from(document.querySelectorAll('[data-accordion]'));
+  accordions.forEach((acc) => {
+    const triggers = Array.from(acc.querySelectorAll('.accordion-trigger'));
+    if (!triggers.length) return;
+
+    const setOpen = (activeTrigger, scrollIntoView = false) => {
+      triggers.forEach((btn) => {
+        const panel = document.getElementById(btn.getAttribute('aria-controls'));
+        const icon = btn.querySelector('.accordion-icon');
+        const isTarget = btn === activeTrigger;
+        btn.setAttribute('aria-expanded', String(isTarget));
+        if (panel) panel.hidden = !isTarget;
+        if (icon) icon.textContent = isTarget ? '−' : '+';
+      });
+      if (scrollIntoView && activeTrigger) {
+        const item = activeTrigger.closest('.accordion-item') || activeTrigger;
+        item.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    };
+
+    const toggle = (btn) => {
+      const isOpen = btn.getAttribute('aria-expanded') === 'true';
+      if (isOpen) {
+        const panel = document.getElementById(btn.getAttribute('aria-controls'));
+        const icon = btn.querySelector('.accordion-icon');
+        btn.setAttribute('aria-expanded', 'false');
+        if (panel) panel.hidden = true;
+        if (icon) icon.textContent = '+';
+      } else {
+        setOpen(btn, false);
+      }
+    };
+
+    triggers.forEach((btn, idx) => {
+      btn.addEventListener('click', () => toggle(btn));
+      btn.addEventListener('keydown', (e) => {
+        let nextIdx = null;
+        if (e.key === 'ArrowDown') nextIdx = (idx + 1) % triggers.length;
+        else if (e.key === 'ArrowUp') nextIdx = (idx - 1 + triggers.length) % triggers.length;
+        else if (e.key === 'Home') nextIdx = 0;
+        else if (e.key === 'End') nextIdx = triggers.length - 1;
+        if (nextIdx !== null) {
+          e.preventDefault();
+          triggers[nextIdx].focus();
+        }
+      });
+    });
+
+    const openFromHash = () => {
+      const hashId = window.location.hash.replace(/^#/, '');
+      if (!hashId) return;
+      const targetItem = document.getElementById(hashId);
+      if (!targetItem || !acc.contains(targetItem)) return;
+      const trigger = targetItem.matches('.accordion-trigger')
+        ? targetItem
+        : targetItem.querySelector('.accordion-trigger');
+      if (trigger) setOpen(trigger, true);
+    };
+
+    if (window.location.hash) {
+      openFromHash();
+    } else {
+      // Collapse all except first? Keep all closed initially for effortless scanning, or open via hash
+      triggers.forEach((btn) => {
+        const panel = document.getElementById(btn.getAttribute('aria-controls'));
+        const icon = btn.querySelector('.accordion-icon');
+        btn.setAttribute('aria-expanded', 'false');
+        if (panel) panel.hidden = true;
+        if (icon) icon.textContent = '+';
+      });
+    }
+    window.addEventListener('hashchange', openFromHash);
+  });
+
   // WAI-ARIA Tab Groups with roving tabindex, ArrowLeft/ArrowRight & Home/End (P22, P24)
   const tabGroups = Array.from(document.querySelectorAll('[data-tab-group]'));
   tabGroups.forEach((group) => {
@@ -378,7 +453,11 @@
       ['research collaboration', 'Research Collaboration'],
       ['procurement', 'Capability Statement & Procurement'],
       ['request updates', 'Request Programme Updates'],
-      ['other', 'Other Engineering Enquiry']
+      ['flagship initiative', 'Flagship Initiative'],
+      ['services & knowledge operations', 'Services & Knowledge Operations'],
+      ['procurement / capability statement', 'Procurement / Capability Statement'],
+      ['general enquiry', 'General Enquiry'],
+      ['other', 'General Enquiry']
     ]);
 
     const ALLOWED_SECTORS = new Map([
@@ -396,17 +475,47 @@
 
     const topicSelect = enquiryForm.querySelector('#type');
     const sectorSelect = enquiryForm.querySelector('#sector');
+    const subjectInputEl = enquiryForm.querySelector('#subject');
+    const contextNoteEl = document.getElementById('selected-topic-note');
     const formStatus = document.getElementById('form-status');
     const submitBtn = document.getElementById('enquiry-submit-btn');
     const mailDraftBtn = document.getElementById('open-mail-draft-btn');
-    const endpointNote = document.getElementById('endpoint-config-note');
 
     const params = new URLSearchParams(window.location.search);
     const rawInterest = (params.get('interest') || '').trim().toLowerCase();
     const rawSector = (params.get('sector') || '').trim().toLowerCase();
 
-    if (rawInterest && ALLOWED_TOPICS.has(rawInterest) && topicSelect) {
-      topicSelect.value = ALLOWED_TOPICS.get(rawInterest);
+    const FLAGSHIP_KEYS = new Set([
+      'twinwaters', 'grading box', 'nodivanta praxis', 'praxis',
+      'local language model hub', 'rwanda data & robotics hub',
+      'builders & challenges', 'skillfield & fellowship',
+      'skillfield & technovation fellowship', 'autonomous systems & axiom',
+      'autonomous systems & axiom r&d'
+    ]);
+
+    if (rawInterest && ALLOWED_TOPICS.has(rawInterest)) {
+      const resolvedLabel = ALLOWED_TOPICS.get(rawInterest);
+      if (topicSelect) {
+        const hasExact = Array.from(topicSelect.options).some((o) => o.value === resolvedLabel);
+        if (hasExact) {
+          topicSelect.value = resolvedLabel;
+        } else if (FLAGSHIP_KEYS.has(rawInterest)) {
+          topicSelect.value = 'Flagship Initiative';
+        } else if (rawInterest.includes('ppi') || rawInterest.includes('research')) {
+          topicSelect.value = 'Research Collaboration';
+        } else if (rawInterest.includes('procurement')) {
+          topicSelect.value = 'Procurement / Capability Statement';
+        } else if (rawInterest.includes('update')) {
+          topicSelect.value = 'General Enquiry';
+        }
+      }
+      if (subjectInputEl && !subjectInputEl.value && resolvedLabel) {
+        subjectInputEl.value = resolvedLabel;
+      }
+      if (contextNoteEl && resolvedLabel) {
+        contextNoteEl.hidden = false;
+        contextNoteEl.textContent = `Selected interest: ${resolvedLabel}`;
+      }
     }
     if (rawSector && ALLOWED_SECTORS.has(rawSector) && sectorSelect) {
       sectorSelect.value = ALLOWED_SECTORS.get(rawSector);

@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -137,233 +137,42 @@
       </div>
     </section>
 
-    <!-- 3. How a System Comes Together (5 Interactive Stages) -->
+    <!-- 3. How a System Comes Together (Concise Overview) -->
     <section class="section section--paper" id="framework">
       <div class="container">
         <div class="section-header">
           <div class="section-header-main">
             <h2 class="section-title">How a system comes together.</h2>
-            <p class="lead">Select a stage to inspect its role, inputs, outputs and oversight rules.</p>
+            <p class="lead">Every engagement follows five practical steps so operational rules, uncertainty and human accountability stay visible from start to finish.</p>
           </div>
-          <a href="what-we-build.html" class="cobalt-link">Explore engagements</a>
+          <a href="what-we-build.html" class="cobalt-link">Explore our services</a>
         </div>
 
-        <div data-tab-group>
-          <div class="stage-tabs" role="tablist" aria-label="Five-stage system architecture">
-            <button type="button" class="stage-tab" role="tab" id="st-tab-1" aria-controls="st-panel-1" aria-selected="true" tabindex="0">
-              <span class="stage-tab-num">01</span>
-              <span class="stage-tab-title">Operational Context</span>
-            </button>
-            <button type="button" class="stage-tab" role="tab" id="st-tab-2" aria-controls="st-panel-2" aria-selected="false" tabindex="-1">
-              <span class="stage-tab-num">02</span>
-              <span class="stage-tab-title">Data &amp; Sensing</span>
-            </button>
-            <button type="button" class="stage-tab" role="tab" id="st-tab-3" aria-controls="st-panel-3" aria-selected="false" tabindex="-1">
-              <span class="stage-tab-num">03</span>
-              <span class="stage-tab-title">Governed Inference</span>
-            </button>
-            <button type="button" class="stage-tab" role="tab" id="st-tab-4" aria-controls="st-panel-4" aria-selected="false" tabindex="-1">
-              <span class="stage-tab-num">04</span>
-              <span class="stage-tab-title">Applications &amp; Action</span>
-            </button>
-            <button type="button" class="stage-tab" role="tab" id="st-tab-5" aria-controls="st-panel-5" aria-selected="false" tabindex="-1">
-              <span class="stage-tab-num">05</span>
-              <span class="stage-tab-title">Oversight &amp; Learning</span>
-            </button>
+        <div class="compact-steps">
+          <div class="compact-step">
+            <span class="compact-step-num">01</span>
+            <h3>Operational Context</h3>
+            <p>Map site constraints, power limits and decision owners before specifying tools.</p>
           </div>
-
-          <div class="governance-bar" aria-label="Continuous human governance layer">
-            <span><strong>Continuous Human Governance Layer</strong> · Legal mandate, role accountability, uncertainty disclosure and audit trails operate across all five stages.</span>
-            <span>Feedback loop: Stage 05 → Stage 01 assumptions</span>
+          <div class="compact-step">
+            <span class="compact-step-num">02</span>
+            <h3>Data &amp; Sensing</h3>
+            <p>Capture reliable field signals and records with basic quality screening.</p>
           </div>
-
-          <!-- Stage 01 -->
-          <div class="stage-panel" role="tabpanel" id="st-panel-1" aria-labelledby="st-tab-1">
-            <div class="stage-diagram-box">
-              <svg class="engraving-svg" viewBox="0 0 460 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stage 01 schematic mapping site assets, operating constraints, and institutional mandate.">
-                <rect class="eng-bg" x="12" y="12" width="436" height="166"/>
-                <rect class="eng-fill-white eng-fg" x="44" y="48" width="108" height="56"/>
-                <text class="eng-label" x="58" y="74">Site &amp; Assets</text>
-                <line class="eng-sec" x1="58" y1="88" x2="136" y2="88"/>
-                <rect class="eng-fill-white eng-fg" x="178" y="48" width="108" height="56"/>
-                <text class="eng-label" x="192" y="74">Constraints</text>
-                <line class="eng-sec" x1="192" y1="88" x2="270" y2="88"/>
-                <rect class="eng-fill-white eng-fg" x="312" y="48" width="104" height="56"/>
-                <text class="eng-label" x="328" y="74">Mandate</text>
-                <line class="eng-sec" x1="328" y1="88" x2="398" y2="88"/>
-                <path class="eng-fg" d="M152 76 H178 M286 76 H312"/>
-                <path class="eng-sec" stroke-dasharray="4 3" d="M364 104 V146 H98 V104"/>
-                <text class="eng-label" x="148" y="140">Feedback from Stage 05 outcomes</text>
-                <path class="eng-cal" d="M34 32 H44 M39 27 V37 M416 154 H426 M421 149 V159"/>
-              </svg>
-            </div>
-            <div>
-              <h3 class="stage-detail-title">01. Operational Context</h3>
-              <p class="stage-detail-desc">Establish the physical site boundary, power and connectivity realities, staff responsibilities and legal authority before specifying tools.</p>
-              <div class="io-grid">
-                <div class="io-col">
-                  <h4>Inputs</h4>
-                  <p>Asset inventories, power/network conditions, staff workflows, institutional rules.</p>
-                </div>
-                <div class="io-col">
-                  <h4>Outputs</h4>
-                  <p>Documented system boundary, assumption register and feasibility decision.</p>
-                </div>
-                <div class="io-col io-col--gov">
-                  <h4>Safeguards</h4>
-                  <p>Named institutional owner confirms mandate and whether automation is appropriate.</p>
-                </div>
-              </div>
-            </div>
+          <div class="compact-step">
+            <span class="compact-step-num">03</span>
+            <h3>Governed Inference</h3>
+            <p>Generate options inside defined rules with clear uncertainty bounds.</p>
           </div>
-
-          <!-- Stage 02 -->
-          <div class="stage-panel" role="tabpanel" id="st-panel-2" aria-labelledby="st-tab-2">
-            <div class="stage-diagram-box">
-              <svg class="engraving-svg" viewBox="0 0 460 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stage 02 schematic connecting field sensors and records through a validation gate.">
-                <rect class="eng-bg" x="12" y="12" width="436" height="166"/>
-                <circle class="eng-fill-white eng-fg" cx="76" cy="58" r="22"/>
-                <circle class="eng-sec" cx="76" cy="58" r="7"/>
-                <circle class="telemetry-ripple" cx="76" cy="58" r="7" aria-hidden="true"/>
-                <rect class="eng-fill-white eng-fg" x="54" y="108" width="44" height="42"/>
-                <path class="eng-sec" d="M63 122 H89 M63 134 H83"/>
-                <path class="eng-fg" d="M98 58 H188 V88 M98 129 H188 V102"/>
-                <rect class="eng-fill-tint eng-fg" x="188" y="68" width="114" height="54"/>
-                <text class="eng-label" x="202" y="93">Validation Gate</text>
-                <line class="eng-sec" x1="202" y1="106" x2="286" y2="106"/>
-                <path class="eng-fg" d="M302 95 H348"/>
-                <rect class="eng-fill-white eng-fg" x="348" y="68" width="76" height="54"/>
-                <text class="eng-label" x="360" y="99">Clean Log</text>
-                <path class="eng-cal" d="M142 36 H152 M147 31 V41 M330 148 H340 M335 143 V153"/>
-              </svg>
-              <div class="motion-control-row">
-                <button type="button" class="motion-toggle-btn" data-motion-toggle aria-pressed="false">Pause pulse</button>
-              </div>
-            </div>
-            <div>
-              <h3 class="stage-detail-title">02. Data &amp; Sensing</h3>
-              <p class="stage-detail-desc">Capture reliable measurements from field instruments, offline workstations and institutional records with explicit quality checks.</p>
-              <div class="io-grid">
-                <div class="io-col">
-                  <h4>Inputs</h4>
-                  <p>Sensor readings, meter logs, paper or digital registries, contributor records.</p>
-                </div>
-                <div class="io-col">
-                  <h4>Outputs</h4>
-                  <p>Time-aligned observations, provenance tags and quarantined sensor faults.</p>
-                </div>
-                <div class="io-col io-col--gov">
-                  <h4>Safeguards</h4>
-                  <p>Data minimisation, documented consent and automatic flagging of missing intervals.</p>
-                </div>
-              </div>
-            </div>
+          <div class="compact-step">
+            <span class="compact-step-num">04</span>
+            <h3>Applications &amp; Action</h3>
+            <p>Deliver outputs into daily workflows under human confirmation gates.</p>
           </div>
-
-          <!-- Stage 03 -->
-          <div class="stage-panel" role="tabpanel" id="st-panel-3" aria-labelledby="st-tab-3">
-            <div class="stage-diagram-box">
-              <svg class="engraving-svg" viewBox="0 0 460 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stage 03 schematic showing AI and simulation models bounded by explicit operational rules.">
-                <rect class="eng-bg" x="12" y="12" width="436" height="166"/>
-                <polygon class="eng-fill-tint eng-fg" points="230,30 330,78 230,126 130,78"/>
-                <polygon class="eng-sec" points="230,48 294,78 230,108 166,78"/>
-                <path class="eng-fg" d="M130 108 L230 154 L330 108 M48 78 H130 M330 78 H412"/>
-                <text class="eng-label" x="190" y="82">Rule Bounds</text>
-                <path class="eng-cal" d="M225 18 H235 M230 13 V23 M388 140 H398 M393 135 V145"/>
-              </svg>
-            </div>
-            <div>
-              <h3 class="stage-detail-title">03. Governed Inference</h3>
-              <p class="stage-detail-desc"><strong>Governed inference</strong> means AI-assisted decisions operating within defined professional rules, explicit uncertainty bounds, traceable records and accountable human oversight.</p>
-              <div class="io-grid">
-                <div class="io-col">
-                  <h4>Example Rule</h4>
-                  <p>Flag a water zone for review only when 24-hour residual exceeds 15% across three consecutive validated days.</p>
-                </div>
-                <div class="io-col">
-                  <h4>Example Exception</h4>
-                  <p>Suppress automated escalation if bulk telemetry reports >10% missing intervals or active reservoir maintenance.</p>
-                </div>
-                <div class="io-col io-col--gov">
-                  <h4>Human Decision</h4>
-                  <p>Utility zone engineer inspects meter logs and signs off whether to dispatch a field crew.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Stage 04 -->
-          <div class="stage-panel" role="tabpanel" id="st-panel-4" aria-labelledby="st-tab-4">
-            <div class="stage-diagram-box">
-              <svg class="engraving-svg" viewBox="0 0 460 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stage 04 schematic delivering recommendations to operator displays, field workstations, and controlled equipment.">
-                <rect class="eng-bg" x="12" y="12" width="436" height="166"/>
-                <rect class="eng-fill-white eng-fg" x="42" y="68" width="88" height="54"/>
-                <text class="eng-label" x="56" y="99">Output Bus</text>
-                <path class="eng-fg" d="M130 95 H194 M194 46 V144 M194 46 H254 M194 95 H254 M194 144 H254"/>
-                <rect class="eng-fill-white eng-fg" x="254" y="28" width="156" height="34"/>
-                <text class="eng-label" x="268" y="49">Operator Software</text>
-                <rect class="eng-fill-white eng-fg" x="254" y="78" width="156" height="34"/>
-                <text class="eng-label" x="268" y="99">Offline Workstations</text>
-                <rect class="eng-fill-white eng-fg" x="254" y="128" width="156" height="34"/>
-                <text class="eng-label" x="268" y="149">Controlled Equipment</text>
-                <path class="eng-cal" d="M160 34 H170 M165 29 V39 M418 160 H428 M423 155 V165"/>
-              </svg>
-            </div>
-            <div>
-              <h3 class="stage-detail-title">04. Applications &amp; Action</h3>
-              <p class="stage-detail-desc">Connect recommendations to operator software, offline-capable workstations and controlled operation of equipment within staff routines.</p>
-              <div class="io-grid">
-                <div class="io-col">
-                  <h4>Inputs</h4>
-                  <p>Ranked options, uncertainty notices, operator role permissions.</p>
-                </div>
-                <div class="io-col">
-                  <h4>Outputs</h4>
-                  <p>Confirmed work orders, reviewed records, controlled equipment actions.</p>
-                </div>
-                <div class="io-col io-col--gov">
-                  <h4>Safeguards</h4>
-                  <p>Mandatory human confirmation gates and manual override switches on critical actions.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Stage 05 -->
-          <div class="stage-panel" role="tabpanel" id="st-panel-5" aria-labelledby="st-tab-5">
-            <div class="stage-diagram-box">
-              <svg class="engraving-svg" viewBox="0 0 460 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stage 05 schematic logging verified field outcomes and feeding updates back to Stage 01 operating assumptions.">
-                <rect class="eng-bg" x="12" y="12" width="436" height="166"/>
-                <rect class="eng-fill-white eng-fg" x="58" y="54" width="132" height="58"/>
-                <text class="eng-label" x="74" y="81">Audit Record</text>
-                <line class="eng-sec" x1="74" y1="94" x2="170" y2="94"/>
-                <rect class="eng-fill-tint eng-fg" x="266" y="54" width="136" height="58"/>
-                <text class="eng-label" x="282" y="81">Outcome Check</text>
-                <line class="eng-sec" x1="282" y1="94" x2="382" y2="94"/>
-                <path class="eng-fg" d="M190 83 H266"/>
-                <path class="eng-sec" stroke-dasharray="4 3" d="M334 112 V152 H124 V112"/>
-                <text class="eng-label" x="148" y="145">Updates Stage 01 Assumptions</text>
-                <path class="eng-cal" d="M224 40 H234 M229 35 V45 M82 148 H92 M87 143 V153"/>
-              </svg>
-            </div>
-            <div>
-              <h3 class="stage-detail-title">05. Oversight &amp; Learning</h3>
-              <p class="stage-detail-desc">Compare predicted estimates against verified field outcomes, record overrides in an audit log and feed lessons back into Stage 01 assumptions.</p>
-              <div class="io-grid">
-                <div class="io-col">
-                  <h4>Inputs</h4>
-                  <p>Inspection findings, operator overrides, error logs, incident reviews.</p>
-                </div>
-                <div class="io-col">
-                  <h4>Outputs</h4>
-                  <p>Updated operating assumptions, recalibrated thresholds and handover documentation.</p>
-                </div>
-                <div class="io-col io-col--gov">
-                  <h4>Safeguards</h4>
-                  <p>Periodic human review boards, appeal routes and long-term operational ownership.</p>
-                </div>
-              </div>
-            </div>
+          <div class="compact-step">
+            <span class="compact-step-num">05</span>
+            <h3>Oversight &amp; Learning</h3>
+            <p>Compare field outcomes against estimates and update operating assumptions.</p>
           </div>
         </div>
       </div>
@@ -593,6 +402,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=7"></script>
+  <script src="script.js?v=8"></script>
 </body>
 </html>

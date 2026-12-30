@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -70,9 +70,9 @@
             <span aria-hidden="true">/</span>
             <span aria-current="page">Sectors</span>
           </nav>
-          <h1 class="page-title">Worked scenarios for demanding operating environments.</h1>
+                    <h1 class="page-title">Sectors</h1>
           <p class="lead">
-            For each priority sector below, we define the operating problem, data inputs, responsible human decision-maker, evaluation criteria, infrastructure constraints and technical limitations. Additional sector applications are presented as illustrative engineering examples where field deployments have not yet been executed.
+            Where our operational systems and sensing work can support real institutions and teams. Select any sector below to see how we can help and what an initial assessment considers.
           </p>
         </div>
 
@@ -87,212 +87,309 @@
       <div class="container">
         <div class="section-header">
           <div class="section-header-main">
-            <h2 class="section-title">Priority domains and operating environments.</h2>
-            <p class="lead">Illustrative applications pairing our commissioned assessment methodology with flagship design specifications.</p>
+            <h2 class="section-title">Operating environments</h2>
+            <p class="lead">Select a sector to expand. Descriptions marked illustrative indicate proposed directions rather than deployed history.</p>
           </div>
         </div>
 
-        <div style="display: flex; flex-direction: column; gap: 24px;">
+        <div class="accordion" data-accordion>
           <!-- 01 Education & Assessment -->
-          <article class="spec-card" id="education-assessment">
-            <div class="spec-card-top">
-              <span class="col-index">01 / Education &amp; Assessment</span>
-              <span class="maturity-tag">Commissioned assessment available · Grading Box at Stage 02 In design</span>
+          <div class="accordion-item" id="education-assessment">
+            <h3>
+              <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="sec-p-edu" id="sec-t-edu">
+                <span class="accordion-head">
+                  <span class="accordion-title-row">
+                    <span class="accordion-title">Education &amp; Assessment</span>
+                    <span class="maturity-tag">Assessment available · Grading Box in design</span>
+                  </span>
+                  <span class="accordion-summary">Offline-capable examination workflows and moderation records that keep educators in control of final marks.</span>
+                </span>
+                <span class="accordion-icon" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div class="accordion-panel" id="sec-p-edu" role="region" aria-labelledby="sec-t-edu" hidden>
+              <div class="accordion-grid">
+                <div class="accordion-block">
+                  <h4>Where we can help</h4>
+                  <p>Structuring paper examination scripts, flagging legibility issues and maintaining auditable moderation and appeal records without uploading student work to external clouds.</p>
+                </div>
+                <div class="accordion-block">
+                  <h4>What an initial assessment considers</h4>
+                  <p>Exam volume, power and connectivity limits, existing rubric and moderation rules, and how educators review and override draft flags.</p>
+                </div>
+              </div>
+              <p class="accordion-meta">Grading Box is currently in design (Stage 02); no autonomous final grading is proposed.</p>
+              <div class="accordion-actions">
+                <a href="flagships/grading-box/index.html" class="cobalt-link">Read Grading Box brief</a>
+                <a href="work-with-us.html?interest=Grading%20Box&amp;sector=Education%20%26%20Assessment" class="btn btn-outline">Discuss education project</a>
+              </div>
             </div>
-            <h3>Examination script workflows and institutional capability planning</h3>
-            <dl class="kv-grid">
-              <div class="kv-item">
-                <dt>Operating problem &amp; data</dt>
-                <dd>High-volume handwritten examination marking and rubric moderation across faculties facing tight turnaround windows. Inputs include scanned script batches, approved marking rubrics and moderator sample logs.</dd>
-              </div>
-              <div class="kv-item">
-                <dt>Proposed engineering response</dt>
-                <dd>Offline-capable, solar-assisted script indexing, legibility flagging and rubric-aligned draft grouping on a local workstation without uploading identifiable student scripts to external clouds.</dd>
-              </div>
-              <div class="kv-item kv-item--crimson">
-                <dt>Responsible human &amp; decision supported</dt>
-                <dd>Authorised course examiner reviews every proposed score band, adjusts marks directly, signs the batch record and resolves student appeals. No autonomous final grading is permitted.</dd>
-              </div>
-              <div class="kv-item">
-                <dt>Evaluation criteria</dt>
-                <dd>Inter-marker consistency against double-marked control batches, moderation turnaround hours, false-flag rate on illegible scripts and complete audit traceability during appeals.</dd>
-              </div>
-              <div class="kv-item">
-                <dt>Constraints &amp; field consequences</dt>
-                <dd>Grid power outages require battery/solar sizing; zero broadband during exams requires full local storage; local IT technicians need modular swap-out maintenance procedures.</dd>
-              </div>
-              <div class="kv-item">
-                <dt>Limitations &amp; next step</dt>
-                <dd>Handwriting variability and open-ended essays limit automated rubric matching to assistive triage. Next step: scoped institutional workflow assessment or bounded fictional-script bench evaluation.</dd>
-              </div>
-            </dl>
-            <div class="spec-card-foot">
-              <a href="flagships/grading-box/index.html" class="cobalt-link">Read Grading Box technical brief</a>
-              <a href="work-with-us.html?interest=Grading%20Box&amp;sector=Education%20%26%20Assessment" class="btn btn-outline">Discuss education project</a>
-            </div>
-          </article>
+          </div>
 
           <!-- 02 Water & Infrastructure -->
-          <article class="spec-card" id="water-infrastructure">
-            <div class="spec-card-top">
-              <span class="col-index">02 / Water &amp; Infrastructure</span>
-              <span class="maturity-tag">Commissioned assessment available · TwinWaters at Stage 02 In design</span>
+          <div class="accordion-item" id="water-infrastructure">
+            <h3>
+              <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="sec-p-water" id="sec-t-water">
+                <span class="accordion-head">
+                  <span class="accordion-title-row">
+                    <span class="accordion-title">Water &amp; Infrastructure</span>
+                    <span class="maturity-tag">Assessment available · TwinWaters in design</span>
+                  </span>
+                  <span class="accordion-summary">Bounded water-zone reconciliation and pressure monitoring to guide field inspection priorities.</span>
+                </span>
+                <span class="accordion-icon" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div class="accordion-panel" id="sec-p-water" role="region" aria-labelledby="sec-t-water" hidden>
+              <div class="accordion-grid">
+                <div class="accordion-block">
+                  <h4>Where we can help</h4>
+                  <p>Comparing zone inflow, metered consumption and asset records so utility engineers can decide where to recalibrate meters, check valves or dispatch crews.</p>
+                </div>
+                <div class="accordion-block">
+                  <h4>What an initial assessment considers</h4>
+                  <p>Zone boundary isolation, meter accuracy and calibration dates, billing timing lag, cellular coverage and local technician maintenance capacity.</p>
+                </div>
+              </div>
+              <p class="accordion-meta">TwinWaters is currently in design (Stage 02); unexplained volume residuals do not prove physical leakage on their own.</p>
+              <div class="accordion-actions">
+                <a href="flagships/twinwaters/index.html" class="cobalt-link">Read TwinWaters brief</a>
+                <a href="work-with-us.html?interest=TwinWaters&amp;sector=Water%20%26%20Infrastructure" class="btn btn-outline">Discuss water project</a>
+              </div>
             </div>
-            <h3>Bounded water-zone balance and network investigation</h3>
-            <dl class="kv-grid">
-              <div class="kv-item">
-                <dt>Operating problem &amp; data</dt>
-                <dd>Utilities face high unallocated water across distribution zones with sparse instrumentation. Inputs combine bulk zone inflow meters, customer billing records, pressure loggers and GIS pipe inventories.</dd>
-              </div>
-              <div class="kv-item">
-                <dt>Proposed engineering response</dt>
-                <dd>Time-aligned zone water-balance reconciliation paired with pressure-profile checks to rank zones where physical inspection or meter recalibration is most likely to yield verified answers.</dd>
-              </div>
-              <div class="kv-item kv-item--crimson">
-                <dt>Responsible human &amp; decision supported</dt>
-                <dd>Utility zone engineer compares zone inflow, measured consumption and asset records to decide whether to recalibrate a bulk meter, verify boundary valve closure or dispatch a leak-detection crew.</dd>
-              </div>
-              <div class="kv-item">
-                <dt>Evaluation criteria</dt>
-                <dd>Bulk and customer meter error bounds, field investigation hit-rate accuracy, telemetry uptime across wet/dry seasons and daily engineering review workload.</dd>
-              </div>
-              <div class="kv-item">
-                <dt>Constraints &amp; field consequences</dt>
-                <dd>Cellular blind spots in valleys require multi-day local logger buffering; intermittent supply pressure transients require mechanical surge protection and local technician calibration skills.</dd>
-              </div>
-              <div class="kv-item">
-                <dt>Limitations &amp; next step</dt>
-                <dd>Unexplained water residual never automatically establishes physical pipe leakage: meter under-registration, asynchronous billing cycles or open boundary valves can mimic losses. Next step: single-zone discovery audit.</dd>
-              </div>
-            </dl>
-            <div class="spec-card-foot">
-              <a href="flagships/twinwaters/index.html" class="cobalt-link">Read TwinWaters technical brief</a>
-              <a href="work-with-us.html?interest=TwinWaters&amp;sector=Water%20%26%20Infrastructure" class="btn btn-outline">Discuss water-zone project</a>
-            </div>
-          </article>
+          </div>
 
           <!-- 03 Agriculture & Food Systems -->
-          <article class="spec-card" id="agriculture-food">
-            <div class="spec-card-top">
-              <span class="col-index">03 / Agriculture &amp; Food Systems</span>
-              <span class="maturity-tag">Illustrative application · Commissioned assessment available</span>
+          <div class="accordion-item" id="agriculture-food">
+            <h3>
+              <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="sec-p-agri" id="sec-t-agri">
+                <span class="accordion-head">
+                  <span class="accordion-title-row">
+                    <span class="accordion-title">Agriculture &amp; Food Systems</span>
+                    <span class="maturity-tag">Illustrative · Assessment available</span>
+                  </span>
+                  <span class="accordion-summary">Solar telemetry and threshold alerts supporting irrigation scheduling and post-harvest cold storage.</span>
+                </span>
+                <span class="accordion-icon" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div class="accordion-panel" id="sec-p-agri" role="region" aria-labelledby="sec-t-agri" hidden>
+              <div class="accordion-grid">
+                <div class="accordion-block">
+                  <h4>Where we can help</h4>
+                  <p>Low-power moisture, tank-level and storage-temperature monitoring so scheme managers and store supervisors can act before spoilage or water shortfalls.</p>
+                </div>
+                <div class="accordion-block">
+                  <h4>What an initial assessment considers</h4>
+                  <p>Off-grid power sizing, weather exposure, agronomic calibration needs and local availability of replacement parts.</p>
+                </div>
+              </div>
+              <p class="accordion-meta">Illustrative application; scoped case by case following site review.</p>
+              <div class="accordion-actions">
+                <a href="what-we-build.html#engagements" class="cobalt-link">How assessments work</a>
+                <a href="work-with-us.html?interest=Discovery%20%26%20Assessment&amp;sector=Agriculture%20%26%20Food%20Systems" class="btn btn-outline">Discuss agriculture project</a>
+              </div>
             </div>
-            <h3>Irrigation scheduling and post-harvest cold-storage monitoring</h3>
-            <dl class="kv-grid">
-              <div class="kv-item">
-                <dt>Operating problem &amp; data</dt>
-                <dd>Water allocation across terraced irrigation schemes and temperature excursions in cooperative aggregation stores. Inputs include soil moisture probes, tank level gauges, ambient weather logs and storage door/temperature sensors.</dd>
-              </div>
-              <div class="kv-item">
-                <dt>Proposed engineering response</dt>
-                <dd>Low-power solar telemetry nodes feeding local threshold alerts and simple water-budget tables accessible via basic mobile interfaces and local audible alarms.</dd>
-              </div>
-              <div class="kv-item kv-item--crimson">
-                <dt>Responsible human &amp; decision supported</dt>
-                <dd>Irrigation scheme manager or cold-store supervisor decides valve opening schedules, backup power activation or lot inspection timing.</dd>
-              </div>
-              <div class="kv-item">
-                <dt>Evaluation criteria</dt>
-                <dd>Probe drift under laterite soil conditions, alert latency before spoilage thresholds, false-alarm frequency and seasonal sensor survival rate.</dd>
-              </div>
-              <div class="kv-item">
-                <dt>Constraints &amp; field consequences</dt>
-                <dd>Off-grid hillsides, physical exposure to rain/dust, spare-part availability in regional markets and multilingual operator interfaces.</dd>
-              </div>
-              <div class="kv-item">
-                <dt>Limitations &amp; next step</dt>
-                <dd>Point soil sensors do not capture whole-slope moisture heterogeneity without agronomic calibration. Next step: site feasibility assessment.</dd>
-              </div>
-            </dl>
-            <div class="spec-card-foot">
-              <a href="what-we-build.html#engagements" class="cobalt-link">Commissioned assessment process</a>
-              <a href="work-with-us.html?interest=Discovery%20%26%20Assessment&amp;sector=Agriculture%20%26%20Food%20Systems" class="btn btn-outline">Discuss agriculture project</a>
-            </div>
-          </article>
+          </div>
 
           <!-- 04 Industrial Sensing -->
-          <article class="spec-card" id="industrial-sensing">
-            <div class="spec-card-top">
-              <span class="col-index">04 / Industrial Sensing</span>
-              <span class="maturity-tag">Illustrative application · Commissioned assessment available</span>
+          <div class="accordion-item" id="industrial-sensing">
+            <h3>
+              <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="sec-p-ind" id="sec-t-ind">
+                <span class="accordion-head">
+                  <span class="accordion-title-row">
+                    <span class="accordion-title">Industrial Sensing</span>
+                    <span class="maturity-tag">Illustrative · Assessment available</span>
+                  </span>
+                  <span class="accordion-summary">Non-invasive condition monitoring and shift-handover logging for pumps, generators and plant equipment.</span>
+                </span>
+                <span class="accordion-icon" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div class="accordion-panel" id="sec-p-ind" role="region" aria-labelledby="sec-t-ind" hidden>
+              <div class="accordion-grid">
+                <div class="accordion-block">
+                  <h4>Where we can help</h4>
+                  <p>Retrofit telemetry with local buffering and rule-based alerts so maintenance teams can spot drift early and schedule servicing cleanly.</p>
+                </div>
+                <div class="accordion-block">
+                  <h4>What an initial assessment considers</h4>
+                  <p>Electrical noise, dust and heat protection, strict separation from certified safety interlocks and technician diagnostic routines.</p>
+                </div>
+              </div>
+              <p class="accordion-meta">Illustrative application; retrofit sensing does not replace certified OEM safety relays.</p>
+              <div class="accordion-actions">
+                <a href="what-we-build.html#engagements" class="cobalt-link">Explore engineering services</a>
+                <a href="work-with-us.html?interest=Discovery%20%26%20Assessment&amp;sector=Industrial%20Sensing" class="btn btn-outline">Discuss industrial sensing</a>
+              </div>
             </div>
-            <h3>Equipment condition telemetry and floor decision support</h3>
-            <dl class="kv-grid">
-              <div class="kv-item">
-                <dt>Operating problem &amp; data</dt>
-                <dd>Unplanned downtime on pumps, generators and processing lines lacking modern SCADA networks. Inputs include clamp-on current/vibration transducers, pressure switches and shift maintenance logs.</dd>
-              </div>
-              <div class="kv-item">
-                <dt>Proposed engineering response</dt>
-                <dd>Non-invasive retrofit sensor enclosures with local edge buffering, deterministic rule alerts and structured shift-handover logs.</dd>
-              </div>
-              <div class="kv-item kv-item--crimson">
-                <dt>Responsible human &amp; decision supported</dt>
-                <dd>Plant maintenance engineer reviews trend traces and confirms whether to schedule preventive servicing or shut down equipment.</dd>
-              </div>
-              <div class="kv-item">
-                <dt>Evaluation criteria</dt>
-                <dd>Signal-to-noise ratio in electrically noisy plants, missed-fault vs nuisance-trip rate and technician diagnostic time.</dd>
-              </div>
-              <div class="kv-item">
-                <dt>Constraints &amp; field consequences</dt>
-                <dd>Voltage sags, heat and dust ingress (IP65+ enclosures), strict isolation from safety interlock circuits and local calibration tooling.</dd>
-              </div>
-              <div class="kv-item">
-                <dt>Limitations &amp; next step</dt>
-                <dd>Retrofit telemetry cannot replace certified hardware safety relays or OEM mechanical interlocks. Next step: on-site instrumentation audit.</dd>
-              </div>
-            </dl>
-            <div class="spec-card-foot">
-              <a href="what-we-build.html" class="cobalt-link">Inspect hardware &amp; software assembly</a>
-              <a href="work-with-us.html?interest=Discovery%20%26%20Assessment&amp;sector=Industrial%20Sensing" class="btn btn-outline">Discuss industrial sensing</a>
-            </div>
-          </article>
+          </div>
 
-          <div class="four-col-grid" style="margin-top: 8px;">
-          <article class="editorial-col editorial-col--cobalt">
-            <span class="col-index">05 / Healthcare</span>
-            <h3>Facility &amp; cold-chain visibility</h3>
-            <p>Vaccine cold-storage temperature logging, backup power readiness and non-clinical capacity planning, alongside proposed environmental health research (<a href="research.html#vector-ecology" class="cobalt-link">living-plant vector ecology</a>).</p>
-          </article>
-          <article class="editorial-col editorial-col--cobalt">
-            <span class="col-index">06 / Energy &amp; Microgrids</span>
-            <h3>Distributed generation</h3>
-            <p>Solar-battery state-of-charge telemetry, load prioritisation scenarios and maintenance dispatch scheduling.</p>
-          </article>
-          <article class="editorial-col editorial-col--cobalt">
-            <span class="col-index">07 / Manufacturing &amp; Logistics</span>
-            <h3>Line &amp; fleet coordination</h3>
-            <p>Batch quality checklists, multilingual floor workflows and cold-transport route visibility.</p>
-          </article>
-          <article class="editorial-col editorial-col--cobalt">
-            <span class="col-index">08 / Specialist Practice</span>
-            <h3>Auditable research &amp; review</h3>
-            <p>Source-linked synthesis, regulatory mandate checking and assumption tracking explored through <a href="flagships/praxis/index.html" class="cobalt-link">Nodivanta Praxis</a>.</p>
-          </article>
+          <!-- 05 Healthcare -->
+          <div class="accordion-item" id="healthcare">
+            <h3>
+              <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="sec-p-health" id="sec-t-health">
+                <span class="accordion-head">
+                  <span class="accordion-title-row">
+                    <span class="accordion-title">Healthcare</span>
+                    <span class="maturity-tag">Illustrative · Proposed research</span>
+                  </span>
+                  <span class="accordion-summary">Non-clinical facility monitoring, cold-chain visibility and ecological vector-reduction research.</span>
+                </span>
+                <span class="accordion-icon" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div class="accordion-panel" id="sec-p-health" role="region" aria-labelledby="sec-t-health" hidden>
+              <div class="accordion-grid">
+                <div class="accordion-block">
+                  <h4>Where we can help</h4>
+                  <p>Temperature logging for vaccine cold storage, backup-power readiness and facility capacity tracking, alongside proposed environmental health research.</p>
+                </div>
+                <div class="accordion-block">
+                  <h4>What an initial assessment considers</h4>
+                  <p>Power resilience, alert escalation procedures, data privacy boundaries and alignment with clinical and public-health oversight.</p>
+                </div>
+              </div>
+              <p class="accordion-meta">Illustrative non-clinical direction; no clinical diagnostic system or proven health deployment is claimed.</p>
+              <div class="accordion-actions">
+                <a href="research.html#vector-ecology" class="cobalt-link">View living-plant vector research</a>
+                <a href="work-with-us.html?interest=Discovery%20%26%20Assessment&amp;sector=Healthcare" class="btn btn-outline">Discuss healthcare project</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 06 Energy & Microgrids -->
+          <div class="accordion-item" id="energy-microgrids">
+            <h3>
+              <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="sec-p-energy" id="sec-t-energy">
+                <span class="accordion-head">
+                  <span class="accordion-title-row">
+                    <span class="accordion-title">Energy &amp; Microgrids</span>
+                    <span class="maturity-tag">Illustrative</span>
+                  </span>
+                  <span class="accordion-summary">Solar-battery telemetry, load prioritisation and maintenance scheduling for distributed power sites.</span>
+                </span>
+                <span class="accordion-icon" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div class="accordion-panel" id="sec-p-energy" role="region" aria-labelledby="sec-t-energy" hidden>
+              <div class="accordion-grid">
+                <div class="accordion-block">
+                  <h4>Where we can help</h4>
+                  <p>Tracking state of charge, inverter faults and load demand across decentralised systems so operators can plan maintenance and manage outages.</p>
+                </div>
+                <div class="accordion-block">
+                  <h4>What an initial assessment considers</h4>
+                  <p>Existing metering hardware, battery chemistry and warranties, communications reliability and operator dispatch rules.</p>
+                </div>
+              </div>
+              <p class="accordion-meta">Illustrative application; scoped according to site specifications and partner electrical capacity.</p>
+              <div class="accordion-actions">
+                <a href="what-we-build.html#engagements" class="cobalt-link">How assessments work</a>
+                <a href="work-with-us.html?interest=Discovery%20%26%20Assessment&amp;sector=Energy%20%26%20Microgrids" class="btn btn-outline">Discuss energy project</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 07 Manufacturing & Logistics -->
+          <div class="accordion-item" id="manufacturing-logistics">
+            <h3>
+              <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="sec-p-mfg" id="sec-t-mfg">
+                <span class="accordion-head">
+                  <span class="accordion-title-row">
+                    <span class="accordion-title">Manufacturing &amp; Logistics</span>
+                    <span class="maturity-tag">Illustrative</span>
+                  </span>
+                  <span class="accordion-summary">Batch quality records, multilingual floor workflows and cold-transport visibility.</span>
+                </span>
+                <span class="accordion-icon" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div class="accordion-panel" id="sec-p-mfg" role="region" aria-labelledby="sec-t-mfg" hidden>
+              <div class="accordion-grid">
+                <div class="accordion-block">
+                  <h4>Where we can help</h4>
+                  <p>Connecting production checklists, inspection logs and route temperature monitoring into traceable operational workflows.</p>
+                </div>
+                <div class="accordion-block">
+                  <h4>What an initial assessment considers</h4>
+                  <p>Existing ERP or paper logs, operator language needs, offline tolerance across transit corridors and audit requirements.</p>
+                </div>
+              </div>
+              <p class="accordion-meta">Illustrative application; scoped case by case.</p>
+              <div class="accordion-actions">
+                <a href="what-we-build.html#engagements" class="cobalt-link">How assessments work</a>
+                <a href="work-with-us.html?interest=Discovery%20%26%20Assessment&amp;sector=Manufacturing%20%26%20Logistics" class="btn btn-outline">Discuss operations project</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 08 Specialist Practice -->
+          <div class="accordion-item" id="specialist-practice">
+            <h3>
+              <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="sec-p-spec" id="sec-t-spec">
+                <span class="accordion-head">
+                  <span class="accordion-title-row">
+                    <span class="accordion-title">Specialist Practice</span>
+                    <span class="maturity-tag">Praxis in development</span>
+                  </span>
+                  <span class="accordion-summary">Source-linked review and assumption tracking for technical, regulatory and research teams.</span>
+                </span>
+                <span class="accordion-icon" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div class="accordion-panel" id="sec-p-spec" role="region" aria-labelledby="sec-t-spec" hidden>
+              <div class="accordion-grid">
+                <div class="accordion-block">
+                  <h4>Where we can help</h4>
+                  <p>Helping specialists keep every claim, working assumption and sign-off tied directly to primary source documents during reviews.</p>
+                </div>
+                <div class="accordion-block">
+                  <h4>What an initial assessment considers</h4>
+                  <p>Document formats, confidentiality boundaries, existing review workflows and where human accountability must be enforced.</p>
+                </div>
+              </div>
+              <p class="accordion-meta">Nodivanta Praxis is currently in development (Stage 03) and not yet commercially released.</p>
+              <div class="accordion-actions">
+                <a href="flagships/praxis/index.html" class="cobalt-link">Read Praxis brief</a>
+                <a href="work-with-us.html?interest=Nodivanta%20Praxis&amp;sector=Specialist%20Practice" class="btn btn-outline">Discuss Praxis evaluation</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 09 Services -->
+          <div class="accordion-item" id="services-sector">
+            <h3>
+              <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="sec-p-serv" id="sec-t-serv">
+                <span class="accordion-head">
+                  <span class="accordion-title-row">
+                    <span class="accordion-title">Services</span>
+                    <span class="maturity-tag">Illustrative · Scoped by proposal</span>
+                  </span>
+                  <span class="accordion-summary">Connecting service requests, workflows and knowledge from resolved cases to improve troubleshooting and continuity.</span>
+                </span>
+                <span class="accordion-icon" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div class="accordion-panel" id="sec-p-serv" role="region" aria-labelledby="sec-t-serv" hidden>
+              <div class="accordion-grid">
+                <div class="accordion-block">
+                  <h4>Where we can help</h4>
+                  <p>Capturing practical troubleshooting records and verified resolutions from resolved cases (rather than simply publishing static articles) so teams can resolve recurring problems faster and maintain continuity when staff change.</p>
+                </div>
+                <div class="accordion-block">
+                  <h4>What an initial assessment considers</h4>
+                  <p>How requests are currently logged, where handoffs break down, which recurring issues consume staff time and who verifies new knowledge entries.</p>
+                </div>
+              </div>
+              <p class="accordion-meta">Illustrative direction scoped by proposal; no pre-built commercial product or deployment is claimed.</p>
+              <div class="accordion-actions">
+                <a href="what-we-build.html#engagements" class="cobalt-link">How assessments work</a>
+                <a href="work-with-us.html?interest=Services%20%26%20Knowledge%20Operations&amp;sector=Services" class="btn btn-outline">Discuss a services project</a>
+              </div>
+            </div>
+          </div>
         </div>
-
-                  <article class="spec-card" id="services-sector">
-          <div class="spec-card-top">
-            <span class="col-index">09 / Services</span>
-            <span class="maturity-tag">Illustrative · Scoped by proposal</span>
-          </div>
-          <h3>Services &amp; knowledge operations</h3>
-          <p class="body-copy">Designed to connect service requests, operational workflows and knowledge from resolved cases so teams can troubleshoot recurring problems, maintain continuity and improve service delivery.</p>
-          <dl class="kv-grid">
-            <div class="kv-item">
-              <dt>Knowledge management</dt>
-              <dd>Scoped to capture practical troubleshooting records, root-cause notes and verified resolutions for future problem solving, rather than simply publishing static articles.</dd>
-            </div>
-            <div class="kv-item">
-              <dt>Service continuity</dt>
-              <dd>Structured request handoffs and durable case records aimed at reducing repeat issues across team turnover.</dd>
-            </div>
-          </dl>
-          <div class="spec-card-foot">
-            <a href="work-with-us.html?interest=Discovery%20%26%20Assessment&amp;sector=Services" class="btn btn-outline">Discuss a services project</a>
-          </div>
-        </article>
       </div>
     </section>
 
@@ -347,6 +444,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=7"></script>
+  <script src="script.js?v=8"></script>
 </body>
 </html>

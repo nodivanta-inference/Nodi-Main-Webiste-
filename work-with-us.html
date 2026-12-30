@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -87,7 +87,6 @@
         <!-- Left Column: Scoping Process, Copyable Email, Procurement & Discretion Notice -->
         <div>
           <h2 class="section-title">How engagement begins</h2>
-          <p class="body-copy" style="margin-top: 8px;">Share your needs. Together, we assess fit and agree the scope.</p>
           <div style="display: flex; flex-direction: column; gap: 18px; margin-top: 20px;">
             <div class="editorial-col editorial-col--cobalt">
               <span class="col-index">1. Share your needs</span>
@@ -133,6 +132,7 @@
 
           <!-- method="post" action="#enquiry-form" ensures zero GET query-string leakage of PII even if scripts fail -->
           <form id="enquiry-form" class="enquiry-form" method="post" action="#enquiry-form" novalidate>
+            <p id="selected-topic-note" class="selected-topic-note" hidden></p>
             <!-- Honeypot field for automated abuse filtering on server handler -->
             <div class="sr-only" aria-hidden="true">
               <label for="website_url">Leave this field blank</label>
@@ -160,32 +160,16 @@
 
             <div class="field-row">
               <div class="field">
-                <label for="type">Topic / Specific Initiative</label>
+                <label for="type">Topic</label>
                 <select id="type" name="topic" aria-describedby="type-error">
-                  <optgroup label="Commissioned Services">
-                    <option value="Discovery & Assessment">Discovery &amp; Assessment</option>
-                    <option value="Architecture & Design">Architecture &amp; Design</option>
-                    <option value="Prototype & Pilot">Prototype &amp; Pilot</option>
-                    <option value="Integration & Deployment">Integration &amp; Deployment</option>
-                    <option value="Assurance & Stewardship">Assurance &amp; Stewardship</option>
-                  </optgroup>
-                  <optgroup label="Flagship Initiatives">
-                    <option value="TwinWaters">TwinWaters (Water-Zone Twin)</option>
-                    <option value="Grading Box">Grading Box (Offline Assessment)</option>
-                    <option value="Nodivanta Praxis">Nodivanta Praxis (Decision Support)</option>
-                    <option value="Local Language Model Hub">Local Language Model Hub (Uganda)</option>
-                    <option value="Rwanda Data & Robotics Hub">Rwanda Data &amp; Robotics Hub</option>
-                    <option value="Builders & Challenges">Nodivanta Builders &amp; Challenges</option>
-                    <option value="Skillfield & Technovation Fellowship">Skillfield &amp; Technovation Fellowship</option>
-                  </optgroup>
-                  <optgroup label="Research & Institutional">
-                    <option value="Education, Industry & PPi Research">Education, Industry &amp; PPi Research</option>
-                    <option value="Autonomous Systems & Axiom R&D">Autonomous Systems &amp; Axiom R&amp;D</option>
-                    <option value="Research Collaboration">Research Collaboration</option>
-                    <option value="Capability Statement & Procurement">Capability Statement &amp; Procurement</option>
-                    <option value="Request Programme Updates">Request Programme Updates</option>
-                    <option value="Other Engineering Enquiry">Other Engineering Enquiry</option>
-                  </optgroup>
+                  <option value="Discovery & Assessment">Project assessment &amp; discovery</option>
+                  <option value="Architecture & Design">System architecture &amp; design</option>
+                  <option value="Prototype & Pilot">Prototype or pilot</option>
+                  <option value="Flagship Initiative">Flagship initiative</option>
+                  <option value="Services & Knowledge Operations">Services &amp; knowledge operations</option>
+                  <option value="Research Collaboration">Research collaboration</option>
+                  <option value="Procurement / Capability Statement">Procurement / capability statement</option>
+                  <option value="General Enquiry">General enquiry</option>
                 </select>
                 <p class="field-error" id="type-error"></p>
               </div>
@@ -221,12 +205,12 @@
             </div>
 
             <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-              <button type="button" id="open-mail-draft-btn" class="btn btn-cobalt" style="flex: 1 1 220px;">Open pre-filled email draft</button>
+              <button type="button" id="open-mail-draft-btn" class="btn btn-cobalt" style="flex: 1 1 220px;">Open email draft to nodivanta@gmail.com</button>
               <button type="submit" id="enquiry-submit-btn" class="btn btn-cobalt" style="flex: 1 1 220px;" hidden>Submit enquiry</button>
             </div>
 
             <p class="form-note">
-              Enquiries are used solely to review and respond to your request; there is no automatic marketing enrolment. Read our <a href="governance-and-privacy.html#privacy" class="cobalt-link">Privacy Notice</a>.
+              Clicking the button opens your email app with your message pre-filled to <strong>nodivanta@gmail.com</strong>. Read our <a href="governance-and-privacy.html#privacy" class="cobalt-link">Privacy Notice</a>.
             </p>
             <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
           </form>
@@ -272,6 +256,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=7"></script>
+  <script src="script.js?v=8"></script>
 </body>
 </html>

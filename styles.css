@@ -1100,6 +1100,154 @@ html.motion-paused .telemetry-ripple {
   color: var(--ink-muted);
 }
 
+/* Compact 5-step overview strip (Homepage) */
+.compact-steps {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px 22px;
+  border-top: 1px solid var(--stone);
+  padding-top: 22px;
+}
+.compact-step-num {
+  display: block;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--crimson);
+  margin-bottom: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.compact-step h3 {
+  font-family: var(--font-serif);
+  font-size: 1.04rem;
+  font-weight: 600;
+  color: var(--charcoal);
+  margin-bottom: 4px;
+}
+.compact-step p {
+  font-size: var(--text-xs);
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+/* Single-open accessible Sectors Accordion */
+.accordion {
+  border-top: 1px solid var(--stone-strong);
+  background: var(--white);
+}
+.accordion-item {
+  border-bottom: 1px solid var(--stone-strong);
+}
+.accordion-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 28px;
+  padding: 20px 8px;
+  text-align: left;
+  background: transparent;
+  transition: background-color var(--t-fast);
+}
+.accordion-trigger:hover {
+  background: var(--paper);
+}
+.accordion-trigger:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: -2px;
+}
+.accordion-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.accordion-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.accordion-title {
+  font-family: var(--font-serif);
+  font-size: 1.24rem;
+  font-weight: 600;
+  color: var(--charcoal);
+  line-height: 1.25;
+}
+.accordion-trigger[aria-expanded="true"] .accordion-title {
+  color: var(--cobalt);
+}
+.accordion-summary {
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+.accordion-icon {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--stone-strong);
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-sans);
+  font-size: 1.15rem;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--cobalt);
+  background: var(--white);
+}
+.accordion-trigger[aria-expanded="true"] .accordion-icon {
+  background: var(--cobalt);
+  border-color: var(--cobalt);
+  color: var(--white);
+}
+.accordion-panel {
+  padding: 4px 8px 24px;
+}
+.accordion-panel[hidden] {
+  display: none;
+}
+.accordion-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 36px;
+  margin-bottom: 16px;
+}
+.accordion-block h4 {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cobalt);
+  margin-bottom: 6px;
+}
+.accordion-block p {
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: var(--ink-muted);
+}
+.accordion-meta {
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+  margin-bottom: 14px;
+}
+.accordion-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 22px;
+}
+.selected-topic-note {
+  padding: 8px 12px;
+  background: var(--white);
+  border-left: 3px solid var(--cobalt);
+  font-size: var(--text-xs);
+  color: var(--charcoal);
+}
+
 /* Country Switcher (WAI-ARIA keyboard accessible) */
 .country-box {
   margin-top: 14px;
@@ -1336,6 +1484,9 @@ html.motion-paused .telemetry-ripple {
 }
 
 @media (max-width: 900px) {
+  .compact-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .hero-grid,
   .page-hero-grid,
   .stage-panel,
@@ -1393,6 +1544,7 @@ html.motion-paused .telemetry-ripple {
     width: 100%;
   }
   .stage-tabs { grid-template-columns: 1fr 1fr; }
+  .accordion-grid,
   .io-grid,
   .kv-grid,
   .three-col-grid,
@@ -1407,6 +1559,7 @@ html.motion-paused .telemetry-ripple {
 }
 
 @media (max-width: 420px) {
+  .compact-steps,
   .stage-tabs,
   .footer-columns {
     grid-template-columns: 1fr;

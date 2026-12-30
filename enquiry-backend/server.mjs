@@ -31,6 +31,10 @@ export const ALLOWED_TOPICS = new Set([
   'Research Collaboration',
   'Capability Statement & Procurement',
   'Request Programme Updates',
+  'Flagship Initiative',
+  'Services & Knowledge Operations',
+  'Procurement / Capability Statement',
+  'General Enquiry',
   'Other Engineering Enquiry'
 ]);
 

@@ -4,8 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sectors | Nodivanta</title>
-  <meta name="description" content="Industries and institutional environments where Nodivanta engineers digital and physical operational systems.">
+  <meta name="description" content="Worked operational examples, constraints, human decision points, and evaluation criteria across priority institutional and industrial sectors.">
   <meta property="og:title" content="Sectors | Nodivanta">
+  <meta property="og:description" content="Priority operating environments: Education & Assessment, Water & Infrastructure, Agriculture & Food Systems, and Industrial Sensing.">
+  <meta property="og:type" content="website">
   <meta property="og:url" content="https://nodivanta-inference.github.io/Nodi-Main-Webiste-/sectors.html">
   <meta property="og:image" content="https://nodivanta-inference.github.io/Nodi-Main-Webiste-/og-image.png">
   <link rel="canonical" href="https://nodivanta-inference.github.io/Nodi-Main-Webiste-/sectors.html">
@@ -14,7 +16,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://nodivanta-inference.github.io/Nodi-Main-Webiste-/" },
+      { "@type": "ListItem", "position": 2, "name": "Sectors", "item": "https://nodivanta-inference.github.io/Nodi-Main-Webiste-/sectors.html" }
+    ]
+  }
+  </script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -48,140 +60,227 @@
   </header>
 
   <main id="main">
+    <!-- Hero + Fig. 03 Continuous Hillside Architectural Section -->
     <section class="page-hero">
       <div class="container page-hero-grid">
         <div class="page-hero-copy">
-          <div class="eyebrow-row">
-            <span class="eyebrow-rule" aria-hidden="true"></span>
-            <span class="eyebrow-text">Sectors</span>
-          </div>
-          <h1 class="page-title">Environments where fragmented data and physical operations meet.</h1>
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Home</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Sectors</span>
+          </nav>
+          <h1 class="page-title">Worked scenarios for demanding operating environments.</h1>
           <p class="lead">
-            We prioritise institutional and industrial settings where power, connectivity, physical equipment and consequential human decisions must operate as one governed system.
+            For each priority sector below, we define the operating problem, data inputs, responsible human decision-maker, evaluation criteria, infrastructure constraints and technical limitations. Additional sector applications are presented as illustrative engineering examples where field deployments have not yet been executed.
           </p>
         </div>
 
-        <!-- Cobalt Engraving: Cross-sectional illustration of interconnected operational environments -->
-        <figure class="engraving-wrap">
-          <svg class="engraving-svg" viewBox="0 0 560 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architectural cross-section linking an education hall, a regional clinic, and water and agricultural infrastructure along a shared datum.">
-            <!-- Ground cross-section strata (0.6px & 1.75px) -->
-            <line class="eng-fg" x1="20" y1="210" x2="540" y2="210"/>
-            <path class="eng-bg" d="M20 226 H540 M20 242 H540 M36 210 L24 242 M86 210 L74 242 M136 210 L124 242 M186 210 L174 242 M236 210 L224 242 M286 210 L274 242 M336 210 L324 242 M386 210 L374 242 M436 210 L424 242 M486 210 L474 242 M536 210 L524 242"/>
-            <!-- Subsurface water & telemetry main -->
-            <path class="eng-sec" stroke-dasharray="5 4" d="M88 210 V258 H472 V210 M280 210 V258"/>
-
-            <!-- Zone 1: Education Campus Cross-Section -->
-            <polygon class="eng-fill-white eng-fg" points="44,126 112,98 180,126 180,210 44,210"/>
-            <line class="eng-sec" x1="44" y1="168" x2="180" y2="168"/>
-            <path class="eng-bg" d="M68 136 V202 M112 120 V202 M156 136 V202"/>
-            <text class="eng-label" x="68" y="82">01 Education</text>
-
-            <!-- Zone 2: Health Network Facility Cross-Section -->
-            <rect class="eng-fill-white eng-fg" x="216" y="106" width="128" height="104"/>
-            <rect class="eng-fill-tint eng-sec" x="256" y="84" width="48" height="22"/>
-            <path class="eng-sec" d="M280 90 V100 M275 95 H285"/>
-            <path class="eng-bg" d="M234 132 H326 M234 158 H326 M234 184 H326"/>
-            <text class="eng-label" x="242" y="70">02 Health</text>
-
-            <!-- Zone 3: Water & Agricultural Systems -->
-            <rect class="eng-fill-white eng-fg" x="392" y="92" width="38" height="24"/>
-            <path class="eng-fg" d="M398 116 L392 210 M424 116 L430 210"/>
-            <path class="eng-sec" d="M438 188 Q478 164 524 184 L524 210 H438 Z"/>
-            <line class="eng-fg" x1="498" y1="138" x2="498" y2="178"/>
-            <polygon class="eng-fill-white eng-sec" points="484,146 510,138 516,148 490,156"/>
-            <text class="eng-label" x="404" y="76">03 Water &amp; Agri</text>
-
-            <!-- Warm Ochre Calibration Marks -->
-            <g class="eng-cal" aria-hidden="true">
-              <path d="M188 54 H200 M194 48 V60"/>
-              <path d="M358 142 H370 M364 136 V148"/>
-              <path d="M512 252 H524 M518 246 V258"/>
-            </g>
-          </svg>
-          <figcaption class="eng-caption">
-            <span>Cross-sectional schematic: institutional facilities, water distribution and field sensing</span>
-            <span>Fig. 03</span>
-          </figcaption>
+        <figure class="engraving-wrap engraving-frame">
+          <img class="engraving-img" src="assets/figures/fig-03-sector-operations.svg" width="560" height="300" alt="African clinical and systems specialists inspect a wall-mounted telemetry node outside a modern glazed healthcare wing across from a solar-equipped university pavilion and stainless water booster station." fetchpriority="high" decoding="async">
         </figure>
       </div>
     </section>
 
-    <!-- Primary Sectors -->
-    <section class="section">
+    <!-- Priority Worked Sector Examples (Proposed Editorial Order) -->
+    <section class="section" id="priority-sectors">
       <div class="container">
         <div class="section-header">
           <div class="section-header-main">
-            <h2 class="section-title">Primary institutional domains</h2>
-            <p class="lead">Initial priority areas where we scope assessments, system architectures and field pilots.</p>
+            <h2 class="section-title">Four priority domains and engineering trade-offs.</h2>
+            <p class="lead">Proposed presentation order pairing our commissioned assessment methodology with active flagship design specifications.</p>
           </div>
         </div>
 
-        <div class="three-col-grid">
-          <article class="spec-card">
-            <span class="col-index">01 / Education</span>
-            <h3>Universities, schools &amp; assessment</h3>
-            <p class="body-copy">Assessment processing, learner progression tracking, curriculum capability analysis and resource planning across educational institutions.</p>
-            <ul class="spec-list">
-              <li>Offline-capable assessment and script workflows</li>
-              <li>Institutional capacity and timetable scenarios</li>
-              <li>Curriculum-to-industry capability mapping</li>
-            </ul>
+        <div style="display: flex; flex-direction: column; gap: 24px;">
+          <!-- 01 Education & Assessment -->
+          <article class="spec-card" id="education-assessment">
+            <div class="spec-card-top">
+              <span class="col-index">01 / Education &amp; Assessment</span>
+              <span class="maturity-tag">Commissioned assessment available · Grading Box at Stage 02 In design</span>
+            </div>
+            <h3>Examination script workflows and institutional capability planning</h3>
+            <dl class="kv-grid">
+              <div class="kv-item">
+                <dt>Operating problem &amp; data</dt>
+                <dd>High-volume handwritten examination marking and rubric moderation across faculties facing tight turnaround windows. Inputs include scanned script batches, approved marking rubrics and moderator sample logs.</dd>
+              </div>
+              <div class="kv-item">
+                <dt>Proposed engineering response</dt>
+                <dd>Offline-capable, solar-assisted script indexing, legibility flagging and rubric-aligned draft grouping on a local workstation without uploading identifiable student scripts to external clouds.</dd>
+              </div>
+              <div class="kv-item kv-item--crimson">
+                <dt>Responsible human &amp; decision supported</dt>
+                <dd>Authorised course examiner reviews every proposed score band, adjusts marks directly, signs the batch record and resolves student appeals. No autonomous final grading is permitted.</dd>
+              </div>
+              <div class="kv-item">
+                <dt>Evaluation criteria</dt>
+                <dd>Inter-marker consistency against double-marked control batches, moderation turnaround hours, false-flag rate on illegible scripts and complete audit traceability during appeals.</dd>
+              </div>
+              <div class="kv-item">
+                <dt>Constraints &amp; field consequences</dt>
+                <dd>Grid power outages require battery/solar sizing; zero broadband during exams requires full local storage; local IT technicians need modular swap-out maintenance procedures.</dd>
+              </div>
+              <div class="kv-item">
+                <dt>Limitations &amp; next step</dt>
+                <dd>Handwriting variability and open-ended essays limit automated rubric matching to assistive triage. Next step: scoped institutional workflow assessment or bounded fictional-script bench evaluation.</dd>
+              </div>
+            </dl>
+            <div class="spec-card-foot">
+              <a href="flagships/grading-box/index.html" class="cobalt-link">Read Grading Box technical brief</a>
+              <a href="work-with-us.html?interest=Grading%20Box&amp;sector=Education%20%26%20Assessment" class="btn btn-outline">Discuss education project</a>
+            </div>
           </article>
 
-          <article class="spec-card">
-            <span class="col-index">02 / Health</span>
-            <h3>Health networks &amp; service delivery</h3>
-            <p class="body-copy">Operational visibility, service demand modelling, equipment readiness and referral coordination across hospitals and regional clinics.</p>
-            <ul class="spec-list">
-              <li>Facility capacity and demand forecasting</li>
-              <li>Cold-chain and critical asset telemetry concepts</li>
-              <li>Staffing and supply allocation scenarios</li>
-            </ul>
+          <!-- 02 Water & Infrastructure -->
+          <article class="spec-card" id="water-infrastructure">
+            <div class="spec-card-top">
+              <span class="col-index">02 / Water &amp; Infrastructure</span>
+              <span class="maturity-tag">Commissioned assessment available · TwinWaters at Stage 02 In design</span>
+            </div>
+            <h3>Bounded water-zone balance and network investigation</h3>
+            <dl class="kv-grid">
+              <div class="kv-item">
+                <dt>Operating problem &amp; data</dt>
+                <dd>Utilities face high unallocated water across distribution zones with sparse instrumentation. Inputs combine bulk zone inflow meters, customer billing records, pressure loggers and GIS pipe inventories.</dd>
+              </div>
+              <div class="kv-item">
+                <dt>Proposed engineering response</dt>
+                <dd>Time-aligned zone water-balance reconciliation paired with pressure-profile checks to rank zones where physical inspection or meter recalibration is most likely to yield verified answers.</dd>
+              </div>
+              <div class="kv-item kv-item--crimson">
+                <dt>Responsible human &amp; decision supported</dt>
+                <dd>Utility zone engineer compares zone inflow, measured consumption and asset records to decide whether to recalibrate a bulk meter, verify boundary valve closure or dispatch a leak-detection crew.</dd>
+              </div>
+              <div class="kv-item">
+                <dt>Evaluation criteria</dt>
+                <dd>Bulk and customer meter error bounds, field investigation hit-rate accuracy, telemetry uptime across wet/dry seasons and daily engineering review workload.</dd>
+              </div>
+              <div class="kv-item">
+                <dt>Constraints &amp; field consequences</dt>
+                <dd>Cellular blind spots in valleys require multi-day local logger buffering; intermittent supply pressure transients require mechanical surge protection and local technician calibration skills.</dd>
+              </div>
+              <div class="kv-item">
+                <dt>Limitations &amp; next step</dt>
+                <dd>Unexplained water residual never automatically establishes physical pipe leakage: meter under-registration, asynchronous billing cycles or open boundary valves can mimic losses. Next step: single-zone discovery audit.</dd>
+              </div>
+            </dl>
+            <div class="spec-card-foot">
+              <a href="flagships/twinwaters/index.html" class="cobalt-link">Read TwinWaters technical brief</a>
+              <a href="work-with-us.html?interest=TwinWaters&amp;sector=Water%20%26%20Infrastructure" class="btn btn-outline">Discuss water-zone project</a>
+            </div>
           </article>
 
-          <article class="spec-card">
-            <span class="col-index">03 / Agriculture &amp; Water</span>
-            <h3>Water utilities &amp; food systems</h3>
-            <p class="body-copy">Zone-level water network modelling, non-revenue loss investigation, irrigation visibility and post-harvest logistics coordination.</p>
-            <ul class="spec-list">
-              <li>Digital-twin hydraulic and zone-balance tools</li>
-              <li>Solar-powered field environmental sensing</li>
-              <li>Production and cold-storage routing models</li>
-            </ul>
+          <!-- 03 Agriculture & Food Systems -->
+          <article class="spec-card" id="agriculture-food">
+            <div class="spec-card-top">
+              <span class="col-index">03 / Agriculture &amp; Food Systems</span>
+              <span class="maturity-tag">Illustrative application · Commissioned assessment available</span>
+            </div>
+            <h3>Irrigation scheduling and post-harvest cold-storage monitoring</h3>
+            <dl class="kv-grid">
+              <div class="kv-item">
+                <dt>Operating problem &amp; data</dt>
+                <dd>Water allocation across terraced irrigation schemes and temperature excursions in cooperative aggregation stores. Inputs include soil moisture probes, tank level gauges, ambient weather logs and storage door/temperature sensors.</dd>
+              </div>
+              <div class="kv-item">
+                <dt>Proposed engineering response</dt>
+                <dd>Low-power solar telemetry nodes feeding local threshold alerts and simple water-budget tables accessible via basic mobile interfaces and local audible alarms.</dd>
+              </div>
+              <div class="kv-item kv-item--crimson">
+                <dt>Responsible human &amp; decision supported</dt>
+                <dd>Irrigation scheme manager or cold-store supervisor decides valve opening schedules, backup power activation or lot inspection timing.</dd>
+              </div>
+              <div class="kv-item">
+                <dt>Evaluation criteria</dt>
+                <dd>Probe drift under laterite soil conditions, alert latency before spoilage thresholds, false-alarm frequency and seasonal sensor survival rate.</dd>
+              </div>
+              <div class="kv-item">
+                <dt>Constraints &amp; field consequences</dt>
+                <dd>Off-grid hillsides, physical exposure to rain/dust, spare-part availability in regional markets and multilingual operator interfaces.</dd>
+              </div>
+              <div class="kv-item">
+                <dt>Limitations &amp; next step</dt>
+                <dd>Point soil sensors do not capture whole-slope moisture heterogeneity without agronomic calibration. Next step: site feasibility assessment.</dd>
+              </div>
+            </dl>
+            <div class="spec-card-foot">
+              <a href="what-we-build.html#engagements" class="cobalt-link">Commissioned assessment process</a>
+              <a href="work-with-us.html?interest=Discovery%20%26%20Assessment&amp;sector=Agriculture%20%26%20Food%20Systems" class="btn btn-outline">Discuss agriculture project</a>
+            </div>
+          </article>
+
+          <!-- 04 Industrial Sensing -->
+          <article class="spec-card" id="industrial-sensing">
+            <div class="spec-card-top">
+              <span class="col-index">04 / Industrial Sensing</span>
+              <span class="maturity-tag">Illustrative application · Commissioned assessment available</span>
+            </div>
+            <h3>Equipment condition telemetry and floor decision support</h3>
+            <dl class="kv-grid">
+              <div class="kv-item">
+                <dt>Operating problem &amp; data</dt>
+                <dd>Unplanned downtime on pumps, generators and processing lines lacking modern SCADA networks. Inputs include clamp-on current/vibration transducers, pressure switches and shift maintenance logs.</dd>
+              </div>
+              <div class="kv-item">
+                <dt>Proposed engineering response</dt>
+                <dd>Non-invasive retrofit sensor enclosures with local edge buffering, deterministic rule alerts and structured shift-handover logs.</dd>
+              </div>
+              <div class="kv-item kv-item--crimson">
+                <dt>Responsible human &amp; decision supported</dt>
+                <dd>Plant maintenance engineer reviews trend traces and confirms whether to schedule preventive servicing or shut down equipment.</dd>
+              </div>
+              <div class="kv-item">
+                <dt>Evaluation criteria</dt>
+                <dd>Signal-to-noise ratio in electrically noisy plants, missed-fault vs nuisance-trip rate and technician diagnostic time.</dd>
+              </div>
+              <div class="kv-item">
+                <dt>Constraints &amp; field consequences</dt>
+                <dd>Voltage sags, heat and dust ingress (IP65+ enclosures), strict isolation from safety interlock circuits and local calibration tooling.</dd>
+              </div>
+              <div class="kv-item">
+                <dt>Limitations &amp; next step</dt>
+                <dd>Retrofit telemetry cannot replace certified hardware safety relays or OEM mechanical interlocks. Next step: on-site instrumentation audit.</dd>
+              </div>
+            </dl>
+            <div class="spec-card-foot">
+              <a href="what-we-build.html" class="cobalt-link">Inspect hardware &amp; software assembly</a>
+              <a href="work-with-us.html?interest=Discovery%20%26%20Assessment&amp;sector=Industrial%20Sensing" class="btn btn-outline">Discuss industrial sensing</a>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Additional Industrial & Public Environments -->
-    <section class="section section--paper">
+    <!-- Preserved Additional Domains (Clearly Marked Illustrative Where Unverified) -->
+    <section class="section section--paper" id="additional-domains">
       <div class="container">
         <div class="section-header">
           <div class="section-header-main">
-            <div class="eyebrow-row">
-              <span class="eyebrow-rule" aria-hidden="true"></span>
-              <span class="eyebrow-text">Broader Applicability</span>
-            </div>
-            <h2 class="section-title">Extended industrial and public environments.</h2>
-            <p class="lead">Nodivanta's systems methodology applies wherever an organisation faces high-consequence operational complexity.</p>
+            <h2 class="section-title">Further settings suited to governed systems engineering.</h2>
+            <p class="lead">The domains below represent illustrative applications of our engineering methodology; Nodivanta claims no deployed operational history in these sectors unless separately published with verified evidence.</p>
           </div>
         </div>
 
-        <div class="three-col-grid">
+        <div class="four-col-grid">
           <article class="editorial-col editorial-col--cobalt">
-            <span class="col-index">04 / Utilities &amp; Energy</span>
-            <h3>Grid &amp; distributed power</h3>
-            <p>Microgrid telemetry, asset maintenance scheduling and load-allocation workflows under variable supply conditions.</p>
+            <span class="col-index">05 / Healthcare</span>
+            <h3>Facility &amp; cold-chain visibility</h3>
+            <p>Vaccine cold-storage temperature logging, backup power readiness and non-clinical facility capacity planning.</p>
           </article>
           <article class="editorial-col editorial-col--cobalt">
-            <span class="col-index">05 / Manufacturing &amp; Logistics</span>
-            <h3>Industrial operations</h3>
-            <p>Line instrumentation, quality inspection workflows, multilingual floor interfaces and plant maintenance twin models.</p>
+            <span class="col-index">06 / Energy &amp; Microgrids</span>
+            <h3>Distributed generation</h3>
+            <p>Solar-battery state-of-charge telemetry, load prioritisation scenarios and maintenance dispatch scheduling.</p>
           </article>
           <article class="editorial-col editorial-col--cobalt">
-            <span class="col-index">06 / Specialist Practice</span>
-            <h3>Professional &amp; regulatory work</h3>
-            <p>Auditable research synthesis, regulatory compliance review and structured decision support for technical teams.</p>
+            <span class="col-index">07 / Manufacturing &amp; Logistics</span>
+            <h3>Line &amp; fleet coordination</h3>
+            <p>Batch quality checklists, multilingual floor workflows and cold-transport route visibility.</p>
+          </article>
+          <article class="editorial-col editorial-col--cobalt">
+            <span class="col-index">08 / Specialist Practice</span>
+            <h3>Auditable research &amp; review</h3>
+            <p>Source-linked synthesis, regulatory mandate checking and assumption tracking explored through <a href="flagships/praxis/index.html" class="cobalt-link">Nodivanta Praxis</a>.</p>
           </article>
         </div>
       </div>
@@ -190,12 +289,12 @@
     <section class="closing-strip">
       <div class="container closing-inner">
         <div>
-          <h2 class="section-title">Operating in a demanding sector?</h2>
-          <p>Tell us what assets, workflows and constraints your team manages. We scope every problem before proposing a build.</p>
+          <h2 class="section-title">Evaluate feasibility in your operating setting.</h2>
+          <p>Start with a bounded assessment of site constraints, data quality and human decision rules.</p>
         </div>
         <div class="closing-actions">
-          <a href="work-with-us.html" class="btn btn-cobalt">Work With Us</a>
-          <a href="flagships.html" class="cobalt-link">View flagship platforms</a>
+          <a href="work-with-us.html" class="btn btn-cobalt">Discuss a project</a>
+          <a href="flagships.html" class="cobalt-link">Explore flagship initiatives</a>
         </div>
       </div>
     </section>
@@ -216,26 +315,57 @@
             <span>Nodivanta</span>
           </a>
           <span class="footer-divider" aria-hidden="true"></span>
-          <span class="footer-tagline">Intelligence built for the real world · Kigali, Rwanda</span>
+          <span class="footer-tagline">Systems engineering, sensing &amp; governed inference</span>
         </div>
+      </div>
 
-        <nav class="footer-nav" aria-label="Footer navigation">
-          <a href="what-we-build.html">What We Build</a>
-          <a href="sectors.html">Sectors</a>
-          <a href="flagships.html">Flagships</a>
-          <a href="research.html">Research</a>
-          <a href="company.html">Company</a>
-          <a href="work-with-us.html">Work With Us</a>
-        </nav>
+      <div class="footer-columns">
+        <div class="footer-col">
+          <h2>Company</h2>
+          <ul>
+            <li><a href="company.html">About &amp; Philosophy</a></li>
+            <li><a href="company.html#leadership">Leadership &amp; Accountability</a></li>
+            <li><a href="company.html#opportunities">Specialists &amp; Opportunities</a></li>
+            <li><a href="work-with-us.html">Work With Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Engineering</h2>
+          <ul>
+            <li><a href="what-we-build.html">What We Build</a></li>
+            <li><a href="index.html#engineering-in-practice">Water-Balance Demonstrator</a></li>
+            <li><a href="flagships.html">Flagship Initiatives</a></li>
+            <li><a href="sectors.html">Sectors &amp; Worked Examples</a></li>
+            <li><a href="capability-statement.html">Capability Statement</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Research</h2>
+          <ul>
+            <li><a href="research.html">Research Themes</a></li>
+            <li><a href="research.html#active-programmes">Active Programmes</a></li>
+            <li><a href="research.html#outputs">Technical Outputs</a></li>
+            <li><a href="work-with-us.html?interest=Research%20Collaboration">Research Collaboration</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Governance</h2>
+          <ul>
+            <li><a href="governance-and-privacy.html#privacy">Privacy Notice</a></li>
+            <li><a href="governance-and-privacy.html#responsible-ai">Responsible AI &amp; Oversight</a></li>
+            <li><a href="governance-and-privacy.html#data-governance">Data Stewardship</a></li>
+            <li><a href="governance-and-privacy.html#terms">Website Terms of Use</a></li>
+          </ul>
+        </div>
       </div>
 
       <div class="footer-bottom">
-        <p>&copy; 2026 Nodivanta. All rights reserved. Programme statuses reflect verified maturity; no unvalidated performance claims are published.</p>
+        <p>&copy; 2026 Nodivanta. Public descriptions reflect current verified maturity.</p>
         <p><a href="mailto:hello@nodivanta.com">hello@nodivanta.com</a> · <a href="#top">Back to top ↑</a></p>
       </div>
     </div>
   </footer>
 
-  <script src="script.js?v=4"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>

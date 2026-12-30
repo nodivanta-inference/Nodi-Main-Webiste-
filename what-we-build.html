@@ -4,8 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>What We Build | Nodivanta</title>
-  <meta name="description" content="Engineering capabilities, commissioned system engagements, and technical methodology at Nodivanta.">
+  <meta name="description" content="Commissioned engineering services, three-part system methodology, water-zone reference architecture, and illustrative deliverable templates from Nodivanta.">
   <meta property="og:title" content="What We Build | Nodivanta">
+  <meta property="og:description" content="Commissioned assessments, system architecture, bounded prototypes, reference architecture and illustrative deliverable templates.">
+  <meta property="og:type" content="website">
   <meta property="og:url" content="https://nodivanta-inference.github.io/Nodi-Main-Webiste-/what-we-build.html">
   <meta property="og:image" content="https://nodivanta-inference.github.io/Nodi-Main-Webiste-/og-image.png">
   <link rel="canonical" href="https://nodivanta-inference.github.io/Nodi-Main-Webiste-/what-we-build.html">
@@ -14,7 +16,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://nodivanta-inference.github.io/Nodi-Main-Webiste-/" },
+      { "@type": "ListItem", "position": 2, "name": "What We Build", "item": "https://nodivanta-inference.github.io/Nodi-Main-Webiste-/what-we-build.html" }
+    ]
+  }
+  </script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -48,74 +60,44 @@
   </header>
 
   <main id="main">
-    <!-- Page Hero + Exploded Cobalt Technical Drawing -->
+    <!-- Hero + Fig. 02 Exploded System Assembly with Accessible Layer Controls -->
     <section class="page-hero">
       <div class="container page-hero-grid">
         <div class="page-hero-copy">
-          <div class="eyebrow-row">
-            <span class="eyebrow-rule" aria-hidden="true"></span>
-            <span class="eyebrow-text">What We Build</span>
-          </div>
-          <h1 class="page-title">Systems engineering across software, hardware and governed decisions.</h1>
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Home</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">What We Build</span>
+          </nav>
+          <h1 class="page-title">Commissioned engineering from site assessment to pilot validation.</h1>
           <p class="lead">
-            Nodivanta designs commissioned operational systems and foundational inference architecture so institutions can test decisions, automate routine work safely and build custom workflows.
+            We design software, field sensing assemblies, digital twins and AI operating within defined professional rules. Discovery, architecture and bounded prototypes are offered by scoped proposal; deployment and long-term support are confirmed case by case.
           </p>
+          <div class="hero-actions">
+            <a href="#engagements" class="btn btn-cobalt">Inspect engagements</a>
+            <a href="#templates" class="cobalt-link">Sample deliverable templates</a>
+          </div>
         </div>
 
-        <!-- Cobalt Engraving: Exploded Technical Drawing connecting hardware, software & decision layers -->
-        <figure class="engraving-wrap">
-          <svg class="engraving-svg" viewBox="0 0 580 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Exploded isometric cobalt technical drawing connecting a field hardware assembly, a governed inference layer, and an institutional decision interface.">
-            <!-- Vertical alignment axes (0.6px background) -->
-            <path class="eng-bg" stroke-dasharray="3 3" d="M100 68 V242 M230 34 V208 M360 68 V242 M230 100 V274"/>
-
-            <!-- Bottom Plane: Field Hardware & Sensing Assembly -->
-            <polygon class="eng-fill-white eng-fg" points="230,196 370,234 230,274 90,234"/>
-            <path class="eng-fg" d="M90 234 V248 L230 288 L370 248 V234 M230 274 V288"/>
-            <polygon class="eng-sec" points="230,210 324,235 230,260 136,235"/>
-            <circle class="eng-sec" cx="230" cy="235" r="14"/>
-            <line class="eng-sec" x1="370" y1="241" x2="386" y2="241"/>
-            <text class="eng-label" x="392" y="245">01 Hardware &amp; Sensing</text>
-
-            <!-- Middle Plane: Governed Inference & Digital Twin Engine -->
-            <polygon class="eng-fill-tint eng-fg" points="230,114 370,152 230,192 90,152"/>
-            <polygon class="eng-sec" points="230,128 330,152 230,178 130,152"/>
-            <path class="eng-bg" d="M180 140 L280 165 M280 140 L180 165"/>
-            <line class="eng-sec" x1="370" y1="152" x2="386" y2="152"/>
-            <text class="eng-label" x="392" y="156">02 Governed Inference</text>
-
-            <!-- Top Plane: Decision Software & Partner Workflows -->
-            <polygon class="eng-fill-white eng-fg" points="230,32 370,70 230,110 90,70"/>
-            <path class="eng-sec" d="M176 62 L230 48 L284 62 L230 76 Z M152 74 L206 88 M308 74 L254 88"/>
-            <line class="eng-sec" x1="370" y1="70" x2="386" y2="70"/>
-            <text class="eng-label" x="392" y="74">03 Decision Workflows</text>
-
-            <!-- Three Warm Ochre (#D99B26) Calibration Crosshairs -->
-            <g class="eng-cal" aria-hidden="true">
-              <path d="M54 66 H66 M60 60 V72"/>
-              <path d="M224 14 H236 M230 8 V20"/>
-              <path d="M54 246 H66 M60 240 V252"/>
-            </g>
-          </svg>
-          <figcaption class="eng-caption">
-            <span>Exploded system assembly: field instrumentation, inference core and operator software</span>
-            <span>Fig. 02</span>
-          </figcaption>
+        <figure class="engraving-wrap engraving-frame">
+          <img class="engraving-img" src="assets/figures/fig-02-system-assembly.svg" width="580" height="320" alt="An African embedded-systems engineer inspects a sensor connector inside an open aluminium field instrument beside its detached cover and a system block diagram on a laptop." fetchpriority="high" decoding="async">
         </figure>
       </div>
     </section>
 
-    <!-- Commissioned Engagement Modes (Interactive Horizontal Tabs) -->
+    <!-- 1. Commercial Offer First: Five Engagement Stages -->
     <section class="section" id="engagements">
       <div class="container">
         <div class="section-header">
           <div class="section-header-main">
-            <h2 class="section-title">Commissioned engagements</h2>
-            <p class="lead">Every commercial assignment is scoped before a proposal is issued. Integration and ongoing operational support are confirmed case by case.</p>
+            <h2 class="section-title">How clients commission engineering work.</h2>
+            <p class="lead">Every engagement defines required inputs, concrete deliverables, decisions retained by the client and acceptance criteria before work begins.</p>
           </div>
+          <a href="capability-statement.html" class="cobalt-link">Printable capability statement</a>
         </div>
 
         <div data-tab-group>
-          <div class="pill-bar" role="tablist" aria-label="Commissioned engagement modes">
+          <div class="pill-bar" role="tablist" aria-label="Commissioned project delivery stages">
             <button type="button" class="pill-btn" role="tab" id="eng-t1" aria-controls="eng-p1" aria-selected="true" tabindex="0">01 Discovery &amp; Assessment</button>
             <button type="button" class="pill-btn" role="tab" id="eng-t2" aria-controls="eng-p2" aria-selected="false" tabindex="-1">02 Architecture &amp; Design</button>
             <button type="button" class="pill-btn" role="tab" id="eng-t3" aria-controls="eng-p3" aria-selected="false" tabindex="-1">03 Prototype &amp; Pilot</button>
@@ -123,97 +105,207 @@
             <button type="button" class="pill-btn" role="tab" id="eng-t5" aria-controls="eng-p5" aria-selected="false" tabindex="-1">05 Assurance &amp; Stewardship</button>
           </div>
 
+          <!-- Engagement 01 -->
           <div class="pill-panel" role="tabpanel" id="eng-p1" aria-labelledby="eng-t1">
             <div class="spec-card">
               <div class="spec-card-top">
-                <span class="eyebrow-text eyebrow-text--cobalt">Stage 01 Engagement</span>
-                <span class="maturity-tag">Available now · Scoped by proposal</span>
+                <span class="col-index">Delivery Stage 01</span>
+                <span class="maturity-tag">Available now · Offered by scoped proposal</span>
               </div>
               <h3>System Discovery &amp; Assessment</h3>
-              <p class="body-copy">Examine an operational problem on the ground, map existing assets and decision flows, audit available data and establish where technical intervention is justified.</p>
-              <ul class="spec-list">
-                <li>Diagnostic brief covering current workflows, assets and data readiness.</li>
-                <li>Opportunity map separating worthwhile engineering interventions from low-return spend.</li>
-                <li>Clear recommendation on whether to proceed to architecture, revise scope or stop.</li>
-              </ul>
+              <p class="body-copy">Assessment of needs, constraints and feasibility before capital is committed to software development or field instrumentation.</p>
+              <dl class="kv-grid">
+                <div class="kv-item">
+                  <dt>Problem addressed</dt>
+                  <dd>Unclear operational bottlenecks, fragmented records or uncertainty over whether an AI or sensing intervention is viable.</dd>
+                </div>
+                <div class="kv-item">
+                  <dt>Inputs required from client</dt>
+                  <dd>Access to operational leads, sample records or logs, site power/connectivity context and governing mandate.</dd>
+                </div>
+                <div class="kv-item">
+                  <dt>What Nodivanta delivers</dt>
+                  <dd>Diagnostic assessment report, asset and workflow map, data-quality audit and ranked intervention options.</dd>
+                </div>
+                <div class="kv-item kv-item--crimson">
+                  <dt>Decisions client retains</dt>
+                  <dd>Problem priority, risk tolerance and the formal proceed, revise or stop decision at assessment close.</dd>
+                </div>
+                <div class="kv-item">
+                  <dt>Acceptance criteria</dt>
+                  <dd>All operational constraints, data gaps and non-technical alternatives documented and verified with named staff.</dd>
+                </div>
+                <div class="kv-item">
+                  <dt>Availability</dt>
+                  <dd>Immediately commissionable by scoped proposal.</dd>
+                </div>
+              </dl>
               <div class="spec-card-foot">
-                <a href="work-with-us.html?interest=System%20Challenge" class="btn btn-cobalt">Request a scoped discussion</a>
+                <a href="work-with-us.html?interest=Discovery%20%26%20Assessment" class="btn btn-cobalt">Enquire: Discovery &amp; Assessment</a>
               </div>
             </div>
           </div>
 
-          <div class="pill-panel" role="tabpanel" id="eng-p2" aria-labelledby="eng-t2" hidden>
+          <!-- Engagement 02 -->
+          <div class="pill-panel" role="tabpanel" id="eng-p2" aria-labelledby="eng-t2">
             <div class="spec-card">
               <div class="spec-card-top">
-                <span class="eyebrow-text eyebrow-text--cobalt">Stage 02 Engagement</span>
-                <span class="maturity-tag">Available now · Scoped by proposal</span>
+                <span class="col-index">Delivery Stage 02</span>
+                <span class="maturity-tag">Available now · Offered by scoped proposal</span>
               </div>
               <h3>System Architecture &amp; Design</h3>
-              <p class="body-copy">Specify how digital models, data pipelines, sensing hardware, governed inference and human decision checkpoints fit together within your operating constraints.</p>
-              <ul class="spec-list">
-                <li>End-to-end technical specification tailored to power, connectivity and institutional skills.</li>
-                <li>Integration architecture for existing registries, instruments and enterprise software.</li>
-                <li>Staged implementation schedule with explicit verification gates.</li>
-              </ul>
+              <p class="body-copy">End-to-end engineering specification uniting field instruments, data schemas, AI operating within defined professional rules and operator interfaces.</p>
+              <dl class="kv-grid">
+                <div class="kv-item">
+                  <dt>Problem addressed</dt>
+                  <dd>Disconnected vendor tools or unverified designs that fail under intermittent power, offline operation or audit scrutiny.</dd>
+                </div>
+                <div class="kv-item">
+                  <dt>Inputs required from client</dt>
+                  <dd>Approved discovery brief, existing IT/equipment specifications, procurement rules and operator role definitions.</dd>
+                </div>
+                <div class="kv-item">
+                  <dt>What Nodivanta delivers</dt>
+                  <dd>Reference architecture diagrams, data and interface schemas, governance rules and staged pilot specification.</dd>
+                </div>
+                <div class="kv-item kv-item--crimson">
+                  <dt>Decisions client retains</dt>
+                  <dd>Vendor neutrality, security posture, approval of rule thresholds and selection of pilot scope.</dd>
+                </div>
+                <div class="kv-item">
+                  <dt>Acceptance criteria</dt>
+                  <dd>Architecture review sign-off by client technical and operational leads against stated site constraints.</dd>
+                </div>
+                <div class="kv-item">
+                  <dt>Availability</dt>
+                  <dd>Immediately commissionable by scoped proposal.</dd>
+                </div>
+              </dl>
               <div class="spec-card-foot">
-                <a href="work-with-us.html?interest=System%20Challenge" class="btn btn-cobalt">Request a scoped discussion</a>
+                <a href="work-with-us.html?interest=Architecture%20%26%20Design" class="btn btn-cobalt">Enquire: Architecture &amp; Design</a>
               </div>
             </div>
           </div>
 
-          <div class="pill-panel" role="tabpanel" id="eng-p3" aria-labelledby="eng-t3" hidden>
+          <!-- Engagement 03 -->
+          <div class="pill-panel" role="tabpanel" id="eng-p3" aria-labelledby="eng-t3">
             <div class="spec-card">
               <div class="spec-card-top">
-                <span class="eyebrow-text eyebrow-text--cobalt">Stage 03 Engagement</span>
-                <span class="maturity-tag">Available now · Evidence-gated</span>
+                <span class="col-index">Delivery Stage 03</span>
+                <span class="maturity-tag">Available now · Offered by scoped proposal</span>
               </div>
               <h3>Prototype &amp; Pilot Development</h3>
-              <p class="body-copy">Build the minimum viable software or hardware-assisted system and test it under representative operating conditions to establish defensible evidence before wider spend.</p>
-              <ul class="spec-list">
-                <li>Working prototype or bounded field pilot evaluated with real operators.</li>
-                <li>Documented test record covering accuracy, failure modes and operational burden.</li>
-                <li>Formal go, revise or stop recommendation for institutional leadership.</li>
-              </ul>
+              <p class="body-copy">Build and test a bounded prototype evaluated against agreed criteria under representative operating conditions.</p>
+              <dl class="kv-grid">
+                <div class="kv-item">
+                  <dt>Problem addressed</dt>
+                  <dd>High-risk full-scale procurement before proving accuracy, staff workload impact and reliability on site.</dd>
+                </div>
+                <div class="kv-item">
+                  <dt>Inputs required from client</dt>
+                  <dd>Bounded test zone or synthetic/historical dataset, designated operator reviewers and agreed evaluation protocol.</dd>
+                </div>
+                <div class="kv-item">
+                  <dt>What Nodivanta delivers</dt>
+                  <dd>Working software or benchtop hardware prototype, evaluation log, error analysis and proceed/revise/stop recommendation.</dd>
+                </div>
+                <div class="kv-item kv-item--crimson">
+                  <dt>Decisions client retains</dt>
+                  <dd>Live operational authority during testing and final determination on whether pilot evidence justifies rollout.</dd>
+                </div>
+                <div class="kv-item">
+                  <dt>Acceptance criteria</dt>
+                  <dd>Reproducible test results measured against pre-agreed accuracy, latency, offline resilience and usability thresholds.</dd>
+                </div>
+                <div class="kv-item">
+                  <dt>Availability</dt>
+                  <dd>Available by scoped proposal; physical hardware scope subject to component lead times.</dd>
+                </div>
+              </dl>
               <div class="spec-card-foot">
-                <a href="work-with-us.html?interest=Pilot%20Partnership" class="btn btn-cobalt">Discuss a pilot</a>
+                <a href="work-with-us.html?interest=Prototype%20%26%20Pilot" class="btn btn-cobalt">Enquire: Prototype &amp; Pilot</a>
               </div>
             </div>
           </div>
 
-          <div class="pill-panel" role="tabpanel" id="eng-p4" aria-labelledby="eng-t4" hidden>
+          <!-- Engagement 04 -->
+          <div class="pill-panel" role="tabpanel" id="eng-p4" aria-labelledby="eng-t4">
             <div class="spec-card">
               <div class="spec-card-top">
-                <span class="eyebrow-text eyebrow-text--cobalt">Stage 04 Engagement</span>
+                <span class="col-index">Delivery Stage 04</span>
                 <span class="maturity-tag">Confirmed case by case</span>
               </div>
               <h3>Integration &amp; Deployment</h3>
-              <p class="body-copy">Connect validated systems into routine operations through software, hardware, data and workflow integration, scoped to confirmed delivery capacity and specialist partners.</p>
-              <ul class="spec-list">
-                <li>Agreed deployment plan, acceptance testing and partner delivery responsibilities.</li>
-                <li>Technical documentation, operator manuals and maintenance procedures.</li>
-                <li>Structured operational handover arrangements.</li>
-              </ul>
+              <p class="body-copy">Connect validated pilot systems into live institutional workflows alongside confirmed partner delivery capacity.</p>
+              <dl class="kv-grid">
+                <div class="kv-item">
+                  <dt>Problem addressed</dt>
+                  <dd>Transitioning a verified pilot into routine service without disrupting existing operations or records.</dd>
+                </div>
+                <div class="kv-item">
+                  <dt>Inputs required from client</dt>
+                  <dd>Signed pilot acceptance record, production infrastructure access and internal change-management lead.</dd>
+                </div>
+                <div class="kv-item">
+                  <dt>What Nodivanta delivers</dt>
+                  <dd>Production integration, acceptance test suite, operator manuals and fallback procedures.</dd>
+                </div>
+                <div class="kv-item kv-item--crimson">
+                  <dt>Decisions client retains</dt>
+                  <dd>Go-live authorisation, access control policies and third-party contractor approvals.</dd>
+                </div>
+                <div class="kv-item">
+                  <dt>Acceptance criteria</dt>
+                  <dd>Passed integration tests, verified rollback procedure and signed operational readiness checklist.</dd>
+                </div>
+                <div class="kv-item">
+                  <dt>Availability</dt>
+                  <dd>Confirmed case by case depending on physical scale, sector regulations and accredited local installation partners.</dd>
+                </div>
+              </dl>
               <div class="spec-card-foot">
-                <a href="work-with-us.html?interest=System%20Challenge" class="btn btn-cobalt">Discuss integration scope</a>
+                <a href="work-with-us.html?interest=Integration%20%26%20Deployment" class="btn btn-cobalt">Enquire: Integration &amp; Deployment</a>
               </div>
             </div>
           </div>
 
-          <div class="pill-panel" role="tabpanel" id="eng-p5" aria-labelledby="eng-t5" hidden>
+          <!-- Engagement 05 -->
+          <div class="pill-panel" role="tabpanel" id="eng-p5" aria-labelledby="eng-t5">
             <div class="spec-card">
               <div class="spec-card-top">
-                <span class="eyebrow-text eyebrow-text--cobalt">Stage 05 Engagement</span>
+                <span class="col-index">Delivery Stage 05</span>
                 <span class="maturity-tag">Confirmed case by case</span>
               </div>
-              <h3>Assurance, Stewardship &amp; Capability</h3>
-              <p class="body-copy">Establish audit controls, human review protocols, monitoring duties and technical training so institutional staff remain in command over the system lifecycle.</p>
-              <ul class="spec-list">
-                <li>Governance protocols, verification checklists and escalation boundaries.</li>
-                <li>Audit-trail specification and periodic performance review cadence.</li>
-                <li>Staff capability transfer and long-term stewardship plan.</li>
-              </ul>
+              <h3>Assurance, Long-Term Ownership &amp; Capability</h3>
+              <p class="body-copy">Transfer operational command, audit routines and maintenance skills to institutional teams.</p>
+              <dl class="kv-grid">
+                <div class="kv-item">
+                  <dt>Problem addressed</dt>
+                  <dd>Long-term vendor lock-in, unmonitored model drift or unclear accountability after commissioning.</dd>
+                </div>
+                <div class="kv-item">
+                  <dt>Inputs required from client</dt>
+                  <dd>Designated internal system stewards, audit schedule and maintenance team availability.</dd>
+                </div>
+                <div class="kv-item">
+                  <dt>What Nodivanta delivers</dt>
+                  <dd>Verification playbooks, drift-monitoring rules, audit-log schemas and structured staff training.</dd>
+                </div>
+                <div class="kv-item kv-item--crimson">
+                  <dt>Decisions client retains</dt>
+                  <dd>Full long-term operational ownership, policy updates and periodic audit sign-off.</dd>
+                </div>
+                <div class="kv-item">
+                  <dt>Acceptance criteria</dt>
+                  <dd>Client staff independently execute routine operation, fault triage and audit review without external intervention.</dd>
+                </div>
+                <div class="kv-item">
+                  <dt>Availability</dt>
+                  <dd>Confirmed case by case according to system complexity and support terms.</dd>
+                </div>
+              </dl>
               <div class="spec-card-foot">
-                <a href="work-with-us.html?interest=System%20Challenge" class="btn btn-cobalt">Discuss assurance scope</a>
+                <a href="work-with-us.html?interest=Assurance%20%26%20Stewardship" class="btn btn-cobalt">Enquire: Assurance &amp; Ownership</a>
               </div>
             </div>
           </div>
@@ -221,51 +313,171 @@
       </div>
     </section>
 
-    <!-- Six-Verb Technical Methodology (Referenced from PDF Section 2B) -->
+    <!-- 2. Three Connected Structures Unified Through One Water-Zone Example (#methodology, P16) -->
     <section class="section section--paper" id="methodology">
       <div class="container">
         <div class="section-header">
           <div class="section-header-main">
-            <div class="eyebrow-row">
-              <span class="eyebrow-rule" aria-hidden="true"></span>
-              <span class="eyebrow-text">Engineering Methodology</span>
-            </div>
-            <h2 class="section-title">Six operational verbs inside every system cycle.</h2>
-            <p class="lead">Beneath our five-stage engagement structure, our engineering teams execute a continuous six-step technical loop under human accountability.</p>
+            <h2 class="section-title">How system architecture, project delivery and the engineering cycle fit together.</h2>
+            <p class="lead">Our website uses three distinct sequences because each answers a different institutional question. The table below traces a single municipal water-zone example across all three.</p>
           </div>
+        </div>
+
+        <div class="table-wrap" style="margin-bottom: 28px;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Structure</th>
+                <th>Question it answers</th>
+                <th>Stages / Steps</th>
+                <th>Single Water-Zone Example (District Metered Area)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. System Architecture</strong><br>(Five homepage stages)</td>
+                <td>How does the running system operate safely day to day?</td>
+                <td>01 Operational Context → 02 Data &amp; Sensing → 03 Governed Inference → 04 Applications &amp; Action → 05 Oversight &amp; Learning</td>
+                <td>Zone pipe boundary and valve state (01) frame bulk flow and customer meter logs (02); rule-bounded balance calculation flags persistent residuals (03) onto the zone engineer's review screen (04), while field inspection outcomes update meter error assumptions (05).</td>
+              </tr>
+              <tr>
+                <td><strong>2. Project Delivery</strong><br>(Five commercial engagements)</td>
+                <td>How does an institution commission and govern the project?</td>
+                <td>Discovery &amp; Assessment → Architecture &amp; Design → Prototype &amp; Pilot → Integration &amp; Deployment → Assurance &amp; Ownership</td>
+                <td>Utility commissions a 4-week zone diagnostic (Discovery), approves a telemetry and reconciliation spec (Architecture), tests one bounded zone for 60 days with a proceed/revise/stop gate (Pilot), before deciding on wider GIS integration (Deployment) and staff handover (Ownership).</td>
+              </tr>
+              <tr>
+                <td><strong>3. Engineering Cycle</strong><br>(Six technical verbs)</td>
+                <td>How do engineers investigate and iterate inside any stage?</td>
+                <td>See → Model → Simulate → Reason → Act → Learn <em>(repeats within engagements)</em></td>
+                <td>Engineers inspect raw logger gaps (See), map zone topology (Model), test meter-drift sensitivity (Simulate), apply anomaly rules (Reason), queue a field valve check (Act) and recalibrate thresholds from crew findings (Learn).</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
 
         <div class="verbs-grid">
           <div class="verb-item">
             <span class="verb-num">01</span>
             <h3>See</h3>
-            <p>Connect field signals, institutional records and operating context.</p>
+            <p>Inspect raw signals, asset records and field constraints.</p>
           </div>
           <div class="verb-item">
             <span class="verb-num">02</span>
             <h3>Model</h3>
-            <p>Represent physical assets, workflows and system constraints accurately.</p>
+            <p>Represent topology, mass balance and workflow state.</p>
           </div>
           <div class="verb-item">
             <span class="verb-num">03</span>
             <h3>Simulate</h3>
-            <p>Test operational scenarios and failure modes before committing capital.</p>
+            <p>Test sensitivity, uncertainty and failure scenarios offline.</p>
           </div>
           <div class="verb-item">
             <span class="verb-num">04</span>
             <h3>Reason</h3>
-            <p>Apply governed inference alongside domain-aware human judgement.</p>
+            <p>Apply AI within defined professional rules and confidence bounds.</p>
           </div>
           <div class="verb-item">
             <span class="verb-num">05</span>
             <h3>Act</h3>
-            <p>Deliver decisions into operator software, hardware and field workflows.</p>
+            <p>Present traceable options for human confirmation and dispatch.</p>
           </div>
           <div class="verb-item">
             <span class="verb-num">06</span>
             <h3>Learn</h3>
-            <p>Verify field outcomes against predictions and refine system rules.</p>
+            <p>Compare field findings with estimates and refine assumptions.</p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Labelled Water-Zone Reference Architecture (#reference-architecture, P13) -->
+    <section class="section" id="reference-architecture">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-main">
+            <h2 class="section-title">Distinguishing observations, derived estimates and human decisions.</h2>
+            <p class="lead">Illustrative water-zone reference pipeline showing where automated processing ends and accountable utility engineering judgement begins.</p>
+          </div>
+          <a href="index.html#engineering-in-practice" class="cobalt-link">Try interactive demonstrator</a>
+        </div>
+
+        <div class="ref-arch-grid">
+          <div class="ref-arch-node ref-arch-node--obs">
+            <span class="ref-arch-kind">Raw Observation</span>
+            <h4>1. Meter &amp; Asset Inputs</h4>
+            <p>Bulk zone inflow pulses, customer billing meter reads, valve status logs and GIS pipe segments with timestamp provenance.</p>
+          </div>
+          <div class="ref-arch-node ref-arch-node--obs">
+            <span class="ref-arch-kind">Validation Rule</span>
+            <h4>2. Quality Screening</h4>
+            <p>Flags missing intervals, negative spikes, clock drift and asynchronous read windows before calculation is permitted.</p>
+          </div>
+          <div class="ref-arch-node ref-arch-node--est">
+            <span class="ref-arch-kind">Derived Estimate</span>
+            <h4>3. Zone Reconciliation</h4>
+            <p>Computes unallocated volume residual and uncertainty band under stated zero-storage and closed-boundary assumptions.</p>
+          </div>
+          <div class="ref-arch-node ref-arch-node--dec">
+            <span class="ref-arch-kind">Human Decision</span>
+            <h4>4. Engineer Review</h4>
+            <p>Utility engineer weighs residual trend against meter age, pressure logs and maintenance schedule to authorise or defer dispatch.</p>
+          </div>
+          <div class="ref-arch-node ref-arch-node--obs">
+            <span class="ref-arch-kind">Logged Outcome</span>
+            <h4>5. Field Verification</h4>
+            <p>Crew records confirmed meter fault, boundary valve pass-by, unauthorised draw or physical pipe leak into the audit log.</p>
+          </div>
+        </div>
+
+        <div class="governance-bar" style="margin-top: 16px;">
+          <span><strong>Key engineering limitation:</strong> A positive arithmetic residual never proves physical pipe leakage on its own. Meter under-registration, billing lag, reservoir level changes and open boundary valves must be ruled out by engineering inspection.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Printable Illustrative Deliverable Templates (#templates, P16) -->
+    <section class="section section--paper" id="templates">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-main">
+            <h2 class="section-title">Sample assessment, pilot and handover artefacts.</h2>
+            <p class="lead">Clearly labelled illustrative templates showing the structure of Nodivanta engineering deliverables for a bounded water-zone assignment. Use your browser print command to export clean A4 sheets.</p>
+          </div>
+          <button type="button" class="btn btn-outline no-print" onclick="window.print()">Print templates (HTML)</button>
+        </div>
+
+        <div class="two-col-grid">
+          <article class="spec-card">
+            <div class="spec-card-top">
+              <span class="col-index">Template A · Discovery</span>
+              <span class="maturity-tag">Illustrative Template</span>
+            </div>
+            <h3>Sample Zone Assessment &amp; Reference Checklist</h3>
+            <ul class="spec-list">
+              <li><strong>Boundary definition:</strong> Named hydraulic inlets, boundary isolation valves, storage tanks and billing zone mapping.</li>
+              <li><strong>Telemetry readiness:</strong> Bulk meter calibration date, logger battery/solar budget, cellular fallback storage days.</li>
+              <li><strong>Baseline data audit:</strong> % completeness over 90 days, customer read synchronisation lag, known unbilled authorised draws.</li>
+              <li><strong>Reference architecture check:</strong> Separation of raw meter tables, reconciliation estimates and engineer sign-off records.</li>
+            </ul>
+          </article>
+
+          <article class="spec-card">
+            <div class="spec-card-top">
+              <span class="col-index">Template B · Pilot &amp; Gate</span>
+              <span class="maturity-tag">Illustrative Template</span>
+            </div>
+            <h3>Bounded Pilot Plan &amp; Proceed / Revise / Stop Gate</h3>
+            <ul class="spec-list">
+              <li><strong>Pilot window &amp; scope:</strong> Single bounded zone over 60 days; zero automated valve actuation; human dispatch only.</li>
+              <li><strong>Acceptance criteria:</strong> ≥95% daily telemetry capture; zero silent clipping of reconciliation anomalies; engineer review time ≤20 min/day.</li>
+              <li><strong>Formal decision gate:</strong>
+                <em>Proceed</em> if telemetry and investigation hit thresholds;
+                <em>Revise</em> if meter drift or boundary pass-by requires re-instrumentation;
+                <em>Stop</em> if baseline metering cannot support reliable reconciliation without civil meter replacement first.</li>
+              <li><strong>Handover checklist:</strong> Schema docs, threshold register, fault-triage guide and named utility steward sign-off.</li>
+            </ul>
+          </article>
         </div>
       </div>
     </section>
@@ -273,12 +485,12 @@
     <section class="closing-strip">
       <div class="container closing-inner">
         <div>
-          <h2 class="section-title">Scope an assessment or architecture brief.</h2>
-          <p>Describe your operational environment and we will advise whether a discovery brief, design study or pilot is appropriate.</p>
+          <h2 class="section-title">Commission a scoped discovery or design study.</h2>
+          <p>Share your operational constraints and we will advise the smallest defensible first step.</p>
         </div>
         <div class="closing-actions">
-          <a href="work-with-us.html" class="btn btn-cobalt">Work With Us</a>
-          <a href="sectors.html" class="cobalt-link">Explore sectors</a>
+          <a href="work-with-us.html?interest=Discovery%20%26%20Assessment" class="btn btn-cobalt">Discuss a project</a>
+          <a href="sectors.html" class="cobalt-link">Inspect sector examples</a>
         </div>
       </div>
     </section>
@@ -299,26 +511,57 @@
             <span>Nodivanta</span>
           </a>
           <span class="footer-divider" aria-hidden="true"></span>
-          <span class="footer-tagline">Intelligence built for the real world · Kigali, Rwanda</span>
+          <span class="footer-tagline">Systems engineering, sensing &amp; governed inference</span>
         </div>
+      </div>
 
-        <nav class="footer-nav" aria-label="Footer navigation">
-          <a href="what-we-build.html">What We Build</a>
-          <a href="sectors.html">Sectors</a>
-          <a href="flagships.html">Flagships</a>
-          <a href="research.html">Research</a>
-          <a href="company.html">Company</a>
-          <a href="work-with-us.html">Work With Us</a>
-        </nav>
+      <div class="footer-columns">
+        <div class="footer-col">
+          <h2>Company</h2>
+          <ul>
+            <li><a href="company.html">About &amp; Philosophy</a></li>
+            <li><a href="company.html#leadership">Leadership &amp; Accountability</a></li>
+            <li><a href="company.html#opportunities">Specialists &amp; Opportunities</a></li>
+            <li><a href="work-with-us.html">Work With Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Engineering</h2>
+          <ul>
+            <li><a href="what-we-build.html">What We Build</a></li>
+            <li><a href="index.html#engineering-in-practice">Water-Balance Demonstrator</a></li>
+            <li><a href="flagships.html">Flagship Initiatives</a></li>
+            <li><a href="sectors.html">Sectors &amp; Worked Examples</a></li>
+            <li><a href="capability-statement.html">Capability Statement</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Research</h2>
+          <ul>
+            <li><a href="research.html">Research Themes</a></li>
+            <li><a href="research.html#active-programmes">Active Programmes</a></li>
+            <li><a href="research.html#outputs">Technical Outputs</a></li>
+            <li><a href="work-with-us.html?interest=Research%20Collaboration">Research Collaboration</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Governance</h2>
+          <ul>
+            <li><a href="governance-and-privacy.html#privacy">Privacy Notice</a></li>
+            <li><a href="governance-and-privacy.html#responsible-ai">Responsible AI &amp; Oversight</a></li>
+            <li><a href="governance-and-privacy.html#data-governance">Data Stewardship</a></li>
+            <li><a href="governance-and-privacy.html#terms">Website Terms of Use</a></li>
+          </ul>
+        </div>
       </div>
 
       <div class="footer-bottom">
-        <p>&copy; 2026 Nodivanta. All rights reserved. Programme statuses reflect verified maturity; no unvalidated performance claims are published.</p>
+        <p>&copy; 2026 Nodivanta. Public descriptions reflect current verified maturity.</p>
         <p><a href="mailto:hello@nodivanta.com">hello@nodivanta.com</a> · <a href="#top">Back to top ↑</a></p>
       </div>
     </div>
   </footer>
 
-  <script src="script.js?v=4"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>

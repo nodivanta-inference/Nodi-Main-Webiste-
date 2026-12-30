@@ -14,7 +14,13 @@ Thumbs.db
 Projects-20261202T152754Z-1-001.zip
 Projects-20261202T152754Z-1-001/
 
-# Reference docs (local only)
+# Reference docs and non-deployed handover artefacts (local only)
 COPY.md
 DEVELOPMENT_BRIEF.md
 samples/
+other project flagships/
+art-originals/
+assets/Archived figures/
+handover-private/
+enquiry-backend/.env
+enquiry-backend/node_modules/

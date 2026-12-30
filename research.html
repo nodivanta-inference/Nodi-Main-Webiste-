@@ -4,8 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Research | Nodivanta</title>
-  <meta name="description" content="Applied research, experimental physical-AI systems, and evidence synthesis at Nodivanta.">
+  <meta name="description" content="Research themes, active investigation protocols, output shelves, and research integrity commitments at Nodivanta.">
   <meta property="og:title" content="Research | Nodivanta">
+  <meta property="og:description" content="Applied research across governed AI, digital twins, embedded IoT, African languages, physical AI, and skills analysis.">
+  <meta property="og:type" content="website">
   <meta property="og:url" content="https://nodivanta-inference.github.io/Nodi-Main-Webiste-/research.html">
   <meta property="og:image" content="https://nodivanta-inference.github.io/Nodi-Main-Webiste-/og-image.png">
   <link rel="canonical" href="https://nodivanta-inference.github.io/Nodi-Main-Webiste-/research.html">
@@ -14,7 +16,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://nodivanta-inference.github.io/Nodi-Main-Webiste-/" },
+      { "@type": "ListItem", "position": 2, "name": "Research", "item": "https://nodivanta-inference.github.io/Nodi-Main-Webiste-/research.html" }
+    ]
+  }
+  </script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -48,141 +60,244 @@
   </header>
 
   <main id="main">
+    <!-- Hero + Fig. 05 Telemetry Bench & Four-Wheel Experimental Rover -->
     <section class="page-hero">
       <div class="container page-hero-grid">
         <div class="page-hero-copy">
-          <div class="eyebrow-row">
-            <span class="eyebrow-rule" aria-hidden="true"></span>
-            <span class="eyebrow-text">Research</span>
-          </div>
-          <h1 class="page-title">Applied research, instrumentation and experimental systems.</h1>
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Home</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Research</span>
+          </nav>
+          <h1 class="page-title">Questions, methods and accountable technical inquiry.</h1>
           <p class="lead">
-            Our research stream investigates autonomous physical platforms, personal and professional cognition, and defensible capability evidence for African institutions.
+            Nodivanta conducts applied systems research to test assumptions before embedding new techniques into institutional tools. We distinguish proposed study protocols from completed empirical findings.
           </p>
         </div>
 
-        <!-- Cobalt Engraving: Technical laboratory, instrumentation and experimental systems -->
-        <figure class="engraving-wrap">
-          <svg class="engraving-svg" viewBox="0 0 560 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cobalt technical engraving of laboratory telemetry instrumentation and an experimental autonomous rover chassis.">
-            <line class="eng-fg" x1="24" y1="238" x2="536" y2="238"/>
-            <path class="eng-bg" d="M40 52 H520 M40 112 H520 M40 172 H520"/>
-
-            <!-- Left: Telemetry & Signal Bench Instrument -->
-            <rect class="eng-fill-white eng-fg" x="52" y="76" width="196" height="162"/>
-            <rect class="eng-fill-tint eng-sec" x="68" y="94" width="124" height="74"/>
-            <!-- Oscilloscope waveform -->
-            <path class="eng-fg" d="M76 132 L98 132 L108 108 L122 152 L136 118 L148 138 L184 132"/>
-            <circle class="eng-sec" cx="218" cy="112" r="10"/>
-            <circle class="eng-sec" cx="218" cy="146" r="10"/>
-            <path class="eng-sec" d="M68 192 H192 M68 210 H156"/>
-            <text class="eng-label" x="68" y="64">Telemetry &amp; Verification</text>
-
-            <!-- Right: Experimental Autonomous Platform (Axiom R&D concept) -->
-            <rect class="eng-fill-white eng-fg" x="318" y="148" width="164" height="46" rx="2"/>
-            <polygon class="eng-fill-tint eng-fg" points="348,148 366,118 434,118 452,148"/>
-            <!-- Lidar / sensor turret -->
-            <rect class="eng-fill-white eng-fg" x="386" y="96" width="28" height="22"/>
-            <line class="eng-sec" x1="400" y1="74" x2="400" y2="96"/>
-            <circle class="eng-sec" cx="400" cy="70" r="4"/>
-            <!-- Rugged wheels / suspension -->
-            <circle class="eng-fill-white eng-fg" cx="350" cy="212" r="26"/>
-            <circle class="eng-sec" cx="350" cy="212" r="11"/>
-            <circle class="eng-fill-white eng-fg" cx="450" cy="212" r="26"/>
-            <circle class="eng-sec" cx="450" cy="212" r="11"/>
-            <path class="eng-sec" stroke-dasharray="4 3" d="M248 132 H386"/>
-            <text class="eng-label" x="328" y="64">Axiom Experimental Chassis</text>
-
-            <!-- Warm Ochre Calibration Marks -->
-            <g class="eng-cal" aria-hidden="true">
-              <path d="M276 84 H288 M282 78 V90"/>
-              <path d="M492 104 H504 M498 98 V110"/>
-              <path d="M276 254 H288 M282 248 V260"/>
-            </g>
-          </svg>
-          <figcaption class="eng-caption">
-            <span>Conceptual illustration: laboratory instrumentation and autonomous field platform R&amp;D</span>
-            <span>Fig. 05</span>
-          </figcaption>
+        <figure class="engraving-wrap engraving-frame">
+          <img class="engraving-img" src="assets/figures/fig-05-experimental-rover.svg" width="560" height="300" alt="An African robotics researcher uses a hex wrench to align a stereo depth camera on a stationary four-wheel experimental rover at a laboratory workbench." fetchpriority="high" decoding="async">
         </figure>
       </div>
     </section>
 
-    <!-- Active Research Streams -->
-    <section class="section">
+    <!-- 1. Six Core Research Themes -->
+    <section class="section" id="themes">
       <div class="container">
         <div class="section-header">
           <div class="section-header-main">
-            <h2 class="section-title">Research programmes and experimental tracks</h2>
-            <p class="lead">Outputs remain clearly marked as R&amp;D or review drafts until independent validation is complete.</p>
-          </div>
-        </div>
-
-        <div class="two-col-grid">
-          <article class="spec-card" id="autonomous-systems">
-            <div class="spec-card-top">
-              <span class="endorsement">Experimental Physical AI</span>
-              <span class="maturity-tag maturity-tag--crimson">R&amp;D</span>
-            </div>
-            <h3>Nodivanta Autonomous Systems &amp; Axiom</h3>
-            <p class="body-copy">Long-horizon research and engineering into rugged autonomous machines combining field sensing, onboard edge inference and governed physical actuation.</p>
-            <ul class="spec-list">
-              <li><strong>Axiom</strong> is the planned common control, telemetry and safety architecture across ground, aerial, aquatic and stationary platforms.</li>
-              <li>Focuses on demanding operating environments where safety cases and economic utility justify physical automation.</li>
-              <li>Aligned with long-term task datasets planned under the Rwanda Applied Intelligence &amp; Robotics Data Hub.</li>
-            </ul>
-            <div class="spec-card-foot">
-              <a href="work-with-us.html?interest=Research%20Collaboration" class="cobalt-link">Explore laboratory collaboration</a>
-            </div>
-          </article>
-
-          <article class="spec-card" id="edu-industry-research">
-            <div class="spec-card-top">
-              <span class="endorsement">Applied Capability Intelligence</span>
-              <span class="maturity-tag">In design · Window: Nov 2026 – May 2027</span>
-            </div>
-            <h3>Education, Industry &amp; PPi Research Programme</h3>
-            <p class="body-copy">An evidence-led investigation mapping African operational needs against higher-education curricula, laboratory capacity, regulatory mandates and Personal &amp; Professional Intelligence (PPi / Intelligent Life) tool concepts.</p>
-            <ul class="spec-list">
-              <li>Applies a versioned screening rubric separating search completion from evidence sufficiency.</li>
-              <li>Examines Rwanda curriculum and regulator options alongside wider African market applicability.</li>
-              <li>All synthesis workbooks remain internal drafts pending independent human peer review.</li>
-            </ul>
-            <div class="spec-card-foot">
-              <a href="work-with-us.html?interest=PPi%20%26%20Research%20Programme" class="cobalt-link">Enquire about research review</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Publication & Evidence Standards -->
-    <section class="section section--paper">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-header-main">
-            <div class="eyebrow-row">
-              <span class="eyebrow-rule" aria-hidden="true"></span>
-              <span class="eyebrow-text">Evidence Discipline</span>
-            </div>
-            <h2 class="section-title">How we report technical competence.</h2>
+            <h2 class="section-title">Six research themes informing our engineering.</h2>
+            <p class="lead">Themes represent ongoing areas of technical inquiry; active structured investigations are detailed separately below.</p>
           </div>
         </div>
 
         <div class="three-col-grid">
           <article class="editorial-col editorial-col--cobalt">
-            <span class="col-index">01 / Honest Maturity</span>
-            <h3>Prototypes described accurately</h3>
-            <p>An accurately bounded prototype or simulation record carries greater institutional weight than unverified claims of operating at scale.</p>
+            <span class="col-index">Theme 01</span>
+            <h3>Governed AI &amp; decision rules</h3>
+            <p>Constraining statistical models within deterministic policy rules, explicit uncertainty disclosure and verifiable human override workflows.</p>
           </article>
           <article class="editorial-col editorial-col--cobalt">
-            <span class="col-index">02 / Independent Review</span>
-            <h3>Human verification gates</h3>
-            <p>A second pass by the same model is an internal check rather than independent verification. Consequential findings require named human review.</p>
+            <span class="col-index">Theme 02</span>
+            <h3>Infrastructure digital twins</h3>
+            <p>State estimation and mass-balance reconciliation under sparse sensor coverage, asynchronous metering and uncertain asset records.</p>
           </article>
           <article class="editorial-col editorial-col--cobalt">
-            <span class="col-index">03 / Publishable Artefacts</span>
-            <h3>Engineering notes as proof</h3>
-            <p>As pilot records, system diagrams and technical notes are cleared for release, they will be published here with reproducible scope boundaries.</p>
+            <span class="col-index">Theme 03</span>
+            <h3>IoT &amp; embedded field intelligence</h3>
+            <p>Low-power solar telemetry, offline local buffering, surge resilience and field-calibration routines for East African operating sites.</p>
+          </article>
+          <article class="editorial-col editorial-col--cobalt">
+            <span class="col-index">Theme 04</span>
+            <h3>African language systems</h3>
+            <p>Community-reviewed speech and text evaluation benchmarks, domain terminology fidelity and contributor data-rights protocols.</p>
+          </article>
+          <article class="editorial-col editorial-col--cobalt">
+            <span class="col-index">Theme 05</span>
+            <h3>Physical AI &amp; autonomous systems</h3>
+            <p>Safe perception, task-data capture and controlled operation of equipment in unstructured outdoor and industrial settings.</p>
+          </article>
+          <article class="editorial-col editorial-col--cobalt">
+            <span class="col-index">Theme 06</span>
+            <h3>Education &amp; skills analysis</h3>
+            <p>Empirical mapping between African operational challenges, higher-education curricula, laboratory capacity and regulatory mandates.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Structured Active & In-Design Programmes -->
+    <section class="section section--paper" id="active-programmes">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-main">
+            <h2 class="section-title">Active and in-design research programmes.</h2>
+            <p class="lead">Protocols below distinguish proposed methods from completed results. Named principal investigators are listed once formal institutional clearance is recorded.</p>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 24px;">
+          <!-- Programme 1: Education, Industry & Personal and Professional Intelligence (PPi) -->
+          <article class="spec-card" id="edu-industry-research">
+            <div class="spec-card-top">
+              <span class="col-index">Programme A · Skills &amp; Capability Analysis</span>
+              <span class="maturity-tag">Stage 02 · In design (Window: Nov 2026 – May 2027, subject to owner verification)</span>
+            </div>
+            <h3>Education, Industry &amp; Personal and Professional Intelligence (PPi) Research Programme</h3>
+            <dl class="kv-grid">
+              <div class="kv-item">
+                <dt>Research question &amp; motivation</dt>
+                <dd>Which documented operational problems across African public and private sectors require curriculum updates, laboratory tooling, regulatory clarity or professional decision-support software rather than generic new degree programmes?</dd>
+              </div>
+              <div class="kv-item">
+                <dt>Proposed method &amp; comparator</dt>
+                <dd>Structured domain screening across policy implementation, formal/informal labour, industry and higher education using a versioned coding rubric. Compares existing verified curriculum provision against documented competency requirements.</dd>
+              </div>
+              <div class="kv-item">
+                <dt>Data provenance &amp; evaluation measures</dt>
+                <dd>Publicly accessible regulatory mandates, published university prospectuses, peer-reviewed literature and grey reports. Tracks search completion separately from adequacy of supporting evidence per claim type.</dd>
+              </div>
+              <div class="kv-item kv-item--crimson">
+                <dt>Limitations &amp; review status</dt>
+                <dd>An unpublished university syllabus does not prove a competency is absent. All synthesis outputs remain internal working drafts until reviewed by independent human domain specialists.</dd>
+              </div>
+              <div class="kv-item">
+                <dt>Ethics &amp; reproducibility</dt>
+                <dd>Secondary documentary analysis only in initial phase; stable question IDs, search terms, dates and inclusion/exclusion logs maintained for audit.</dd>
+              </div>
+              <div class="kv-item">
+                <dt>Collaboration route</dt>
+                <dd>Open to higher-education councils, university faculties and independent academic reviewers.</dd>
+              </div>
+            </dl>
+            <div class="spec-card-foot">
+              <a href="work-with-us.html?interest=PPi%20%26%20Research%20Programme" class="btn btn-cobalt">Enquire about research review</a>
+            </div>
+          </article>
+
+          <!-- Programme 2: Nodivanta Autonomous Systems & Axiom -->
+          <article class="spec-card" id="autonomous-systems">
+            <div class="spec-card-top">
+              <span class="col-index">Programme B · Physical AI &amp; Edge Autonomy</span>
+              <span class="maturity-tag maturity-tag--crimson">Experimental R&amp;D · Stage 01–02</span>
+            </div>
+            <h3>Nodivanta Autonomous Systems &amp; Axiom Architecture</h3>
+            <dl class="kv-grid">
+              <div class="kv-item">
+                <dt>Research question &amp; motivation</dt>
+                <dd>How can low-cost, modular telemetry, safety-interlock and edge-inference architectures support reliable controlled operation of equipment across rugged ground, stationary and aquatic tasks?</dd>
+              </div>
+              <div class="kv-item">
+                <dt>Proposed method &amp; comparator</dt>
+                <dd>Benchtop telemetry and hardware-in-the-loop fault-injection tests comparing deterministic watchdog supervision (Axiom concept) against unconstrained end-to-end policy execution.</dd>
+              </div>
+              <div class="kv-item">
+                <dt>Data provenance &amp; evaluation measures</dt>
+                <dd>Synthetic fault traces and future permissioned task demonstrations from the proposed Rwanda Data &amp; Robotics Hub. Measures emergency-stop latency, sensor-dropout recovery and operator situational clarity.</dd>
+              </div>
+              <div class="kv-item kv-item--crimson">
+                <dt>Limitations &amp; review status</dt>
+                <dd>Conceptual and early bench-design stage only; no field-tested autonomous vehicle or commercial Axiom hardware exists today.</dd>
+              </div>
+              <div class="kv-item">
+                <dt>Safety &amp; ethics commitments</dt>
+                <dd>Hardwired physical emergency-stop circuits, bounded test enclosures, zero public-road operation and human-in-command actuation rules.</dd>
+              </div>
+              <div class="kv-item">
+                <dt>Collaboration route</dt>
+                <dd>Open to university mechatronics laboratories and industrial testbed hosts for joint consortium proposals.</dd>
+              </div>
+            </dl>
+            <div class="spec-card-foot">
+              <a href="work-with-us.html?interest=Autonomous%20Systems%20%26%20Axiom" class="btn btn-outline">Discuss laboratory collaboration</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Technical Outputs Shelf (Only verified available material published) -->
+    <section class="section" id="outputs">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-main">
+            <h2 class="section-title">Publications, engineering notes and demonstrations.</h2>
+            <p class="lead">We list only inspectable artefacts currently available. Peer-reviewed papers and datasets will be indexed here in APA 7 format with verified DOIs once published under Nodivanta affiliation.</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Output Category</th>
+                <th>Current Public Availability</th>
+                <th>Inspectable Artefact / Access</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Interactive Demonstrations</strong></td>
+                <td>1 available (synthetic educational tool)</td>
+                <td><a href="index.html#engineering-in-practice" class="cobalt-link">Illustrative Water Balance — Synthetic Data (TwinWaters)</a></td>
+              </tr>
+              <tr>
+                <td><strong>Engineering Notes &amp; Reference Architectures</strong></td>
+                <td>6 available (website technical briefs &amp; templates)</td>
+                <td>
+                  <a href="what-we-build.html#reference-architecture" class="cobalt-link">Water-Zone Reference Architecture</a> ·
+                  <a href="flagships/twinwaters/index.html" class="cobalt-link">TwinWaters Brief</a> ·
+                  <a href="flagships/grading-box/index.html" class="cobalt-link">Grading Box Brief</a> ·
+                  <a href="flagships/praxis/index.html" class="cobalt-link">Praxis Brief</a>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Peer-Reviewed Papers &amp; Preprints</strong></td>
+                <td>None published under corporate affiliation to date</td>
+                <td>Independent founder academic publications are kept separate unless a formal Nodivanta relationship is documented.</td>
+              </tr>
+              <tr>
+                <td><strong>Datasets &amp; Code Repositories</strong></td>
+                <td>No public datasets released yet</td>
+                <td>Language Hub and Rwanda Data Hub remain in Stage 02 governance and specification design.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Research Integrity, Responsible AI & Data Stewardship Commitments (P18) -->
+    <section class="section section--paper" id="research-governance">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-main">
+            <h2 class="section-title">Research governance commitments.</h2>
+            <p class="lead">The principles below represent our operational commitments across internal studies and external research partnerships.</p>
+          </div>
+          <a href="governance-and-privacy.html" class="cobalt-link">Full governance &amp; privacy policies</a>
+        </div>
+
+        <div class="two-col-grid">
+          <article class="editorial-col editorial-col--cobalt">
+            <span class="col-index">01 / Peer Review &amp; Screening</span>
+            <h3>Model checks are not independent review</h3>
+            <p>Where AI tools assist literature screening or draft coding, a second pass by the same or another model is logged strictly as an internal consistency check, never as independent human peer review.</p>
+          </article>
+          <article class="editorial-col editorial-col--cobalt">
+            <span class="col-index">02 / Participant Protections</span>
+            <h3>Informed permission and minimisation</h3>
+            <p>Proposed speech, text and task-capture studies require documented contributor consent, clear compensation or participation terms, personal-identifier redaction and institutional ethics approval before collection.</p>
+          </article>
+          <article class="editorial-col editorial-col--cobalt">
+            <span class="col-index">03 / Reproducibility &amp; Provenance</span>
+            <h3>Traceable claims and limitations</h3>
+            <p>Every technical synthesis separates completed search coverage from evidence adequacy, preserves source provenance and states boundary conditions under which a method fails.</p>
+          </article>
+          <article class="editorial-col editorial-col--cobalt">
+            <span class="col-index">04 / Intellectual Property &amp; Conflicts</span>
+            <h3>Clear consortium ownership</h3>
+            <p>Background IP, foreground data rights, publication clearance and potential conflicts of interest are agreed in writing with host institutions before joint research commences.</p>
           </article>
         </div>
       </div>
@@ -191,12 +306,12 @@
     <section class="closing-strip">
       <div class="container closing-inner">
         <div>
-          <h2 class="section-title">Propose a joint research or consortium study.</h2>
-          <p>Nodivanta collaborates with universities, laboratories and host institutions as a technical and systems-engineering partner.</p>
+          <h2 class="section-title">Collaborate on an applied research study.</h2>
+          <p>Nodivanta participates as a technical systems-engineering partner alongside universities, research laboratories and established host institutions.</p>
         </div>
         <div class="closing-actions">
-          <a href="work-with-us.html?interest=Research%20Collaboration" class="btn btn-cobalt">Work With Us</a>
-          <a href="company.html" class="cobalt-link">About Nodivanta</a>
+          <a href="work-with-us.html?interest=Research%20Collaboration" class="btn btn-cobalt">Propose a collaboration</a>
+          <a href="company.html" class="cobalt-link">Company &amp; accountability</a>
         </div>
       </div>
     </section>
@@ -217,26 +332,57 @@
             <span>Nodivanta</span>
           </a>
           <span class="footer-divider" aria-hidden="true"></span>
-          <span class="footer-tagline">Intelligence built for the real world · Kigali, Rwanda</span>
+          <span class="footer-tagline">Systems engineering, sensing &amp; governed inference</span>
         </div>
+      </div>
 
-        <nav class="footer-nav" aria-label="Footer navigation">
-          <a href="what-we-build.html">What We Build</a>
-          <a href="sectors.html">Sectors</a>
-          <a href="flagships.html">Flagships</a>
-          <a href="research.html">Research</a>
-          <a href="company.html">Company</a>
-          <a href="work-with-us.html">Work With Us</a>
-        </nav>
+      <div class="footer-columns">
+        <div class="footer-col">
+          <h2>Company</h2>
+          <ul>
+            <li><a href="company.html">About &amp; Philosophy</a></li>
+            <li><a href="company.html#leadership">Leadership &amp; Accountability</a></li>
+            <li><a href="company.html#opportunities">Specialists &amp; Opportunities</a></li>
+            <li><a href="work-with-us.html">Work With Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Engineering</h2>
+          <ul>
+            <li><a href="what-we-build.html">What We Build</a></li>
+            <li><a href="index.html#engineering-in-practice">Water-Balance Demonstrator</a></li>
+            <li><a href="flagships.html">Flagship Initiatives</a></li>
+            <li><a href="sectors.html">Sectors &amp; Worked Examples</a></li>
+            <li><a href="capability-statement.html">Capability Statement</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Research</h2>
+          <ul>
+            <li><a href="research.html">Research Themes</a></li>
+            <li><a href="research.html#active-programmes">Active Programmes</a></li>
+            <li><a href="research.html#outputs">Technical Outputs</a></li>
+            <li><a href="work-with-us.html?interest=Research%20Collaboration">Research Collaboration</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Governance</h2>
+          <ul>
+            <li><a href="governance-and-privacy.html#privacy">Privacy Notice</a></li>
+            <li><a href="governance-and-privacy.html#responsible-ai">Responsible AI &amp; Oversight</a></li>
+            <li><a href="governance-and-privacy.html#data-governance">Data Stewardship</a></li>
+            <li><a href="governance-and-privacy.html#terms">Website Terms of Use</a></li>
+          </ul>
+        </div>
       </div>
 
       <div class="footer-bottom">
-        <p>&copy; 2026 Nodivanta. All rights reserved. Programme statuses reflect verified maturity; no unvalidated performance claims are published.</p>
+        <p>&copy; 2026 Nodivanta. Public descriptions reflect current verified maturity.</p>
         <p><a href="mailto:hello@nodivanta.com">hello@nodivanta.com</a> · <a href="#top">Back to top ↑</a></p>
       </div>
     </div>
   </footer>
 
-  <script src="script.js?v=4"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>

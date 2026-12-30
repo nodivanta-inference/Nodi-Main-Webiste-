@@ -1,6 +1,57 @@
 (function () {
   'use strict';
 
+  // Enable progressive enhancement tab hiding only when JS executes
+  document.documentElement.classList.add('js-enabled');
+
+  // Pure deterministic TwinWaters synthetic water-balance calculation (P11)
+  function computeWaterBalance(rawInflow, rawAuthConsumption) {
+    const inflowStr = String(rawInflow ?? '').trim();
+    const authStr = String(rawAuthConsumption ?? '').trim();
+
+    if (inflowStr === '' || authStr === '') {
+      return {
+        valid: false,
+        error: 'Enter numeric daily values (0 or greater) for both zone inflow and authorised consumption.'
+      };
+    }
+
+    const inflow = Number(inflowStr);
+    const authorised = Number(authStr);
+
+    if (!Number.isFinite(inflow) || !Number.isFinite(authorised)) {
+      return {
+        valid: false,
+        error: 'Inputs must be finite numbers in cubic metres per day.'
+      };
+    }
+
+    if (inflow < 0 || authorised < 0) {
+      return {
+        valid: false,
+        error: 'Negative volumes are rejected. Enter 0 or a positive value in m³/day.'
+      };
+    }
+
+    const round1 = (v) => (v === 0 ? 0 : Math.sign(v) * Math.round(Math.abs(v) * 10) / 10);
+    const round2 = (v) => (v === 0 ? 0 : Math.sign(v) * Math.round(Math.abs(v) * 100) / 100);
+    const residual = round2(inflow - authorised);
+    const sharePct = inflow > 0 ? round1((residual / inflow) * 100) : null;
+    const exceedsInflow = authorised > inflow;
+
+    return {
+      valid: true,
+      inflow,
+      authorised,
+      residual,
+      sharePct,
+      exceedsInflow
+    };
+  }
+
+  // Expose pure calculation for automated browser & test-suite verification
+  window.NodivantaWaterBalance = { computeWaterBalance };
+
   const header = document.getElementById('site-header');
   const navToggle = document.querySelector('.nav-toggle');
   const navMenu = document.getElementById('nav-menu');
@@ -8,7 +59,7 @@
   const main = document.getElementById('main');
   const footer = document.querySelector('.site-footer');
 
-  // Sticky header border state
+  // Sticky header border emphasis
   const updateHeader = () => {
     if (header) header.classList.toggle('is-scrolled', window.scrollY > 8);
   };
@@ -23,7 +74,7 @@
   }, { passive: true });
   updateHeader();
 
-  // Accessible mobile drawer with inert background & focus trap
+  // Accessible mobile drawer with inert background, Escape close, focus restoration & resize guard
   const getFocusable = (el) =>
     Array.from(el.querySelectorAll('a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])'))
       .filter((n) => n.offsetParent !== null);
@@ -93,17 +144,67 @@
         }
       }
     });
-    mobileMq.addEventListener('change', () => {
-      if (!mobileMq.matches && navMenu.classList.contains('is-open')) closeNav(false);
+    const handleViewportResize = () => {
+      if (!mobileMq.matches && navMenu.classList.contains('is-open')) {
+        closeNav(false);
+      }
+    };
+    mobileMq.addEventListener('change', handleViewportResize);
+    window.addEventListener('resize', handleViewportResize);
+  }
+
+  // Selective Motion Pause / Resume Control (P20)
+  const motionBtns = Array.from(document.querySelectorAll('[data-motion-toggle]'));
+  if (motionBtns.length) {
+    const syncMotionButtons = (paused) => {
+      document.documentElement.classList.toggle('motion-paused', paused);
+      motionBtns.forEach((btn) => {
+        btn.setAttribute('aria-pressed', String(paused));
+        btn.textContent = paused ? 'Resume pulse' : 'Pause pulse';
+      });
+    };
+    motionBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextPaused = !document.documentElement.classList.contains('motion-paused');
+        syncMotionButtons(nextPaused);
+      });
     });
   }
 
-  // Reusable Accessible Tab Groups (Five-stage framework & horizontal pill tabs)
+  // Interactive SVG Layer / Zone Highlighters on What We Build & Sectors (P20)
+  const highlightGroups = Array.from(document.querySelectorAll('[data-svg-highlighter]'));
+  highlightGroups.forEach((wrap) => {
+    const svgId = wrap.getAttribute('data-target-svg');
+    const svgEl = svgId ? document.getElementById(svgId) : null;
+    if (!svgEl) return;
+    const buttons = Array.from(wrap.querySelectorAll('[data-highlight-layer]'));
+    const layers = Array.from(svgEl.querySelectorAll('.svg-layer-group'));
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetLayer = btn.getAttribute('data-highlight-layer');
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        layers.forEach((g) => {
+          if (!targetLayer || targetLayer === 'all') {
+            g.classList.remove('svg-layer-dim');
+          } else {
+            g.classList.toggle('svg-layer-dim', g.id !== targetLayer);
+          }
+        });
+      });
+    });
+  });
+
+  // WAI-ARIA Tab Groups with roving tabindex, ArrowLeft/ArrowRight & Home/End (P22, P24)
   const tabGroups = Array.from(document.querySelectorAll('[data-tab-group]'));
   tabGroups.forEach((group) => {
-    const tabs = Array.from(group.querySelectorAll('[role="tab"]'));
-    const panels = Array.from(group.querySelectorAll('[role="tabpanel"]'));
-    if (!tabs.length) return;
+    const tablist = group.querySelector('[role="tablist"]');
+    if (!tablist) return;
+    const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+    const panels = tabs
+      .map((t) => document.getElementById(t.getAttribute('aria-controls')))
+      .filter(Boolean);
+    if (!tabs.length || !panels.length) return;
 
     const activate = (tab) => {
       const targetId = tab.getAttribute('aria-controls');
@@ -113,101 +214,398 @@
         t.setAttribute('tabindex', isActive ? '0' : '-1');
       });
       panels.forEach((p) => {
-        p.hidden = p.id !== targetId;
+        p.classList.toggle('is-panel-hidden', p.id !== targetId);
       });
     };
+
+    // Initialise panels cleanly on load
+    const initialTab = tabs.find((t) => t.getAttribute('aria-selected') === 'true') || tabs[0];
+    activate(initialTab);
 
     tabs.forEach((tab, idx) => {
       tab.addEventListener('click', () => activate(tab));
       tab.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowRight') {
+        let nextIdx = null;
+        if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
+        else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
+        else if (e.key === 'Home') nextIdx = 0;
+        else if (e.key === 'End') nextIdx = tabs.length - 1;
+        if (nextIdx !== null) {
           e.preventDefault();
-          const next = tabs[(idx + 1) % tabs.length];
-          activate(next);
-          next.focus();
-        } else if (e.key === 'ArrowLeft') {
-          e.preventDefault();
-          const prev = tabs[(idx - 1 + tabs.length) % tabs.length];
-          activate(prev);
-          prev.focus();
+          activate(tabs[nextIdx]);
+          tabs[nextIdx].focus();
         }
       });
     });
   });
 
-  // Country Switcher (Flagships: Local Language Model Hub — Uganda initial focus)
-  const countryTabs = Array.from(document.querySelectorAll('.country-tab'));
-  if (countryTabs.length) {
-    const statusEl = document.getElementById('country-status-text');
+  // Country Status Tabs with full WAI-ARIA ArrowLeft/ArrowRight/Home/End keyboard navigation (P24)
+  const countryTablists = Array.from(document.querySelectorAll('[data-country-tablist]'));
+  countryTablists.forEach((tablist) => {
+    const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+    const statusId = tablist.getAttribute('data-status-target') || 'country-status-text';
+    const statusEl = document.getElementById(statusId);
+    if (!tabs.length || !statusEl) return;
+
     const copy = {
-      uganda: '<strong>Uganda (Initial geographic focus · In design):</strong> Programme architecture is establishing structured community participation, review protocols and evaluation pathways for Ugandan languages across voice and text. No datasets or trained models are published yet.',
-      rwanda: '<strong>Rwanda (Future expansion):</strong> Considered for future language expansion once institutional scope and partnerships are agreed. No local-language datasets or models are available here yet. Rwanda currently serves as the initial base for the separate Rwanda Applied Intelligence &amp; Robotics Data Hub.',
-      kenya: '<strong>Kenya (Future expansion):</strong> Identified for potential regional expansion pending institutional agreements. Implementation has not commenced.',
-      tanzania: '<strong>Tanzania (Future expansion):</strong> Identified for potential regional expansion pending institutional agreements. Implementation has not commenced.',
-      ghana: '<strong>Ghana (Future expansion):</strong> Identified for potential regional expansion pending institutional agreements. Implementation has not commenced.'
+      uganda: '<strong>Uganda (Initial geographic scope · Stage 02 In design):</strong> Programme design focuses on contributor permission protocols, community review boards and evaluation criteria for Ugandan languages across speech and text. No public datasets or trained models exist yet.',
+      rwanda: '<strong>Rwanda (Future possibility · Not active):</strong> Listed as a candidate for future language expansion subject to institutional agreement. No language collection or model training has commenced here. Rwanda serves separately as the initial base for the proposed Rwanda Applied Intelligence &amp; Robotics Data Hub.',
+      kenya: '<strong>Kenya (Future possibility · Not active):</strong> Considered for potential future expansion once regional partnerships and governance terms are established. No work has commenced.',
+      tanzania: '<strong>Tanzania (Future possibility · Not active):</strong> Considered for potential future expansion once regional partnerships and governance terms are established. No work has commenced.',
+      ghana: '<strong>Ghana (Future possibility · Not active):</strong> Considered for potential future expansion once regional partnerships and governance terms are established. No work has commenced.'
     };
-    countryTabs.forEach((tab) => {
-      tab.addEventListener('click', () => {
-        countryTabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
-        if (statusEl) statusEl.innerHTML = copy[tab.dataset.country] || copy.uganda;
+
+    const selectCountry = (tab) => {
+      tabs.forEach((t) => {
+        const isSelected = t === tab;
+        t.setAttribute('aria-selected', String(isSelected));
+        t.setAttribute('tabindex', isSelected ? '0' : '-1');
+      });
+      statusEl.innerHTML = copy[tab.dataset.country] || copy.uganda;
+    };
+
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => selectCountry(tab));
+      tab.addEventListener('keydown', (e) => {
+        let nextIdx = null;
+        if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
+        else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
+        else if (e.key === 'Home') nextIdx = 0;
+        else if (e.key === 'End') nextIdx = tabs.length - 1;
+        if (nextIdx !== null) {
+          e.preventDefault();
+          selectCountry(tabs[nextIdx]);
+          tabs[nextIdx].focus();
+        }
       });
     });
-  }
+  });
 
-  // Enquiry Form Validation + ?interest= Query Prefill (Work With Us)
+  // TwinWaters Synthetic Water-Balance Demonstrator UI Binding (P11, P22)
+  const demoContainers = Array.from(document.querySelectorAll('[data-water-balance-demo]'));
+  demoContainers.forEach((demo) => {
+    const inflowInput = demo.querySelector('[data-wb-inflow]');
+    const authInput = demo.querySelector('[data-wb-authorised]');
+    const residualEl = demo.querySelector('[data-wb-residual]');
+    const shareEl = demo.querySelector('[data-wb-share]');
+    const statusEl = demo.querySelector('[data-wb-status]');
+    const resetBtn = demo.querySelector('[data-wb-reset]');
+    if (!inflowInput || !authInput || !residualEl || !shareEl || !statusEl) return;
+
+    const formatNum = (n) => n.toLocaleString('en-GB', { maximumFractionDigits: 2 });
+
+    const updateDemo = () => {
+      const res = computeWaterBalance(inflowInput.value, authInput.value);
+      if (!res.valid) {
+        residualEl.textContent = 'Invalid input';
+        shareEl.textContent = 'Not calculated';
+        statusEl.classList.add('is-anomaly');
+        statusEl.textContent = res.error;
+        inflowInput.setAttribute('aria-invalid', String(!Number.isFinite(Number(inflowInput.value)) || Number(inflowInput.value) < 0 || inflowInput.value.trim() === ''));
+        authInput.setAttribute('aria-invalid', String(!Number.isFinite(Number(authInput.value)) || Number(authInput.value) < 0 || authInput.value.trim() === ''));
+        return;
+      }
+
+      inflowInput.setAttribute('aria-invalid', 'false');
+      authInput.setAttribute('aria-invalid', 'false');
+      residualEl.textContent = `${formatNum(res.residual)} m³`;
+      shareEl.textContent = res.sharePct !== null ? `${formatNum(res.sharePct)}%` : 'No percentage (0 m³ inflow)';
+
+      if (res.exceedsInflow) {
+        statusEl.classList.add('is-anomaly');
+        statusEl.textContent = `Reconciliation flag: Authorised consumption (${formatNum(res.authorised)} m³) exceeds recorded zone inflow (${formatNum(res.inflow)} m³) by ${formatNum(Math.abs(res.residual))} m³. An engineer must inspect meter calibration, billing-window alignment, unmetered boundary inflows or storage drawdown before drawing operational conclusions.`;
+      } else if (res.inflow === 0) {
+        statusEl.classList.remove('is-anomaly');
+        statusEl.textContent = 'Zero zone inflow entered: residual volume is 0 m³ and percentage share is suppressed because division by zero inflow is undefined.';
+      } else {
+        statusEl.classList.remove('is-anomaly');
+        statusEl.textContent = `Illustrative zone residual is ${formatNum(res.residual)} m³/day (${formatNum(res.sharePct)}% of inflow) assuming zero net storage change and no other boundary flows. This residual combines metering uncertainty, timing lag, unbilled authorised uses and potential physical losses; it requires utility engineer review before field investigation.`;
+      }
+    };
+
+    inflowInput.addEventListener('input', updateDemo);
+    authInput.addEventListener('input', updateDemo);
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        inflowInput.value = '1000';
+        authInput.value = '820';
+        updateDemo();
+        inflowInput.focus();
+      });
+    }
+    updateDemo();
+  });
+
+  // One-click Copyable Direct Email Button (P01)
+  const copyBtns = Array.from(document.querySelectorAll('[data-copy-email]'));
+  copyBtns.forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const addr = btn.getAttribute('data-copy-email') || 'hello@nodivanta.com';
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(addr);
+          const orig = btn.textContent;
+          btn.textContent = 'Copied hello@nodivanta.com';
+          setTimeout(() => { btn.textContent = orig; }, 2400);
+        }
+      } catch (_) {
+        btn.textContent = addr;
+      }
+    });
+  });
+
+  // Allow-listed Enquiry Journey & Safe HTTPS POST Integration (P01, P02, P07)
   const enquiryForm = document.getElementById('enquiry-form');
   if (enquiryForm) {
-    const typeSelect = enquiryForm.querySelector('#type');
+    const ALLOWED_TOPICS = new Map([
+      ['discovery & assessment', 'Discovery & Assessment'],
+      ['architecture & design', 'Architecture & Design'],
+      ['prototype & pilot', 'Prototype & Pilot'],
+      ['integration & deployment', 'Integration & Deployment'],
+      ['assurance & stewardship', 'Assurance & Stewardship'],
+      ['system challenge', 'Discovery & Assessment'],
+      ['twinwaters', 'TwinWaters'],
+      ['grading box', 'Grading Box'],
+      ['nodivanta praxis', 'Nodivanta Praxis'],
+      ['praxis', 'Nodivanta Praxis'],
+      ['local language model hub', 'Local Language Model Hub'],
+      ['rwanda data & robotics hub', 'Rwanda Data & Robotics Hub'],
+      ['builders & challenges', 'Builders & Challenges'],
+      ['skillfield & fellowship', 'Skillfield & Technovation Fellowship'],
+      ['ppi & research programme', 'Education, Industry & PPi Research'],
+      ['autonomous systems & axiom', 'Autonomous Systems & Axiom R&D'],
+      ['pilot partnership', 'Prototype & Pilot'],
+      ['research collaboration', 'Research Collaboration'],
+      ['procurement', 'Capability Statement & Procurement'],
+      ['request updates', 'Request Programme Updates'],
+      ['other', 'Other Engineering Enquiry']
+    ]);
+
+    const ALLOWED_SECTORS = new Map([
+      ['education & assessment', 'Education & Assessment'],
+      ['water & infrastructure', 'Water & Infrastructure'],
+      ['agriculture & food systems', 'Agriculture & Food Systems'],
+      ['industrial sensing', 'Industrial Sensing'],
+      ['healthcare', 'Healthcare'],
+      ['energy & microgrids', 'Energy & Microgrids'],
+      ['manufacturing & logistics', 'Manufacturing & Logistics'],
+      ['specialist practice', 'Specialist Professional Practice'],
+      ['cross-sector / general', 'Cross-Sector / General']
+    ]);
+
+    const topicSelect = enquiryForm.querySelector('#type');
+    const sectorSelect = enquiryForm.querySelector('#sector');
     const formStatus = document.getElementById('form-status');
-    const interest = new URLSearchParams(window.location.search).get('interest');
-    if (interest && typeSelect) {
-      const match = Array.from(typeSelect.options).find(
-        (opt) => opt.value.toLowerCase() === interest.toLowerCase()
-      );
-      if (match) typeSelect.value = match.value;
+    const submitBtn = document.getElementById('enquiry-submit-btn');
+    const mailDraftBtn = document.getElementById('open-mail-draft-btn');
+    const endpointNote = document.getElementById('endpoint-config-note');
+
+    const params = new URLSearchParams(window.location.search);
+    const rawInterest = (params.get('interest') || '').trim().toLowerCase();
+    const rawSector = (params.get('sector') || '').trim().toLowerCase();
+
+    if (rawInterest && ALLOWED_TOPICS.has(rawInterest) && topicSelect) {
+      topicSelect.value = ALLOWED_TOPICS.get(rawInterest);
+    }
+    if (rawSector && ALLOWED_SECTORS.has(rawSector) && sectorSelect) {
+      sectorSelect.value = ALLOWED_SECTORS.get(rawSector);
     }
 
-    const fields = ['name', 'org', 'email', 'type', 'message'];
+    // Configured HTTPS POST endpoint (null on unconfigured static GitHub Pages; set via window.NODIVANTA_ENQUIRY_ENDPOINT in production, or ?mock_endpoint=1 strictly on 127.0.0.1/localhost QA)
+    const getEndpoint = () => {
+      const ep = window.NODIVANTA_ENQUIRY_ENDPOINT;
+      if (typeof ep === 'string' && ep.trim().length > 0) return ep.trim();
+      const host = window.location.hostname;
+      if ((host === '127.0.0.1' || host === 'localhost') && params.get('mock_endpoint') === '1') {
+        return 'http://127.0.0.1:8788/api/enquiries';
+      }
+      return null;
+    };
+
+    const syncEndpointUI = () => {
+      const ep = getEndpoint();
+      if (!ep) {
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.setAttribute('aria-disabled', 'true');
+          submitBtn.classList.remove('btn-cobalt');
+          submitBtn.classList.add('btn-quiet');
+          submitBtn.textContent = 'Direct web delivery unavailable on static host';
+        }
+        if (endpointNote) {
+          endpointNote.hidden = false;
+        }
+      } else {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.removeAttribute('aria-disabled');
+          submitBtn.classList.add('btn-cobalt');
+          submitBtn.classList.remove('btn-quiet');
+          submitBtn.textContent = 'Submit enquiry securely';
+        }
+        if (endpointNote) {
+          endpointNote.hidden = true;
+        }
+      }
+    };
+    syncEndpointUI();
+    window.NodivantaRefreshEnquiryConfig = syncEndpointUI;
+
+    const fieldIds = ['name', 'org', 'email', 'type', 'sector', 'message'];
     const setErr = (id, msg) => {
       const input = enquiryForm.querySelector('#' + id);
       const err = enquiryForm.querySelector('#' + id + '-error');
       if (input) input.setAttribute('aria-invalid', msg ? 'true' : 'false');
       if (err) err.textContent = msg || '';
     };
-    fields.forEach((id) => {
+
+    fieldIds.forEach((id) => {
       const input = enquiryForm.querySelector('#' + id);
       if (input) input.addEventListener('input', () => setErr(id, ''));
     });
 
-    enquiryForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      fields.forEach((id) => setErr(id, ''));
-      if (formStatus) formStatus.textContent = '';
+    const validateFields = () => {
+      fieldIds.forEach((id) => setErr(id, ''));
+      if (formStatus) {
+        formStatus.textContent = '';
+        formStatus.classList.remove('is-error');
+      }
 
       const name = enquiryForm.querySelector('#name').value.trim();
       const org = enquiryForm.querySelector('#org').value.trim();
       const emailInput = enquiryForm.querySelector('#email');
       const email = emailInput.value.trim();
-      const type = typeSelect ? typeSelect.value : 'System Challenge';
+      const type = topicSelect ? topicSelect.value : 'Discovery & Assessment';
+      const sector = sectorSelect ? sectorSelect.value : 'Cross-Sector / General';
       const message = enquiryForm.querySelector('#message').value.trim();
+      const honeypot = (enquiryForm.querySelector('#website_url') || {}).value || '';
 
       let firstInvalid = null;
-      if (!name) { setErr('name', 'Please enter your full name.'); firstInvalid = firstInvalid || enquiryForm.querySelector('#name'); }
-      if (!org) { setErr('org', 'Please enter your organisation.'); firstInvalid = firstInvalid || enquiryForm.querySelector('#org'); }
-      if (!email) { setErr('email', 'Please enter your work email address.'); firstInvalid = firstInvalid || emailInput; }
-      else if (!emailInput.validity.valid) { setErr('email', 'Please enter a valid email address.'); firstInvalid = firstInvalid || emailInput; }
-      if (!message) { setErr('message', 'Please describe your operational context or enquiry.'); firstInvalid = firstInvalid || enquiryForm.querySelector('#message'); }
+      if (!name) {
+        setErr('name', 'Enter your full name.');
+        firstInvalid = firstInvalid || enquiryForm.querySelector('#name');
+      } else if (name.length > 120) {
+        setErr('name', 'Name must be 120 characters or fewer.');
+        firstInvalid = firstInvalid || enquiryForm.querySelector('#name');
+      }
+
+      if (!org) {
+        setErr('org', 'Enter your organisation or institution.');
+        firstInvalid = firstInvalid || enquiryForm.querySelector('#org');
+      } else if (org.length > 160) {
+        setErr('org', 'Organisation must be 160 characters or fewer.');
+        firstInvalid = firstInvalid || enquiryForm.querySelector('#org');
+      }
+
+      if (!email) {
+        setErr('email', 'Enter your work email address.');
+        firstInvalid = firstInvalid || emailInput;
+      } else if (email.length > 160 || !emailInput.validity.valid || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        setErr('email', 'Enter a valid email address (for example, name@organisation.org).');
+        firstInvalid = firstInvalid || emailInput;
+      }
+
+      if (!message) {
+        setErr('message', 'Describe your operational context, project interest or enquiry.');
+        firstInvalid = firstInvalid || enquiryForm.querySelector('#message');
+      } else if (message.length > 3000) {
+        setErr('message', 'Message must be 3,000 characters or fewer.');
+        firstInvalid = firstInvalid || enquiryForm.querySelector('#message');
+      }
 
       if (firstInvalid) {
-        if (formStatus) formStatus.textContent = 'Please check the highlighted fields above.';
+        if (formStatus) {
+          formStatus.classList.add('is-error');
+          formStatus.textContent = 'Please correct the highlighted fields before continuing.';
+        }
         firstInvalid.focus();
+        return null;
+      }
+
+      return { name, organisation: org, email, topic: type, sector, message, website_url: honeypot };
+    };
+
+    // Secondary explicit local email-client draft button (retains project, topic & sector cleanly)
+    if (mailDraftBtn) {
+      mailDraftBtn.addEventListener('click', () => {
+        const data = validateFields();
+        if (!data) return;
+        const subject = encodeURIComponent(`[${data.topic} | ${data.sector}] ${data.organisation}`);
+        const body = encodeURIComponent(
+          `Name: ${data.name}\nOrganisation: ${data.organisation}\nWork email: ${data.email}\nTopic / Initiative: ${data.topic}\nSector: ${data.sector}\n\nOperational context & enquiry:\n${data.message}\n`
+        );
+        if (formStatus) {
+          formStatus.classList.remove('is-error');
+          formStatus.textContent = `Prepared local email draft for "${data.topic}" (${data.sector}). Confirm and send inside your mail application, or email hello@nodivanta.com directly.`;
+        }
+        window.location.href = `mailto:hello@nodivanta.com?subject=${subject}&body=${body}`;
+      });
+    }
+
+    let inFlight = false;
+    enquiryForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (inFlight) return;
+
+      const endpoint = getEndpoint();
+      if (!endpoint) {
+        if (formStatus) {
+          formStatus.classList.add('is-error');
+          formStatus.textContent = 'Automated server submission is disabled because no HTTPS enquiry endpoint is configured on this static host. Use "Open pre-filled email draft" or email hello@nodivanta.com directly.';
+        }
         return;
       }
 
-      const subject = encodeURIComponent(`${type} - ${org}`);
-      const body = encodeURIComponent(`Name: ${name}\nOrganisation: ${org}\nEmail: ${email}\nTopic: ${type}\n\nDetails:\n${message}\n`);
-      if (formStatus) formStatus.textContent = 'Opening your email client with a pre-filled enquiry...';
-      window.location.href = `mailto:hello@nodivanta.com?subject=${subject}&body=${body}`;
+      const payload = validateFields();
+      if (!payload) return;
+
+      inFlight = true;
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Submitting enquiry…';
+      }
+
+      try {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 10000);
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(payload),
+          signal: controller.signal
+        });
+        clearTimeout(timer);
+
+        const body = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          if (body && body.fieldErrors && typeof body.fieldErrors === 'object') {
+            Object.entries(body.fieldErrors).forEach(([k, msg]) => setErr(k === 'organisation' ? 'org' : k, String(msg)));
+          }
+          throw new Error(body.error || `Server returned HTTP ${res.status}. You may retry or email hello@nodivanta.com.`);
+        }
+
+        if (formStatus) {
+          formStatus.classList.remove('is-error');
+          const deliveryNote = body.deliveryStatus === 'delivered'
+            ? 'Delivery confirmed by mail transport.'
+            : 'Accepted for processing (queued; delivery not yet confirmed).';
+          formStatus.textContent = `Reference ${body.referenceId || 'recorded'} — ${deliveryNote} Topic: ${payload.topic} (${payload.sector}).`;
+        }
+        enquiryForm.reset();
+        // Restore selected topic & sector context after reset
+        if (topicSelect) topicSelect.value = payload.topic;
+        if (sectorSelect) sectorSelect.value = payload.sector;
+      } catch (err) {
+        if (formStatus) {
+          formStatus.classList.add('is-error');
+          formStatus.textContent = err.name === 'AbortError'
+            ? 'Connection timed out. Please retry submission or email hello@nodivanta.com directly.'
+            : (err.message || 'Unable to reach enquiry endpoint. Please retry or email hello@nodivanta.com directly.');
+        }
+      } finally {
+        inFlight = false;
+        syncEndpointUI();
+      }
     });
   }
 })();

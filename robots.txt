@@ -1,0 +1,11 @@
+# robots.txt for controlled root host deployment (e.g. https://nodivanta.com/robots.txt)
+# Note: While hosted under a GitHub Pages project subpath (/Nodi-Main-Webiste-/), crawlers
+# query the root origin (nodivanta-inference.github.io/robots.txt). Once deployed at the
+# root custom domain, update the Sitemap URL below to the confirmed canonical origin.
+
+User-agent: *
+Allow: /
+Disallow: /*?interest=
+Disallow: /*?sector=
+
+Sitemap: https://nodivanta-inference.github.io/Nodi-Main-Webiste-/sitemap.xml

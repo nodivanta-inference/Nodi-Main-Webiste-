@@ -1756,7 +1756,7 @@ html.motion-paused .telemetry-ripple {
   }
 }
 
-/* Printable Capability Statement & Engineering Templates (P14, P16) */
+/* Printable Company Profile & Technical Briefs */
 @media print {
   .site-header,
   .site-footer,
@@ -1767,15 +1767,22 @@ html.motion-paused .telemetry-ripple {
     display: none !important;
   }
   body {
-    font-size: 11pt;
+    font-size: 10.5pt;
     color: #000000;
     background: #FFFFFF;
   }
   .section, .page-hero {
-    padding-block: 16pt;
+    padding-block: 14pt;
+    background: #FFFFFF !important;
     border-color: #CCCCCC;
   }
-  .spec-card, .demo-workbench, .table-wrap {
+  .page-hero-grid > .engraving-wrap {
+    display: none !important;
+  }
+  .page-hero-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .spec-card, .demo-workbench, .table-wrap, .editorial-col {
     break-inside: avoid;
     border-color: #999999;
   }

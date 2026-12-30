@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TwinWaters — Technical Brief | Nodivanta</title>
+  <title>TwinWaters: Technical Brief | Nodivanta</title>
   <meta name="description" content="TwinWaters technical brief: bounded water-zone architecture, GIS assets, water-balance vs hydraulic modelling distinction, synthetic demonstrator, and pilot evaluation plan.">
-  <meta property="og:title" content="TwinWaters — Technical Brief | Nodivanta">
+  <meta property="og:title" content="TwinWaters: Technical Brief | Nodivanta">
   <meta property="og:description" content="TwinWaters technical brief: bounded water-zone architecture, GIS assets, water-balance vs hydraulic modelling distinction, and synthetic demonstrator.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://nodivanta-inference.github.io/Nodi-Main-Webiste-/flagships/twinwaters/">
@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../styles.css?v=9">
+  <link rel="stylesheet" href="../../styles.css?v=10">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -61,7 +61,6 @@
           <div class="nav-dropdown-menu" id="company-dropdown-menu" hidden>
             <a href="../../company.html#purpose">About Nodivanta</a>
             <a href="../../company.html#philosophy">How we work</a>
-            <a href="../../capability-statement.html">Capability statement</a>
             <a href="../../governance-and-privacy.html">Governance &amp; privacy</a>
           </div>
         </div>
@@ -82,16 +81,15 @@
             <span aria-current="page">TwinWaters</span>
           </nav>
           <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 12px;">
-            <span class="endorsement">A Nodivanta initiative · Infrastructure Digital Twin</span>
-            <span class="maturity-tag maturity-tag--crimson">Stage 02 · In design (prototype specification)</span>
+            <span class="maturity-tag maturity-tag--crimson">In design · Prototype specification</span>
           </div>
           <h1 class="page-title">TwinWaters</h1>
           <p class="lead">
-            Proposed bounded water-zone decision-support architecture integrating GIS asset inventories, bulk flow and pressure telemetry, mass-balance reconciliation and scenario assumptions under utility engineer oversight.
+            Proposed bounded water-zone architecture combining GIS asset inventories, bulk flow and pressure telemetry, mass-balance checks and scenario assumptions under utility engineer oversight.
           </p>
           <div class="hero-actions">
-            <a href="../../work-with-us.html?interest=TwinWaters&amp;sector=Water%20%26%20Infrastructure" class="btn btn-cobalt">Discuss a bounded utility pilot</a>
-            <a href="#demonstrator" class="cobalt-link">Inspect synthetic water-balance tool</a>
+            <a href="../../work-with-us.html?interest=TwinWaters&amp;sector=Water%20%26%20Infrastructure" class="btn btn-cobalt">Discuss a utility zone trial</a>
+            <a href="#demonstrator" class="cobalt-link">Try synthetic water-balance tool</a>
           </div>
         </div>
 
@@ -101,10 +99,10 @@
       </div>
     </section>
 
-    <!-- Core Engineering Specification -->
+    <!-- Core Engineering Specification (Flat Editorial Layout) -->
     <section class="section">
       <div class="container">
-        <div class="two-col-grid" style="margin-bottom: 24px; align-items: center;">
+        <div class="two-col-grid" style="margin-bottom: 36px; align-items: center;">
           <figure class="engraving-wrap engraving-frame">
             <img class="engraving-img" src="../../assets/figures/fig-04c-twinwaters-field-context.svg" width="560" height="300" alt="An elevated galvanized water tank, valved distribution pipeline and solar telemetry mast sit on a terraced green hillside." loading="lazy" decoding="async">
           </figure>
@@ -135,69 +133,62 @@
             </svg>
           </div>
         </div>
+
         <div class="two-col-grid">
-          <article class="spec-card">
-            <span class="col-index">01 / Problem, Users &amp; Proposed Solution</span>
-            <h3>Why start with a single bounded water zone</h3>
+          <article class="editorial-col editorial-col--cobalt">
+            <span class="col-index">01 / Scope &amp; Users</span>
+            <h3>Why start with one bounded zone</h3>
             <dl class="kv-grid" style="grid-template-columns: 1fr;">
               <div class="kv-item">
                 <dt>Operating problem</dt>
-                <dd>Water utilities often experience high unallocated volumes across sprawling pipe networks where GIS records are incomplete, supply is intermittent and customer meters are read asynchronously.</dd>
+                <dd>Water utilities face high unallocated volumes across large distribution networks where GIS maps are incomplete, supply is intermittent and customer meters are read asynchronously.</dd>
               </div>
               <div class="kv-item">
                 <dt>Intended users</dt>
-                <dd>District Metered Area (DMA) engineers, non-revenue water investigation teams and utility capital-planning managers.</dd>
+                <dd>District Metered Area (DMA) engineers, non-revenue water investigation teams and utility capital-planning leads.</dd>
               </div>
               <div class="kv-item">
-                <dt>Proposed solution</dt>
-                <dd>Begin with one physically isolatable operating zone rather than an uncalibrated city-wide twin. Combine validated bulk inflow logs, pressure profiles, GIS asset records and explicit uncertainty rules so engineers can rank field inspections objectively.</dd>
+                <dt>Proposed starting point</dt>
+                <dd>Isolate one verifiable supply zone first, reconciling bulk inflow logs, pressure profiles and billing records under explicit uncertainty bounds so field crews inspect the highest-probability faults first.</dd>
               </div>
             </dl>
           </article>
 
-          <article class="spec-card">
-            <span class="col-index">02 / Technical Distinction</span>
+          <article class="editorial-col editorial-col--cobalt">
+            <span class="col-index">02 / Engineering Distinction</span>
             <h3>Water balance vs hydraulic modelling</h3>
             <dl class="kv-grid" style="grid-template-columns: 1fr;">
               <div class="kv-item">
                 <dt>Zone water balance (Volumetric accounting)</dt>
-                <dd>Compares total volume entering a bounded zone over a common interval (e.g. 24 hours or billing month) against recorded authorised consumption and known storage change. Identifies an <em>unallocated residual volume</em> but cannot locate a specific pipe segment or prove physical leakage on its own.</dd>
+                <dd>Compares total volume entering an isolated zone over a common window (such as 24 hours or a billing cycle) against recorded authorised consumption and known tank storage change. Quantifies an <em>unallocated residual</em> without pinpointing a single leaking pipe on its own.</dd>
               </div>
               <div class="kv-item">
                 <dt>Hydraulic modelling (Head, flow &amp; topology)</dt>
-                <dd>Solves conservation of mass and energy across pipe diameters, elevations, roughness assumptions and demand nodes to simulate pressure heads and test scenario changes (such as Night Minimum Flow or pressure management). Requires calibrated elevation and pressure transducers before scenario outputs are trustworthy.</dd>
+                <dd>Solves conservation of mass and energy across pipe diameters, elevations, roughness estimates and demand nodes to test pressure scenarios and night-minimum-flow behaviour. Trustworthy simulation requires calibrated pressure transducers and verified elevation data.</dd>
               </div>
             </dl>
           </article>
         </div>
 
-        <div class="spec-card" style="margin-top: 24px;">
-          <span class="col-index">03 / Architecture, Workflow, Oversight &amp; Validation Plan</span>
-          <h3>End-to-end technical specification</h3>
+        <div class="editorial-col editorial-col--cobalt" style="margin-top: 36px;">
+          <span class="col-index">03 / Site Requirements, Oversight &amp; Validation</span>
+          <h3>End-to-end pilot specification</h3>
           <dl class="kv-grid">
             <div class="kv-item">
-              <dt>Architecture &amp; site requirements</dt>
-              <dd>Requires at least one calibrated bulk inflow meter, verifiable boundary isolation valves, local solar/battery telemetry logger capable of ≥14-day offline buffering, existing GIS or schematic pipe inventory and aggregated zone billing summaries.</dd>
+              <dt>Minimum site instrumentation</dt>
+              <dd>One calibrated bulk inflow meter, verifiable boundary isolation valves, a solar/battery logger with at least 14 days of local buffering, schematic pipe inventory and aggregated zone billing totals.</dd>
             </div>
             <div class="kv-item">
               <dt>Operator workflow</dt>
-              <dd>1. Ingest and screen daily bulk flow/pressure logs → 2. Reconcile against time-aligned authorised consumption → 3. Evaluate minimum night-flow and pressure anomalies → 4. Present ranked inspection candidates with uncertainty flags to the zone engineer → 5. Log field crew findings back into asset records.</dd>
+              <dd>1. Screen daily bulk flow and pressure logs → 2. Reconcile against time-aligned billing records → 3. Flag minimum night-flow and pressure shifts → 4. Present ranked inspection candidates to the zone engineer → 5. Feed crew findings back into asset records.</dd>
             </div>
             <div class="kv-item kv-item--crimson">
-              <dt>Human oversight &amp; limitations</dt>
-              <dd>TwinWaters recommends zero automated valve closures. Utility engineers review telemetry health before authorising crew dispatch. Limitations: intermittent dry-pipe periods invalidate steady-state hydraulic solvers; uncalibrated bulk meters or leaking boundary valves distort zone balances.</dd>
+              <dt>Human oversight &amp; limits</dt>
+              <dd>TwinWaters triggers zero automated valve closures; utility engineers review sensor health before dispatching crews. Dry-pipe supply gaps invalidate steady-state hydraulic solvers, and uncalibrated bulk meters or passing boundary valves distort zone balances.</dd>
             </div>
             <div class="kv-item">
-              <dt>Current maturity &amp; validation plan</dt>
-              <dd><strong>Stage 02 · In design</strong> (architecture and synthetic balance verification complete; physical utility pilot not yet executed). Proposed validation: 60-day single-zone shadow trial with a host utility measuring telemetry uptime, meter-error bounds and field inspection hit-rate against a proceed/revise/stop gate.</dd>
-            </div>
-            <div class="kv-item">
-              <dt>Host partner role</dt>
-              <dd>Selects one bounded zone, confirms boundary valve status, provides historical meter logs and assigns a reviewing zone engineer.</dd>
-            </div>
-            <div class="kv-item">
-              <dt>Available documentation</dt>
-              <dd><a href="../../what-we-build.html#engagements" class="cobalt-link">Water-Zone Reference Architecture</a> and <a href="../../capability-statement.html" class="cobalt-link">Illustrative Assessment &amp; Pilot Templates</a>.</dd>
+              <dt>Status &amp; validation plan</dt>
+              <dd><strong>In design</strong> (architecture and synthetic balance arithmetic verified; physical utility trial not yet executed). Proposed validation: a 60-day single-zone shadow trial with a host utility measuring logger uptime, meter error bounds and inspection hit-rate. See <a href="../../what-we-build.html#engagements" class="cobalt-link">commissioned pilot stages</a>.</dd>
             </div>
           </dl>
         </div>
@@ -210,9 +201,9 @@
         <div class="demo-workbench" data-water-balance-demo>
           <div class="demo-header">
             <div>
-              <h2 class="subsection-title">Illustrative water balance — synthetic data</h2>
+              <h2 class="subsection-title">Illustrative water balance (synthetic data)</h2>
               <p style="font-size: var(--text-xs); color: var(--ink-muted); margin-top: 4px;">
-                Illustrative website example authored by Nodivanta. Neither field validation nor a calibrated hydraulic twin.
+                Illustrative browser calculation authored by Nodivanta. Neither field validation nor a calibrated hydraulic twin.
               </p>
             </div>
             <span class="demo-badge">Synthetic Zone Check</span>
@@ -252,7 +243,7 @@
                 Illustrative zone residual is 180 m³/day (18% of inflow) assuming zero net storage change and no other boundary flows.
               </div>
               <div class="demo-assumptions">
-                <p><strong>Arithmetic &amp; assumptions:</strong> <code>Residual = Inflow − Authorised Consumption</code> over a common 24-hour interval with zero net tank storage change and closed zone boundaries. Default synthetic check: <code>1,000 − 820 = 180 m³ (18%)</code>. Never interpret this number as verified physical leakage without checking meter calibration, billing lag and boundary valves.</p>
+                <p><strong>Arithmetic &amp; assumptions:</strong> <code>Residual = Inflow − Authorised Consumption</code> over a common 24-hour interval with zero net tank storage change and closed zone boundaries. Default synthetic check: <code>1,000 − 820 = 180 m³ (18%)</code>. Do not interpret this residual as verified physical leakage without checking meter calibration, billing lag and boundary valves.</p>
               </div>
             </div>
           </div>
@@ -298,7 +289,6 @@
           <a href="../../flagships.html">Flagships</a>
           <a href="../../research.html">Research</a>
           <a href="../../company.html">Company</a>
-          <a href="../../capability-statement.html">Capability Statement</a>
           <a href="../../governance-and-privacy.html">Governance &amp; Privacy</a>
           <a href="../../work-with-us.html">Work With Us</a>
         </nav>
@@ -311,6 +301,6 @@
     </div>
   </footer>
 
-  <script src="../../script.js?v=9"></script>
+  <script src="../../script.js?v=10"></script>
 </body>
 </html>

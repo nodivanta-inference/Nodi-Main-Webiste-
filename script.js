@@ -381,48 +381,6 @@
     });
   });
 
-  // Country Status Tabs with full WAI-ARIA ArrowLeft/ArrowRight/Home/End keyboard navigation (P24)
-  const countryTablists = Array.from(document.querySelectorAll('[data-country-tablist]'));
-  countryTablists.forEach((tablist) => {
-    const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
-    const statusId = tablist.getAttribute('data-status-target') || 'country-status-text';
-    const statusEl = document.getElementById(statusId);
-    if (!tabs.length || !statusEl) return;
-
-    const copy = {
-      uganda: '<strong>Uganda (Initial geographic scope · Stage 02 In design):</strong> Programme design focuses on contributor permission protocols, community review boards and evaluation criteria for Ugandan languages across speech and text. No public datasets or trained models exist yet.',
-      rwanda: '<strong>Rwanda (Future possibility · Not active):</strong> Listed as a candidate for future language expansion subject to institutional agreement. No language collection or model training has commenced here. Rwanda serves separately as the initial base for the proposed Rwanda Applied Intelligence &amp; Robotics Data Hub.',
-      kenya: '<strong>Kenya (Future possibility · Not active):</strong> Considered for potential future expansion once regional partnerships and governance terms are established. No work has commenced.',
-      tanzania: '<strong>Tanzania (Future possibility · Not active):</strong> Considered for potential future expansion once regional partnerships and governance terms are established. No work has commenced.',
-      ghana: '<strong>Ghana (Future possibility · Not active):</strong> Considered for potential future expansion once regional partnerships and governance terms are established. No work has commenced.'
-    };
-
-    const selectCountry = (tab) => {
-      tabs.forEach((t) => {
-        const isSelected = t === tab;
-        t.setAttribute('aria-selected', String(isSelected));
-        t.setAttribute('tabindex', isSelected ? '0' : '-1');
-      });
-      statusEl.innerHTML = copy[tab.dataset.country] || copy.uganda;
-    };
-
-    tabs.forEach((tab, idx) => {
-      tab.addEventListener('click', () => selectCountry(tab));
-      tab.addEventListener('keydown', (e) => {
-        let nextIdx = null;
-        if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
-        else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
-        else if (e.key === 'Home') nextIdx = 0;
-        else if (e.key === 'End') nextIdx = tabs.length - 1;
-        if (nextIdx !== null) {
-          e.preventDefault();
-          selectCountry(tabs[nextIdx]);
-          tabs[nextIdx].focus();
-        }
-      });
-    });
-  });
-
   // TwinWaters Synthetic Water-Balance Demonstrator UI Binding (P11, P22)
   const demoContainers = Array.from(document.querySelectorAll('[data-water-balance-demo]'));
   demoContainers.forEach((demo) => {
@@ -518,11 +476,11 @@
       ['autonomous systems & axiom', 'Autonomous Systems & Axiom R&D'],
       ['pilot partnership', 'Prototype & Pilot'],
       ['research collaboration', 'Research Collaboration'],
-      ['procurement', 'Capability Statement & Procurement'],
+      ['procurement', 'Procurement & Due Diligence'],
       ['request updates', 'Request Programme Updates'],
       ['flagship initiative', 'Flagship Initiative'],
       ['services & knowledge operations', 'Services & Knowledge Operations'],
-      ['procurement / capability statement', 'Procurement / Capability Statement'],
+      ['procurement / capability statement', 'Procurement & Due Diligence'],
       ['general enquiry', 'General Enquiry'],
       ['other', 'General Enquiry']
     ]);

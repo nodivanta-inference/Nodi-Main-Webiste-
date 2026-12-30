@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Nodivanta Praxis — Technical Brief | Nodivanta</title>
+  <title>Nodivanta Praxis: Technical Brief | Nodivanta</title>
   <meta name="description" content="Nodivanta Praxis technical brief: source traceability, assumption tracking, evidence adequacy review, and accountable specialist sign-off.">
-  <meta property="og:title" content="Nodivanta Praxis — Technical Brief | Nodivanta">
+  <meta property="og:title" content="Nodivanta Praxis: Technical Brief | Nodivanta">
   <meta property="og:description" content="Nodivanta Praxis technical brief: source traceability, assumption tracking, evidence adequacy review, and accountable specialist sign-off.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://nodivanta-inference.github.io/Nodi-Main-Webiste-/flagships/praxis/">
@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../styles.css?v=9">
+  <link rel="stylesheet" href="../../styles.css?v=10">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -61,7 +61,6 @@
           <div class="nav-dropdown-menu" id="company-dropdown-menu" hidden>
             <a href="../../company.html#purpose">About Nodivanta</a>
             <a href="../../company.html#philosophy">How we work</a>
-            <a href="../../capability-statement.html">Capability statement</a>
             <a href="../../governance-and-privacy.html">Governance &amp; privacy</a>
           </div>
         </div>
@@ -82,20 +81,18 @@
             <span aria-current="page">Nodivanta Praxis</span>
           </nav>
           <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 12px;">
-            <span class="endorsement">A Nodivanta initiative · Professional Research &amp; Decision Support</span>
-            <span class="maturity-tag">Stage 03 · Prototype in development</span>
+            <span class="maturity-tag">In development · Internal prototype</span>
           </div>
           <h1 class="page-title">Nodivanta Praxis</h1>
           <p class="lead">
-            A structured workspace for engineers, policy analysts and technical reviewers that binds every claim to verbatim source spans, explicit assumptions, evidence-adequacy status and accountable specialist sign-off.
+            Structured review workspace for engineers, policy analysts and procurement evaluators that links every claim to verbatim source spans, explicit working assumptions and accountable specialist sign-off.
           </p>
           <div class="hero-actions">
             <a href="../../work-with-us.html?interest=Nodivanta%20Praxis&amp;sector=Specialist%20Practice" class="btn btn-cobalt">Discuss Praxis evaluation</a>
-            <a href="#fictional-dossier" class="cobalt-link">Inspect fictional decision trace</a>
+            <a href="#fictional-dossier" class="cobalt-link">Inspect fictional decision record</a>
           </div>
         </div>
 
-        <!-- Praxis Claim-to-Source Traceability Schematic -->
         <figure class="engraving-wrap">
           <svg class="engraving-svg" viewBox="0 0 540 250" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Nodivanta Praxis schematic linking primary source documents, assumption register, evidence adequacy check, and named human sign-off.">
             <rect x="8" y="8" width="524" height="234" fill="#FFFFFF" stroke="#EAECEF"/>
@@ -122,33 +119,25 @@
 
     <section class="section">
       <div class="container">
-        <div class="spec-card">
-          <span class="col-index">01 / Technical Specification</span>
-          <h3>Problem, users, workflow and limitations</h3>
+        <div class="editorial-col editorial-col--cobalt">
+          <span class="col-index">01 / Technical Architecture &amp; Review Gate</span>
+          <h3>Claim tracing, working assumptions and limitations</h3>
           <dl class="kv-grid">
             <div class="kv-item">
               <dt>Operating problem &amp; users</dt>
-              <dd>Generative chat assistants frequently blend cited facts with plausible guesses, losing track of statutory mandates, missing evidence and unstated assumptions. Praxis is built for engineering reviewers, regulatory analysts, research leads and procurement evaluators.</dd>
+              <dd>Unstructured chat summaries frequently mix cited facts with unstated guesses, losing track of statutory clauses and missing evidence. Praxis serves engineering leads, regulatory reviewers and procurement evaluators.</dd>
             </div>
             <div class="kv-item">
-              <dt>Architecture &amp; requirements</dt>
-              <dd>Document ingestion parser preserving paragraph/clause offsets, structured claim graph separating empirical evidence from working assumptions, contradiction detector and exportable audit dossier. Designed to run against local or private institutional document stores.</dd>
+              <dt>Workspace architecture</dt>
+              <dd>Document parser preserving paragraph and clause offsets, structured claim graph separating empirical evidence from working assumptions, contradiction checks and exportable review dossiers running on private institutional stores.</dd>
             </div>
             <div class="kv-item kv-item--crimson">
-              <dt>Human oversight &amp; accountability</dt>
-              <dd>No recommendation can be exported as final while supporting claims remain marked <em>Unverified</em>. A named specialist must review highlighted source passages, record disposition on open assumptions and sign the decision record.</dd>
+              <dt>Specialist sign-off gate</dt>
+              <dd>Recommendations remain blocked from final export while supporting claims stay marked <em>Unverified</em>. A named specialist reviews highlighted source passages, records disposition on open assumptions and signs the dossier.</dd>
             </div>
             <div class="kv-item">
-              <dt>Current maturity, limitations &amp; validation</dt>
-              <dd><strong>Stage 03 · Prototype in development</strong> (data structures and review workflow under internal software development; not yet commercially released). Limitations: cannot verify the truthfulness of a corrupt primary document, only fidelity to supplied sources. Validation plan: blind defect-detection comparison where domain reviewers inspect technical briefs with and without Praxis claim tracing.</dd>
-            </div>
-            <div class="kv-item">
-              <dt>Operator workflow &amp; host partner role</dt>
-              <dd>1. Ingest primary documents with preserved clause offsets → 2. Draft structured claims separated from working assumptions → 3. Flag contradictions or missing citations → 4. Reviewer inspects highlighted passages and signs off. Host partners supply non-confidential benchmark corpora and assign domain evaluators.</dd>
-            </div>
-            <div class="kv-item">
-              <dt>Available documentation</dt>
-              <dd><a href="../../governance-and-privacy.html#responsible-ai" class="cobalt-link">Responsible AI &amp; Governed Inference Commitments</a> and <a href="../../capability-statement.html" class="cobalt-link">Illustrative Assessment &amp; Handover Templates</a>.</dd>
+              <dt>Status, limits &amp; evaluation</dt>
+              <dd><strong>In development</strong> (claim data structures and review interface under internal software development; not yet commercially released). Praxis checks fidelity to supplied documents rather than the external truthfulness of a flawed source. Planned evaluation compares reviewer defect detection with and without claim tracing; see <a href="../../company.html#philosophy" class="cobalt-link">our verification principles</a>.</dd>
             </div>
           </dl>
         </div>
@@ -161,7 +150,7 @@
         <div class="section-header">
           <div class="section-header-main">
             <h2 class="section-title">Fictional Record EX-04: Microgrid Feeder Upgrade Review</h2>
-            <p class="lead">Clearly fictional engineering example showing how Praxis tracks source spans, assumptions and specialist sign-off.</p>
+            <p class="lead">Fictional engineering example showing how Praxis tracks source spans, open assumptions and reviewer sign-off.</p>
           </div>
         </div>
 
@@ -179,7 +168,7 @@
               <tr>
                 <td><code>CLM-04.1</code><br><em>(Fictional)</em></td>
                 <td>Feeder B peak evening load reached 88 kVA across dry-season log (<em>Fictional Site Log B-2026, Table 2, p. 4</em>).</td>
-                <td><strong>Assumption:</strong> Cold-room expansion adds 24 kVA continuous draw.<br><strong>Status:</strong> <em>Conditional — vendor nameplate sheet pending.</em></td>
+                <td><strong>Assumption:</strong> Cold-room expansion adds 24 kVA continuous draw.<br><strong>Status:</strong> <em>Conditional (vendor nameplate sheet pending).</em></td>
                 <td><strong>Hold procurement:</strong> Senior electrical engineer deferred transformer sizing sign-off until cold-room starting current sheet is attached.</td>
               </tr>
             </tbody>
@@ -191,7 +180,7 @@
     <section class="closing-strip">
       <div class="container closing-inner">
         <div>
-          <h2 class="section-title">Evaluate Praxis for research or regulatory review workflows.</h2>
+          <h2 class="section-title">Evaluate Praxis for technical or regulatory review workflows.</h2>
           <p>Enquiries from this page pre-select Nodivanta Praxis and Specialist Professional Practice.</p>
         </div>
         <div class="closing-actions">
@@ -226,7 +215,6 @@
           <a href="../../flagships.html">Flagships</a>
           <a href="../../research.html">Research</a>
           <a href="../../company.html">Company</a>
-          <a href="../../capability-statement.html">Capability Statement</a>
           <a href="../../governance-and-privacy.html">Governance &amp; Privacy</a>
           <a href="../../work-with-us.html">Work With Us</a>
         </nav>
@@ -239,6 +227,6 @@
     </div>
   </footer>
 
-  <script src="../../script.js?v=9"></script>
+  <script src="../../script.js?v=10"></script>
 </body>
 </html>

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Work With Us | Nodivanta</title>
-  <meta name="description" content="Share operational context, review engineering fit, and agree deliverables with Nodivanta.">
+  <meta name="description" content="Share operational context, review engineering fit, and agree scope with Nodivanta.">
   <meta property="og:title" content="Work With Us | Nodivanta">
   <meta property="og:description" content="Start a scoped engineering conversation regarding commissioned systems, bounded pilots, flagship initiatives, or research collaboration.">
   <meta property="og:type" content="website">
@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=9">
+  <link rel="stylesheet" href="styles.css?v=10">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -60,7 +60,6 @@
           <div class="nav-dropdown-menu" id="company-dropdown-menu" hidden>
             <a href="company.html#purpose">About Nodivanta</a>
             <a href="company.html#philosophy">How we work</a>
-            <a href="capability-statement.html">Capability statement</a>
             <a href="governance-and-privacy.html">Governance &amp; privacy</a>
           </div>
         </div>
@@ -70,13 +69,12 @@
   </header>
 
   <main id="main">
-    <!-- Hero + Fig. 07 Tripod Survey Instrument, Site Outline & Target Rod (Static) -->
     <section class="page-hero">
       <div class="container page-hero-grid">
         <div class="page-hero-copy">
-          <h1 class="page-title">Share your needs and explore a fit.</h1>
+          <h1 class="page-title">Start a project conversation.</h1>
           <p class="lead">
-            Share your needs. Together, we assess fit and agree the scope.
+            Describe the operational problem you are tackling, the constraints on site and the outcome your team needs.
           </p>
         </div>
 
@@ -88,9 +86,11 @@
 
     <section class="section">
       <div class="container two-col-grid">
-        <!-- Left Column: Scoping Process, Copyable Email, Procurement & Discretion Notice -->
+        <!-- Left Column: Engagement Steps, Direct Email & Confidentiality Note -->
         <div>
           <h2 class="section-title">How engagement begins</h2>
+          <p class="body-copy" style="margin-top: 8px;">Share your needs. Together, we assess fit and agree the scope.</p>
+
           <div style="display: flex; flex-direction: column; gap: 18px; margin-top: 20px;">
             <div class="editorial-col editorial-col--cobalt">
               <span class="col-index">1. Share your needs</span>
@@ -117,16 +117,16 @@
             </div>
 
             <p style="font-size: var(--text-sm); color: var(--ink-muted);">
-              <a href="capability-statement.html" class="cobalt-link">Printable capability statement for procurement review</a>
+              <a href="company.html#leadership" class="cobalt-link">Corporate due diligence &amp; printable company profile</a>
             </p>
 
             <p style="font-size: var(--text-xs); color: var(--ink-muted); line-height: 1.6;">
-              <strong style="color: var(--crimson);">Confidential-data warning:</strong> Do not transmit confidential institutional records, identifiable student scripts, personal health information or restricted infrastructure credentials through web forms or unencrypted email.
+              <strong style="color: var(--crimson);">Confidential-data warning:</strong> Do not send confidential institutional records, identifiable student scripts, personal health information or restricted infrastructure credentials through public enquiry channels.
             </p>
           </div>
         </div>
 
-        <!-- Right Column: Safe POST Enquiry Form with Visible Topic & Sector Context -->
+        <!-- Right Column: Safe POST / Mail-Draft Enquiry Form -->
         <div class="form-box">
           <noscript>
             <div class="demo-status-box is-anomaly" style="margin-bottom: 16px;">
@@ -134,10 +134,8 @@
             </div>
           </noscript>
 
-          <!-- method="post" action="#enquiry-form" ensures zero GET query-string leakage of PII even if scripts fail -->
           <form id="enquiry-form" class="enquiry-form" method="post" action="#enquiry-form" novalidate>
             <p id="selected-topic-note" class="selected-topic-note" hidden></p>
-            <!-- Honeypot field for automated abuse filtering on server handler -->
             <div class="sr-only" aria-hidden="true">
               <label for="website_url">Leave this field blank</label>
               <input id="website_url" name="website_url" type="text" tabindex="-1" autocomplete="off">
@@ -172,7 +170,7 @@
                   <option value="Flagship Initiative">Flagship initiative</option>
                   <option value="Services & Knowledge Operations">Services &amp; knowledge operations</option>
                   <option value="Research Collaboration">Research collaboration</option>
-                  <option value="Procurement / Capability Statement">Procurement / capability statement</option>
+                  <option value="Procurement / Capability Statement">Procurement &amp; due diligence</option>
                   <option value="General Enquiry">General enquiry</option>
                 </select>
                 <p class="field-error" id="type-error"></p>
@@ -181,7 +179,7 @@
               <div class="field">
                 <label for="sector">Sector (optional)</label>
                 <select id="sector" name="sector" aria-describedby="sector-error">
-                  <option value="">Optional — choose if relevant</option>
+                  <option value="">Optional (choose if relevant)</option>
                   <option value="Cross-Sector / General">Cross-Sector / General</option>
                   <option value="Education & Assessment">Education &amp; Assessment</option>
                   <option value="Water & Infrastructure">Water &amp; Infrastructure</option>
@@ -205,7 +203,7 @@
 
             <div class="field">
               <label for="message">Operational context, constraints or update request</label>
-              <textarea id="message" name="message" rows="5" maxlength="3000" required aria-invalid="false" aria-describedby="message-error" placeholder="Describe the system you manage, key constraints and desired outcome (max 3,000 characters). If requesting programme updates, note which initiative you wish to hear about when milestones are published."></textarea>
+              <textarea id="message" name="message" rows="5" maxlength="3000" required aria-invalid="false" aria-describedby="message-error" placeholder="Describe the system you manage, key constraints and desired outcome (max 3,000 characters)."></textarea>
               <p class="field-error" id="message-error"></p>
             </div>
 
@@ -248,7 +246,6 @@
           <a href="flagships.html">Flagships</a>
           <a href="research.html">Research</a>
           <a href="company.html">Company</a>
-          <a href="capability-statement.html">Capability Statement</a>
           <a href="governance-and-privacy.html">Governance &amp; Privacy</a>
           <a href="work-with-us.html">Work With Us</a>
         </nav>
@@ -261,6 +258,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=9"></script>
+  <script src="script.js?v=10"></script>
 </body>
 </html>

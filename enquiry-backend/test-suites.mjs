@@ -323,9 +323,9 @@ async function runTests() {
       assert.ok(!serializedLogs.includes('Synthetic verification test'), 'Message body must never appear in operational logs');
     });
 
-    await checkAsync('Allow-lists cover all 18 expected topics and 9 expected sectors', async () => {
+    await checkAsync('Allow-lists cover all 18 expected topics and 10 expected sectors', async () => {
       assert.equal(ALLOWED_TOPICS.size, 18);
-      assert.equal(ALLOWED_SECTORS.size, 9);
+      assert.equal(ALLOWED_SECTORS.size, 10);
     });
   } finally {
     await new Promise((resolve) => server.close(resolve));

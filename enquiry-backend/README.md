@@ -2,7 +2,7 @@
 
 Static GitHub Pages (`nodivanta-inference.github.io/Nodi-Main-Webiste-/`) cannot execute server-side code or hold mail-delivery credentials safely. In compliance with **P01**, **P02** and **P07**:
 
-1. **Honest Static Front-End Posture:** When `window.NODIVANTA_ENQUIRY_ENDPOINT` is unconfigured on static GitHub Pages, `work-with-us.html` explicitly disables automated network submission (never simulating a fake delivery), provides an explicit **Open pre-filled email draft** action preserving the visitor's selected initiative and sector, displays a one-click copyable `hello@nodivanta.com` button for webmail users, and uses `method="post" action="#enquiry-form"` + `<noscript>` guidance so personal information never leaks into browser URLs even if scripts are disabled.
+1. **Honest Static Front-End Posture:** When `window.NODIVANTA_ENQUIRY_ENDPOINT` is unconfigured on static GitHub Pages, `work-with-us.html` explicitly disables automated network submission (never simulating a fake delivery), provides an explicit **Open pre-filled email draft** action preserving the visitor's selected initiative and sector, displays a one-click copyable `nodivanta@gmail.com` button for webmail users, and uses `method="post" action="#enquiry-form"` + `<noscript>` guidance so personal information never leaks into browser URLs even if scripts are disabled.
 2. **Isolated Zero-Dependency HTTPS POST Handler (`server.mjs`):** Ready for deployment on any controlled Node.js 18+ container, VM or serverless worker behind HTTPS (`https://api.nodivanta.com/api/enquiries`).
 
 ## Security & Reliability Controls

@@ -340,12 +340,12 @@
   const copyBtns = Array.from(document.querySelectorAll('[data-copy-email]'));
   copyBtns.forEach((btn) => {
     btn.addEventListener('click', async () => {
-      const addr = btn.getAttribute('data-copy-email') || 'hello@nodivanta.com';
+      const addr = btn.getAttribute('data-copy-email') || 'nodivanta@gmail.com';
       try {
         if (navigator.clipboard && navigator.clipboard.writeText) {
           await navigator.clipboard.writeText(addr);
           const orig = btn.textContent;
-          btn.textContent = 'Copied hello@nodivanta.com';
+          btn.textContent = 'Copied nodivanta@gmail.com';
           setTimeout(() => { btn.textContent = orig; }, 2400);
         }
       } catch (_) {
@@ -389,6 +389,7 @@
       ['healthcare', 'Healthcare'],
       ['energy & microgrids', 'Energy & Microgrids'],
       ['manufacturing & logistics', 'Manufacturing & Logistics'],
+      ['services', 'Services'],
       ['specialist practice', 'Specialist Professional Practice'],
       ['cross-sector / general', 'Cross-Sector / General']
     ]);
@@ -536,9 +537,9 @@
         );
         if (formStatus) {
           formStatus.classList.remove('is-error');
-          formStatus.textContent = `Prepared local email draft for "${data.topic}" (${data.sector}). Confirm and send inside your mail application, or email hello@nodivanta.com directly.`;
+          formStatus.textContent = `Prepared local email draft for "${data.topic}" (${data.sector}). Confirm and send inside your mail application, or email nodivanta@gmail.com directly.`;
         }
-        window.location.href = `mailto:hello@nodivanta.com?subject=${subject}&body=${body}`;
+        window.location.href = `mailto:nodivanta@gmail.com?subject=${subject}&body=${body}`;
       });
     }
 
@@ -551,7 +552,7 @@
       if (!endpoint) {
         if (formStatus) {
           formStatus.classList.add('is-error');
-          formStatus.textContent = 'Automated server submission is disabled because no HTTPS enquiry endpoint is configured on this static host. Use "Open pre-filled email draft" or email hello@nodivanta.com directly.';
+          formStatus.textContent = 'Automated server submission is disabled because no HTTPS enquiry endpoint is configured on this static host. Use "Open pre-filled email draft" or email nodivanta@gmail.com directly.';
         }
         return;
       }
@@ -581,7 +582,7 @@
           if (body && body.fieldErrors && typeof body.fieldErrors === 'object') {
             Object.entries(body.fieldErrors).forEach(([k, msg]) => setErr(k === 'organisation' ? 'org' : k, String(msg)));
           }
-          throw new Error(body.error || `Server returned HTTP ${res.status}. You may retry or email hello@nodivanta.com.`);
+          throw new Error(body.error || `Server returned HTTP ${res.status}. You may retry or email nodivanta@gmail.com.`);
         }
 
         if (formStatus) {
@@ -599,8 +600,8 @@
         if (formStatus) {
           formStatus.classList.add('is-error');
           formStatus.textContent = err.name === 'AbortError'
-            ? 'Connection timed out. Please retry submission or email hello@nodivanta.com directly.'
-            : (err.message || 'Unable to reach enquiry endpoint. Please retry or email hello@nodivanta.com directly.');
+            ? 'Connection timed out. Please retry submission or email nodivanta@gmail.com directly.'
+            : (err.message || 'Unable to reach enquiry endpoint. Please retry or email nodivanta@gmail.com directly.');
         }
       } finally {
         inFlight = false;

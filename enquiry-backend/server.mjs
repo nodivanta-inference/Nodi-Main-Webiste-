@@ -43,6 +43,7 @@ export const ALLOWED_SECTORS = new Set([
   'Healthcare',
   'Energy & Microgrids',
   'Manufacturing & Logistics',
+  'Services',
   'Specialist Professional Practice'
 ]);
 
@@ -65,7 +66,7 @@ export function validateEnquiryPayload(body) {
       valid: false,
       status: 400,
       code: 'ABUSE_DETECTED',
-      error: 'Automated submission rejected. If you are a human visitor, please email hello@nodivanta.com directly.',
+      error: 'Automated submission rejected. If you are a human visitor, please email nodivanta@gmail.com directly.',
       fieldErrors: {}
     };
   }
@@ -159,7 +160,7 @@ export function createEnquiryServer(config = {}) {
     if (transportMode === 'webhook_https') {
       const apiUrl = process.env.MAIL_API_URL;
       const apiToken = process.env.MAIL_API_TOKEN;
-      const recipient = process.env.ENQUIRY_TO_EMAIL || 'hello@nodivanta.com';
+      const recipient = process.env.ENQUIRY_TO_EMAIL || 'nodivanta@gmail.com';
       const sender = process.env.ENQUIRY_FROM_EMAIL;
       if (!apiUrl || !apiToken || !sender) {
         throw new Error('Server mail transport credentials are not configured.');
@@ -287,7 +288,7 @@ export function createEnquiryServer(config = {}) {
       res.setHeader('Retry-After', String(rl.retryAfterSec));
       recordLog({ status: 429, code: 'RATE_LIMITED' });
       sendJson(res, 429, {
-        error: `Too many requests from this network. Please wait ${rl.retryAfterSec} seconds or email hello@nodivanta.com directly.`
+        error: `Too many requests from this network. Please wait ${rl.retryAfterSec} seconds or email nodivanta@gmail.com directly.`
       });
       return;
     }
@@ -373,7 +374,7 @@ export function createEnquiryServer(config = {}) {
           deliveryStatus: 'failed'
         });
         sendJson(res, 502, {
-          error: 'Temporary mail transport failure. Your enquiry was not delivered; please retry or email hello@nodivanta.com directly.',
+          error: 'Temporary mail transport failure. Your enquiry was not delivered; please retry or email nodivanta@gmail.com directly.',
           code: 'TRANSPORT_FAILURE',
           retryable: true
         });

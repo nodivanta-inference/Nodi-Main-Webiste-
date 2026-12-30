@@ -1256,10 +1256,11 @@ html.motion-paused .telemetry-ripple {
   gap: 12px 20px;
 }
 
+/* Natural warm architectural stone footer (#EFECE6) — calm, grounded, high contrast */
 .site-footer {
-  background: var(--charcoal);
-  color: var(--white);
-  border-top: 3px solid var(--cobalt);
+  background: #EFECE6;
+  color: var(--charcoal);
+  border-top: 2px solid var(--cobalt);
 }
 .footer-top {
   display: flex;
@@ -1267,8 +1268,8 @@ html.motion-paused .telemetry-ripple {
   align-items: center;
   justify-content: space-between;
   gap: 12px 28px;
-  padding-block: 22px 18px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-block: 22px 16px;
+  border-bottom: 1px solid #D9D4C9;
 }
 .footer-brand-group {
   display: flex;
@@ -1277,7 +1278,7 @@ html.motion-paused .telemetry-ripple {
   gap: 12px 16px;
 }
 .footer-brand-group .brand {
-  color: var(--white);
+  color: var(--charcoal);
   font-size: 1.15rem;
 }
 .footer-brand-group .brand-mark {
@@ -1291,13 +1292,13 @@ html.motion-paused .telemetry-ripple {
 }
 .footer-tagline {
   font-size: var(--text-xs);
-  color: rgba(255, 255, 255, 0.76);
+  color: #4A5058;
 }
 .footer-columns {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 24px 32px;
-  padding-block: 22px;
+  padding-block: 20px;
 }
 .footer-col h2 {
   font-family: var(--font-sans);
@@ -1305,7 +1306,7 @@ html.motion-paused .telemetry-ripple {
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.58);
+  color: #4A5058;
   margin-bottom: 10px;
 }
 .footer-col ul {
@@ -1315,11 +1316,11 @@ html.motion-paused .telemetry-ripple {
 }
 .footer-col a {
   font-size: var(--text-xs);
-  color: rgba(255, 255, 255, 0.84);
+  color: #1A1D20;
   transition: color var(--t-fast);
 }
 .footer-col a:hover, .footer-col a:focus-visible {
-  color: var(--white);
+  color: var(--cobalt);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -1330,15 +1331,15 @@ html.motion-paused .telemetry-ripple {
   justify-content: space-between;
   gap: 8px 24px;
   padding-block: 12px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid #D9D4C9;
   font-size: 0.72rem;
-  color: rgba(255, 255, 255, 0.66);
+  color: #4A5058;
 }
 .footer-bottom a {
-  color: rgba(255, 255, 255, 0.88);
+  color: var(--cobalt);
   font-weight: 500;
 }
-.footer-bottom a:hover { color: var(--white); }
+.footer-bottom a:hover { color: var(--cobalt-hover); }
 
 /* ==========================================================================
    Responsive Breakpoints (Tested at 320, 375, 768, 780, 900, 1024, 1040, 1440)
